@@ -1,0 +1,7 @@
+2026-12-01, v0.21 manual-secure
+34/34 Node programteszt sikeres; release assets / syntax / unique IDs PASS.
+9/9 Chromium böngészős tesztfájl sikeres, kizárólag szimulált API-val.
+Bank Sandbox: 13/13 Node teszt, benne MFA proof hiányának elutasítása.
+Szerveroldali elkülönített Neon tesztek: archiválás, TOTP/recovery, legacy grant lockdown, napi mentés/visszaállítás, napló, személyes beállítások elkülönítése PASS.
+Éles előkészítés: 8 tér, 5 tranzakció és 2 felhasználó; a régi végpontok a telepítésig hozzáférhetők. Mentési ág: before-v021-20261201. Sem pénzügyi adatot, sem hitelesítési adatot nem másoltunk a csomagba.
+Az éles bejelentkezés és a valódi banki/postafiók-kapcsolat nem tesztelt; az automatikus bank és mail nincs aktiválva.

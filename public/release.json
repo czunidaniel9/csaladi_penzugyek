@@ -1,0 +1,1 @@
+{"version": "0.35.42", "edition": "database-qa-only", "productionBank": false, "automaticMail": true, "gmailMode": "opt-in-testing", "databaseMigration": "03513-03516-03522-03523-QA-only"}

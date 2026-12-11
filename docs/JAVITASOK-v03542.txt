@@ -1,0 +1,14 @@
+v0.35.42 javitasok (v0.35.41-b-hez kepest). Mind reprodukalva, javitas elott bukik, utana atmegy.
+- Tervalaszto a Profil (beallitasok) oldalra kerult; nagyobb sarga fejlec csempe (tulajdonosi dontes)
+- MFA ablak: ismetelt Escape/Vissza utan ujranyit akkor is, ha az uj Chrome eroszakkal zarja (Windows QA hiba javitva)
+- Kezdolap es Diagramok a jovahagyott latvanyterv (PNG) szerint: sarga fejlec csempe, Penzugyek cim, gombok a csempen, datumchip, kor ikonok, eredeti also ikonok; diagram legfelul Kiadas/Bevetel valtoval, honaplapozoval, oldalso jelmagyarazattal, lapozopontokkal (browser-modern-v03525, browser-charts-v03532 a valtohoz igazitva)
+- Toltokepernyo: ures szurke "Kapcsolodas..." helyett arculati kepernyo logoval es napi gondolattal (browser-startup-recovery-v03542)
+- MFA ablak mobilon: atfedo jelolonegyzet/gomb javitva (uo.)
+- Tul nagy, kimaradt szervermentes jelzese a fokepernyon is, tulajdonosnak, terenkent egyszer (uo.)
+- Tulajdonosi helyreallitas olvashatatlan terhez: nyers JSON letoltes, szervermentes uj terbe; eredeti valtozatlan (uo.)
+- Diagramok huzasa: jobbra huzaskor a bongeszo "vissza" navigacioja elvitte az oldalt; most mindket iranyban modot valt (browser-startup-recovery-v03542 6. lepes)
+- Diagramok: magyar datum (dec. 1.) Napok es Vonal modban, heti bontas, ertek- es datumfelirat a vonaldiagramon (browser-startup-recovery-v03542 5. lepes)
+- Havi osszefoglalo a kivalasztott idoszakot koveti (korabban mindig az elozo honap: "Nincs teljesitett tetel") (uo.)
+- Rogzito megnyitasa 10 000 tetelnel 1,6 s -> 0,18 s, azonos eredmennyel (categories-perf-v03542)
+- Belepesi felirat verzio 0.35.40 -> 0.35.42; regi AUDIT archivalva (docs/archiv)
+Elozo javitasok: docs/JAVITASOK-v03541.txt

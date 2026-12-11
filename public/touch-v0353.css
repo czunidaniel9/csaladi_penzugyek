@@ -1,0 +1,3 @@
+/* Fast taps on actionable controls; leave normal zoom and scrolling available. */
+button, [role="button"] { touch-action: manipulation; }
+#txDialog .entry-keypad, #txDialog .entry-keypad button { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

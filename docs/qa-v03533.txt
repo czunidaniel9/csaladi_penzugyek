@@ -1,0 +1,6 @@
+2026-12-08 | v0.35.33 | helyi fejlesztés
+Alap: v0.35.32.
+498/498 Node teszt PASS.
+MoneyManager helyi ellenőrzés: 2025 189/189, 2026 425/425 érvényes tétel, dátum/kategória/megjegyzés/összeg egyezik, nulla fillérnyi eltérés, ismételt fájlimport 0 automatikusan kiválasztott tétel. Privát adatok csak helyi teszteléshez; a csomagban nincsenek.
+Böngészőtesztek aktualizálva; tényleges futás blokkolt (chromium bináris hiányzik). A Windows telepítő 42-programos QA-kapu megtartva. PostgreSQL/PDF/OCR próbát ez alkalommal nem futtattuk újra. Fizikai iPhone és éles Gmail nincs igazolva.
+Éles deploy/DB írás nem történt, új migráció nincs.

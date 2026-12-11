@@ -1,0 +1,13 @@
+E-MAIL INTEGRÁCIÓ — banktól független, alapból kikapcsolt
+
+A meglévő .eml beolvasás helyben dolgozik, a felhasználó választja ki a fájlt, és jóváhagyja a felismert tételt. Ez nem automatikus postafiók-szinkron. A mostani kiadásban ezt megőrizzük, nem kérünk általános levélhozzáférést.
+
+A Gmail automatikus összekapcsolásához külön Google Cloud OAuth alkalmazás és Gmail API engedélyezés kell. A gmail.readonly korlátozott hatókör, nem korlátozható szerveroldalon egyetlen címkére: a kijelölt címke csak az alkalmazás lekérdezési szűrője. A felhasználó önálló hozzájárulása és visszavonása kötelező. A személyes használat kivétel lehet a hitelesítés alól, de nem garantált az összes barát/családtag jogosultsága vagy az ingyenes háttérszinkron. External Testing módban a Gmail-hatókörös refresh token hét nap után lejárhat. Nem használunk postafiókjelszót, alkalmazásjelszót vagy a ChatGPT Gmail-csatlakozóját az alkalmazás felhasználói számára.
+
+Javasolt első lépcső: bejelentkezett felhasználó által indított, csak olvasó Gmail-szinkron a felhasználó által kiválasztott számlacímkéből; explicit megerősítés, időkorlát, üzenetazonosító + tételujjlenyomat, nincs automatikus könyvelés. Nem teszünk Gmail-hozzáférést a kiadási csomagba valódi OAuth kliensazonosító és engedély nélkül. Tartós, háttérben futó megoldáshoz OAuth code flow, biztonságos szerveroldali titkosított tokenkezelés, visszavonás, ütemezés/kvóták külön ellenőrzése és szükség esetén Google jóváhagyása kell. Nincs ütemezett kérés és fizetős erőforrás jóváhagyás nélkül.
+
+Hivatalos források:
+https://developers.google.com/workspace/gmail/api/auth/scopes
+https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification
+https://developers.google.com/identity/protocols/oauth2
+https://developers.google.com/identity/oauth2/web/guides/choose-authorization-model

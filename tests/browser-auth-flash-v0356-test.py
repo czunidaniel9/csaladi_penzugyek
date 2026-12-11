@@ -1,0 +1,16 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import re
+P=Path(__file__).resolve().parents[1]/'public'
+# No live authentication. Run the actual startup handler with a delayed synthetic session;
+# only HTTPS-origin check and auth/network boundary are replaced in this fixture.
+html=(P/'index.html').read_text()
+html=re.sub(r'<script src="/([^"/]+)"></script>',lambda m:'<script>'+ (P/m[1]).read_text().replace('</script','<\\/script')+'</script>',html)
+html=html.replace("if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){authMessage('Az alkalmazást HTTPS-tárhelyről nyisd meg.');return;}", '')
+html=html.replace('</body>', '''<script>window.__finishAuth=null;window.__attempts=0;localSignedOut=()=>false;authSession=()=>new Promise((r,j)=>{window.__attempts++;window.__finishAuth=r;window.__failAuth=j;});enter=async s=>{session=s;$('authPanel').hidden=!!s;};</script></body>''')
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);page.route('**/*',lambda r:r.abort());page.set_default_timeout(5000)
+    page.set_content(html,wait_until='domcontentloaded');page.wait_for_function('typeof window.__finishAuth==="function"');assert page.locator('#authPanel').is_hidden();assert page.locator('#sessionLoading').is_visible();page.evaluate("window.__finishAuth({user:{id:'fixture'}})");page.wait_for_function("$('sessionLoading').hidden");assert page.locator('#authPanel').is_hidden();print('PASS: delayed remembered session does not display sign-in')
+    page.close();page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);page.route('**/*',lambda r:r.abort());page.set_default_timeout(5000);page.set_content(html,wait_until='domcontentloaded');page.wait_for_function('typeof window.__finishAuth==="function"');assert page.locator('#authPanel').is_hidden();page.evaluate('window.__finishAuth(null)');page.wait_for_function("$('sessionLoading').hidden");assert page.locator('#authPanel').is_visible();print('PASS: no session displays sign-in only after check')
+    page.close();page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);page.route('**/*',lambda r:r.abort());page.set_default_timeout(5000);page.set_content(html,wait_until='domcontentloaded');page.wait_for_function('typeof window.__failAuth==="function"');page.evaluate('window.__failAuth(Error("network unavailable"))');page.wait_for_function('window.__attempts===2');assert page.locator('#startupRetry').is_hidden();page.evaluate('window.__failAuth(Error("network unavailable"))');page.wait_for_function("!$('startupRetry').hidden");assert page.locator('#authPanel').is_hidden();assert page.locator('#sessionLoading').is_visible();page.locator('#startupRetry').click();page.wait_for_function('window.__attempts===3');page.evaluate("window.__finishAuth({user:{id:'fixture'}})");page.wait_for_function("$('sessionLoading').hidden");assert page.locator('#authPanel').is_hidden();print('PASS: network error shows retry, not sign-in; retry restores session')
+    browser.close()

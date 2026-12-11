@@ -1,0 +1,79 @@
+2026-12-02 — 14/14 Chromium tesztprogram, szimulált szerver, 0 sikertelen.
+
+=== browser-archive-v024-test.py.log ===
+PASS: browser UI multi-export (mock crypto), invalid password, validated extract, historic data preserved, empty space extract, no server writes, cleanup
+PASS: authenticated archive containing duplicate space IDs rejected
+
+
+=== browser-bank-guide-test.py.log ===
+Browser UI: bank guide KH/OTP + manual import, owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS
+
+
+=== browser-callback-test.py.log ===
+PASS: two identically named spaces; original space restored; automatic single finish; callback removed; 3/0 result
+PASS: rejected expired without bank call
+PASS: rejected wrong-state without bank call
+PASS: rejected other-user without bank call
+
+
+=== browser-capture-v028-test.py.log ===
+PASS: selected email parsed locally, explicit recognition, no automatic save
+PASS: spoken Hungarian amount, stale recognition isolation, ambiguous receipt, manual amount protection, no automatic financial writes, viewer control
+
+
+=== browser-history-v025-test.py.log ===
+PASS: role-aware active/archived directory and search
+PASS: v2 export success, unavailable capability, duplicate response and password mismatch fail closed
+PASS: local archive preview, unsupported restoration rejected, new copy and retry (mocked server), no ledger delta writes
+
+
+=== browser-insights-test.py.log ===
+PASS: assistant, three-month forecast in both views, scenario, reconciliation, mobile, theme, dashboard preferences, privacy display; no JS errors
+
+
+=== browser-legal-offline-test.py.log ===
+PASS 360px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 360px terms.html: both languages, draft label, cross-link, no overflow
+PASS 1280px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 1280px terms.html: both languages, draft label, cross-link, no overflow
+PASS: legal links at sign-in and footer
+
+
+=== browser-mobile-v023-test.py.log ===
+PASS: default light even on dark OS, dark selection, touch sizes and no page overflow at 320–1280 px
+PASS: single theme preference, paid-only category totals, no transfer or planned inflation, calendar drill-down
+PASS: quick category reuses existing alias, double submit saves once, original entries preserved
+PASS: favorite changes no financial writes
+PASS: multi-space export orchestration, all dates, no extra financial write; crypto tested separately
+PASS: fail closed on inaccessible or duplicate space; viewer cannot quick-edit
+
+
+=== browser-review-test.py.log ===
+PASS: category split exact amount, disabled invalid sum, review panel; mocked save; no JS errors
+
+
+=== browser-savings-test.py.log ===
+PASS: mobile layout, 2 charts, detailed data, person filter, annual buckets; no JS errors
+
+
+=== browser-secure-profile-test.py.log ===
+PASS: independently decoded local authenticator QR, correct synthetic secret and TOTP parameters
+PASS: MFA enrollment and rejection, recovery code gate, secure RPC only, private profile persistence, card PAN rejection, backup/audit UI, logout
+PASS: remote logout failure still clears local proof, ledger and session; warning shown
+PASS: staged release refuses all financial data before cutover
+
+
+=== browser-spaces-test.py.log ===
+PASS: collapsed menu, cancellation, archive by exact ID + revision, viewer restriction, restore with unchanged transaction, dirty guard, no JS errors
+
+
+=== browser-trusted-v027-test.py.log ===
+PASS: opt-in remembered session extended by server, no second-factor bypass
+PASS: same live session restores remembered credential after temporary storage is cleared
+PASS: own device list and remote revocation UI
+PASS: new session requires MFA; shared-device opt-out stores no durable credential
+PASS: failed remote logout clears credential and blocks automatic session restoration locally
+
+
+=== browser-ui-test.py.log ===
+Browser UI: owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS

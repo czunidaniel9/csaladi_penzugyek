@@ -1,0 +1,173 @@
+{
+  "version": "0.35.25",
+  "edition": "database-qa-only",
+  "base": "0.35.24",
+  "node": {
+    "passed": 421,
+    "total": 421
+  },
+  "browser": {
+    "passed": 35,
+    "total": 37,
+    "blocked": 2,
+    "results": [
+      {
+        "test": "browser-archive-v024-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-auth-flash-v0356-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-bank-guide-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-callback-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-capture-v028-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-capture-v0355-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-compact-v0352-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-daily-simulated-v0332-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-entry-v032-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-mime-v0359-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-refresh-v0355-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-store-v03513-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-v03510-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-v03511-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-v03512-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-gmail-v0356-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-hardening-v0355-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-history-v025-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-import-v03520-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-insights-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-layout-v033-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-layout-v0355-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-legal-offline-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-mobile-v023-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-mobile-v0354-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-modern-v03525-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-money-v03522-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-native-storage-v03520-test",
+        "status": "BLOCKED_BROWSER_POLICY"
+      },
+      {
+        "test": "browser-native-v0333-test",
+        "status": "BLOCKED_BROWSER_POLICY"
+      },
+      {
+        "test": "browser-review-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-savings-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-secure-profile-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-spaces-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-touch-v0353-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-trusted-v027-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-ui-test",
+        "status": "PASS"
+      },
+      {
+        "test": "browser-ux-v0358-test",
+        "status": "PASS"
+      }
+    ]
+  },
+  "productionWrites": false,
+  "deployAttempted": false,
+  "netlifyCreditsUsed": 0,
+  "pending": [
+    "physical iPhone and real Gmail OAuth",
+    "native browser storage/cold-start recheck",
+    "actual camera and microphone on physical device",
+    "verified OCR/PDF runtime assets before production packaging"
+  ]
+}

@@ -1,0 +1,5 @@
+(320, 568) {'scroll': 799, 'height': 552, 'bottom': 551, 'vh': 568}
+(390, 664) {'scroll': 840, 'height': 648, 'bottom': 644, 'vh': 664}
+(430, 844) {'scroll': 840, 'height': 828, 'bottom': 824, 'vh': 844}
+(1280, 800) {'scroll': 840, 'height': 782, 'bottom': 779, 'vh': 800}
+PASS: compact layout, amount, income, quick expense save, other, category change

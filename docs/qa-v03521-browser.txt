@@ -1,0 +1,17 @@
+PASS: permanent Other tile, free name and default category, learned type, manual type preserved, single write, mocked OCR fill, stale OCR isolation
+PASS: compact app shell, navigation, mobile widths, settings-only install/account/backup/favorites, category editor, search, automatic type, grouped amount, secure single save, read-only gate
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes
+(320, 568) {'scroll': 569, 'height': 552, 'bottom': 547, 'vh': 568}
+(390, 664) {'scroll': 620, 'height': 620, 'bottom': 625.90625, 'vh': 664}
+(430, 844) {'scroll': 625, 'height': 625, 'bottom': 718.546875, 'vh': 844}
+(1280, 800) {'scroll': 633, 'height': 633, 'bottom': 704.328125, 'vh': 800}
+PASS: fast touch sequence 120000 zoom 1
+PASS: fast touch sequence 55000 zoom 1
+PASS: fast touch sequence 20000 zoom 1
+PASS: compact layout, amount, income, quick expense save, other, category change
+PASS: optional name, no auto input focus, double zero
+PASS: one tap navigation
+PASS: budget creation and threshold warning
+PASS: Gmail long strings fit 320/390/430px, original source, sticky close

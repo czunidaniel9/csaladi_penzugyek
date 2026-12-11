@@ -1,0 +1,51 @@
+v0.35.41 javitasok (v0.35.40-hez kepest). Mind reprodukalva, regresszios teszttel.
+
+KIADAS / CMD
+- 01-VEGLEGES-KIADAS.cmd mindig STOP-pal allt meg (beegetett 0.35.24 verzio, rossz DB-jelzo) -> uj 3 lepes: 00-INDITAS, 01-MENTES, 02-ELESITES
+- QA "sikeres" jelzes kihagyott/elbukott lepesnel is; exit kod mindig 2 -> egy kozos kapu (kiadas/qa-gate.cjs), forras-ujjlenyomat
+- Kiadas ellenorzes nelkuli fajlokat is publikalt volna a public mappabol -> csak engedelyezett fajltipusok
+- Mentesnel nem volt visszaallitasi proba -> kiadas/restore-proba.cjs (helyi eldobhato PostgreSQL)
+- Sajat telepitett PostgreSQL 17-et a mentes/teszt nem talalta meg
+- npm csomagok (PDF.js, Tesseract) csak verzioval rogzitve -> sha512 ellenorzes
+- Eles ellenorzes deploy utan: verzio, CSP, eszkozok, Gmail-fuggveny, .mjs MIME; visszaallitasi pont kiirva
+
+PENZ / ADAT
+- P1 "250.000" 250 Ft-kent konyvelodott (gyors bevitel, keretek, celok, vagyon, deviza)
+- Ket ellentmondo "Netto vagyon" a fooldalon
+- Nyitott szerkeszto feluliirta egy masik eszkoz modositasat
+- Regi kategorianevu keretbe nem szamitott az uj kiadas
+- CSV export tizedespont -> magyar Excel datumnak olvasta
+- Filleres Gmail-fizetes utan a Gmail-archivum mentese hasznalhatatlan
+- Sztorno/visszaterites level uj kiadaskent jelent meg
+- Ujraimportnal azonos aru tetel elveszett; ketjegyu ev -> 0026
+- Rejtett osszegek kilatszottak a megjegyzesekbol, Gmail szovegbol
+
+BIZTONSAG
+- P1 egyetlen hosszu e-mail percekre lefagyasztotta az alkalmazast (ReDoS, minden megnyitaskor)
+- P1 egy hibas adatu (megosztott/idegen) ter blokkolta a belepest es a teljes mentest
+- Kijelentkezes utan az offline tar olvashato maradt (ha nincs fuggo tetel)
+
+FELULET
+- P1 Visszavonas egy masik, ujabb tetelt torolt
+- P1 "Valtozasok eldobasa" halozati hiba eseten megtartotta, majd felkuldte az eldobott tetelt
+- Olvaso jogu felhasznalo szerkeszthetett/torolhetett a Jelentesekben (helyben)
+- MFA ablak Esc-kel bezarhato -> ures kepernyo
+- Mentesi hiba lathatatlan gorgetes / nyitott ablak eseten
+- Sotet temaban olvashatatlan osszegek; halott "Keret beallitasa" gomb; idoszakszuro zsakutca; uj felhasznalo ures kepernyo; apro hibak
+
+SZERVER (kulon lepes: 03-ADATBAZIS.cmd, database/03541-adatvedelem.sql; visszavonas: 03-ADATBAZIS.cmd --visszaallitas):
+- egy biztonsagi mentes csak egyszer allithato vissza; 5 MB felett eltunnek az automatikus mentesek;
+  idegen adat blokkolja az admin teljes menteset; superadmin+szerkeszto szerep sorrend; meghivo kuldoje nem latszik
+- valid_state tipusellenorzes (szerkeszto a nevek, kategoriak, tervezes, vagyon tipusaval ne tehesse olvashatatlanna a teret)
+
+ELLENORZES: 575 Node teszt + teljes helyi QA 44/44 (PostgreSQL, PDF, OCR, 40 bongeszoteszt valodi CSP-vel).
+NEM TESZTELT: valodi Neon Auth/Gmail/Netlify, iPhone Safari (kereszt-oldali suti!), valodi Excel.
+
+MASODIK KOR (alkalmazas)
+- Gmail reszletfizetes: azonos szamlaszamu masodik, eltero fizetes nem tunt el csendben; ugyanaz a fizetes nem duplazodik
+- Gmail feldolgozas felso korlat: max. meretu level is 200 ms alatt (mindket parser)
+- Havi osszevetes 10 000 tetelnel 2,1 s helyett gyors, azonos eredmennyel
+- Hangbevitel: "jutalek ... forint" bevetel akkor is, ha nincs ilyen kategoria
+- Offline piszkozat: valos szoveg; kijelentkezes elott figyelmeztetes a nem szinkronizalt tetelekrol
+NEM KESZULT EL: kulon figyelmeztetes "tul nagy, kimaradt" szervermentesrol; tulajdonosi helyreallito gomb
+olvashatatlan terhez (enyhitve: 20 MB-os limit, jo mentesek megtartasa, szerver mar nem enged ilyen allapotot).

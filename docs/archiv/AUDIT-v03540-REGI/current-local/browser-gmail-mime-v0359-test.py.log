@@ -1,0 +1,3 @@
+PASS: missing/duplicate MIME part IDs use stable distinct fallback IDs (PDF decoder mocked)
+PASS: actual MIME processing, detailed HTML, integer amounts, Hungarian date, hidden HTML ignored, scripts inert, conflict held for review
+PASS: oversized real MIME body cannot bypass incomplete-source check

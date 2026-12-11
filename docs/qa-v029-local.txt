@@ -1,0 +1,702 @@
+
+=== Node.js és statikus ellenőrzés ===
+TAP version 13
+# Subtest: actual AES-GCM archive validation, extraction, new password, legacy single-space recovery
+ok 1 - actual AES-GCM archive validation, extraction, new password, legacy single-space recovery
+  ---
+  duration_ms: 1024.539825
+  type: 'test'
+  ...
+# Subtest: duplicate workspaces, malformed metadata, duplicate ledger IDs and invalid amounts fail before extraction
+ok 2 - duplicate workspaces, malformed metadata, duplicate ledger IDs and invalid amounts fail before extraction
+  ---
+  duration_ms: 0.411735
+  type: 'test'
+  ...
+# Subtest: valid empty archive, no new data created
+ok 3 - valid empty archive, no new data created
+  ---
+  duration_ms: 0.152392
+  type: 'test'
+  ...
+# Subtest: v2 encrypted history roundtrip preserves archived data, full audit and role restrictions
+ok 4 - v2 encrypted history roundtrip preserves archived data, full audit and role restrictions
+  ---
+  duration_ms: 277.187294
+  type: 'test'
+  ...
+# Subtest: v2 rejects incomplete or duplicate audit, membership leakage, and unauthorized archived spaces
+ok 5 - v2 rejects incomplete or duplicate audit, membership leakage, and unauthorized archived spaces
+  ---
+  duration_ms: 0.627688
+  type: 'test'
+  ...
+# Subtest: original single-space encrypted file can be decrypted without changing contents
+ok 6 - original single-space encrypted file can be decrypted without changing contents
+  ---
+  duration_ms: 393.151257
+  type: 'test'
+  ...
+# Subtest: multi-space archive round-trips all dates and separate workspace IDs
+ok 7 - multi-space archive round-trips all dates and separate workspace IDs
+  ---
+  duration_ms: 323.041642
+  type: 'test'
+  ...
+# Subtest: wrong password or tampered ciphertext fails authenticated decryption
+ok 8 - wrong password or tampered ciphertext fails authenticated decryption
+  ---
+  duration_ms: 561.078669
+  type: 'test'
+  ...
+# Subtest: salt and IV differ between repeat exports; short passwords rejected
+ok 9 - salt and IV differ between repeat exports; short passwords rejected
+  ---
+  duration_ms: 307.747056
+  type: 'test'
+  ...
+# Subtest: Sandbox end to end; only fake rows returned, no session identifier or database writes
+ok 10 - Sandbox end to end; only fake rows returned, no session identifier or database writes
+  ---
+  duration_ms: 63.05315
+  type: 'test'
+  ...
+# Subtest: Reject missing authentication, untrusted origin, invalid token and non-owner roles
+ok 11 - Reject missing authentication, untrusted origin, invalid token and non-owner roles
+  ---
+  duration_ms: 2.287606
+  type: 'test'
+  ...
+# Subtest: No real bank even if provided by caller; production API app rejected
+ok 12 - No real bank even if provided by caller; production API app rejected
+  ---
+  duration_ms: 4.91456
+  type: 'test'
+  ...
+# Subtest: OAuth state bound to user and space, expires, rejects modification
+ok 13 - OAuth state bound to user and space, expires, rejects modification
+  ---
+  duration_ms: 1.385964
+  type: 'test'
+  ...
+# Subtest: Wrong state fails before external bank request
+ok 14 - Wrong state fails before external bank request
+  ---
+  duration_ms: 1.890533
+  type: 'test'
+  ...
+# Subtest: Reject unexpected redirect and lookalike domains
+ok 15 - Reject unexpected redirect and lookalike domains
+  ---
+  duration_ms: 4.130229
+  type: 'test'
+  ...
+# Subtest: Wrong amount, missing transaction and missing key fail closed
+ok 16 - Wrong amount, missing transaction and missing key fail closed
+  ---
+  duration_ms: 18.473235
+  type: 'test'
+  ...
+# Subtest: Another owner cannot use the developer Sandbox credentials
+ok 17 - Another owner cannot use the developer Sandbox credentials
+  ---
+  duration_ms: 0.207073
+  type: 'test'
+  ...
+# Subtest: Application-specific session header; legacy Authorization alone is not accepted
+ok 18 - Application-specific session header; legacy Authorization alone is not accepted
+  ---
+  duration_ms: 2.696236
+  type: 'test'
+  ...
+# Subtest: Canonical one-line PKCS8, native PEM, literal escaped CRLF and flattened PEM recover identical signing key
+ok 19 - Canonical one-line PKCS8, native PEM, literal escaped CRLF and flattened PEM recover identical signing key
+  ---
+  duration_ms: 25.515579
+  type: 'test'
+  ...
+# Subtest: Missing, masked, malformed and non-RSA secrets are distinguished without exposing the input
+ok 20 - Missing, masked, malformed and non-RSA secrets are distinguished without exposing the input
+  ---
+  duration_ms: 3.439708
+  type: 'test'
+  ...
+# Subtest: A different valid RSA key does not bypass bank-side signature verification
+ok 21 - A different valid RSA key does not bypass bank-side signature verification
+  ---
+  duration_ms: 1.922807
+  type: 'test'
+  ...
+# Subtest: Bank API is not contacted without second-factor proof
+ok 22 - Bank API is not contacted without second-factor proof
+  ---
+  duration_ms: 0.576529
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 12 345 Ft
+ok 23 - Nyugta: Végösszeg: 12 345 Ft
+  ---
+  duration_ms: 1.892515
+  type: 'test'
+  ...
+# Subtest: Nyugta: Fizetendő összeg:\\n12.345,00 HUF
+ok 24 - Nyugta: Fizetendő összeg:\\n12.345,00 HUF
+  ---
+  duration_ms: 1.792044
+  type: 'test'
+  ...
+# Subtest: Nyugta: Bruttó összesen: 2 500 Ft
+ok 25 - Nyugta: Bruttó összesen: 2 500 Ft
+  ---
+  duration_ms: 0.164263
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 1 200,50 Ft
+ok 26 - Nyugta: Végösszeg: 1 200,50 Ft
+  ---
+  duration_ms: 0.214018
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: -500 Ft
+ok 27 - Nyugta: Végösszeg: -500 Ft
+  ---
+  duration_ms: 0.300391
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 200 Ft
+ok 28 - Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 200 Ft
+  ---
+  duration_ms: 0.112778
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 100 Ft
+ok 29 - Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 100 Ft
+  ---
+  duration_ms: 0.197236
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 100 Ft 200 Ft
+ok 30 - Nyugta: Végösszeg: 100 Ft 200 Ft
+  ---
+  duration_ms: 0.091954
+  type: 'test'
+  ...
+# Subtest: Nyugta: ÁFA: 100 Ft
+ok 31 - Nyugta: ÁFA: 100 Ft
+  ---
+  duration_ms: 0.324965
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 1 00 Ft
+ok 32 - Nyugta: Végösszeg: 1 00 Ft
+  ---
+  duration_ms: 0.356691
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 1000000000001 Ft
+ok 33 - Nyugta: Végösszeg: 1000000000001 Ft
+  ---
+  duration_ms: 0.152252
+  type: 'test'
+  ...
+# Subtest: dátum csak egyértelmű érvényes napon
+ok 34 - dátum csak egyértelmű érvényes napon
+  ---
+  duration_ms: 10.288261
+  type: 'test'
+  ...
+# Subtest: Hang: tankolás 10 000 forint
+ok 35 - Hang: tankolás 10 000 forint
+  ---
+  duration_ms: 0.979889
+  type: 'test'
+  ...
+# Subtest: Hang: bevásárlás tízezer forint
+ok 36 - Hang: bevásárlás tízezer forint
+  ---
+  duration_ms: 0.868297
+  type: 'test'
+  ...
+# Subtest: Hang: kávé kétezer-ötszáz forint
+ok 37 - Hang: kávé kétezer-ötszáz forint
+  ---
+  duration_ms: 0.26596
+  type: 'test'
+  ...
+# Subtest: Hang: tankolás 12 000 Ft és 5 000 Ft
+ok 38 - Hang: tankolás 12 000 Ft és 5 000 Ft
+  ---
+  duration_ms: 0.066362
+  type: 'test'
+  ...
+# Subtest: Hang: étel 1200,50 forint
+ok 39 - Hang: étel 1200,50 forint
+  ---
+  duration_ms: 0.056407
+  type: 'test'
+  ...
+# Subtest: Hang: étel -500 forint
+ok 40 - Hang: étel -500 forint
+  ---
+  duration_ms: 0.059188
+  type: 'test'
+  ...
+# Subtest: Hang: étel 500 forintot
+ok 41 - Hang: étel 500 forintot
+  ---
+  duration_ms: 0.059642
+  type: 'test'
+  ...
+# Subtest: Hang: sport húszezer forint
+ok 42 - Hang: sport húszezer forint
+  ---
+  duration_ms: 0.127365
+  type: 'test'
+  ...
+# Subtest: Hang: egy könyv ezerötszáz forint
+ok 43 - Hang: egy könyv ezerötszáz forint
+  ---
+  duration_ms: 0.1465
+  type: 'test'
+  ...
+# Subtest: Negatív hangösszeg szóközzel és szóval
+ok 44 - Negatív hangösszeg szóközzel és szóval
+  ---
+  duration_ms: 1.490162
+  type: 'test'
+  ...
+# Subtest: Release check obtains anonymous token and verifies 0.21-staged
+ok 45 - Release check obtains anonymous token and verifies 0.21-staged
+  ---
+  duration_ms: 34.780685
+  type: 'test'
+  ...
+# Subtest: Release check obtains anonymous token and verifies 0.21-secure
+ok 46 - Release check obtains anonymous token and verifies 0.21-secure
+  ---
+  duration_ms: 0.721461
+  type: 'test'
+  ...
+# Subtest: Token endpoint 401 stops before release check
+ok 47 - Token endpoint 401 stops before release check
+  ---
+  duration_ms: 0.642064
+  type: 'test'
+  ...
+# Subtest: Missing or malformed token stops before release check
+ok 48 - Missing or malformed token stops before release check
+  ---
+  duration_ms: 1.06022
+  type: 'test'
+  ...
+# Subtest: Release endpoint 401 remains a hard stop
+ok 49 - Release endpoint 401 remains a hard stop
+  ---
+  duration_ms: 1.167404
+  type: 'test'
+  ...
+# Subtest: Wrong release state is not accepted
+ok 50 - Wrong release state is not accepted
+  ---
+  duration_ms: 0.937865
+  type: 'test'
+  ...
+# Subtest: directory preserves server roles and separates archived owner spaces
+ok 51 - directory preserves server roles and separates archived owner spaces
+  ---
+  duration_ms: 1.457745
+  type: 'test'
+  ...
+# Subtest: directory rejects duplicate IDs across active and archived
+ok 52 - directory rejects duplicate IDs across active and archived
+  ---
+  duration_ms: 0.55121
+  type: 'test'
+  ...
+# Subtest: directory rejects malformed lists, roles and mode
+ok 53 - directory rejects malformed lists, roles and mode
+  ---
+  duration_ms: 0.438206
+  type: 'test'
+  ...
+# Subtest: Equal split of odd amount, exact total
+ok 54 - Equal split of odd amount, exact total
+  ---
+  duration_ms: 1.117718
+  type: 'test'
+  ...
+# Subtest: Weighted, zero weight, exact total
+ok 55 - Weighted, zero weight, exact total
+  ---
+  duration_ms: 0.148447
+  type: 'test'
+  ...
+# Subtest: Large sums use exact integer arithmetic
+ok 56 - Large sums use exact integer arithmetic
+  ---
+  duration_ms: 0.263392
+  type: 'test'
+  ...
+# Subtest: Invalid weights and amounts rejected
+ok 57 - Invalid weights and amounts rejected
+  ---
+  duration_ms: 0.253482
+  type: 'test'
+  ...
+# Subtest: three month forecast spans year boundary; carry-forward exact
+ok 58 - three month forecast spans year boundary; carry-forward exact
+  ---
+  duration_ms: 3.155782
+  type: 'test'
+  ...
+# Subtest: paid past, overdue planned, future paid and planned income counted exactly once
+ok 59 - paid past, overdue planned, future paid and planned income counted exactly once
+  ---
+  duration_ms: 11.536179
+  type: 'test'
+  ...
+# Subtest: forecast does not count cash internal transfer for whole space
+ok 60 - forecast does not count cash internal transfer for whole space
+  ---
+  duration_ms: 1.492041
+  type: 'test'
+  ...
+# Subtest: savings outflow and withdrawal inflow remain cash movements, not expenses
+ok 61 - savings outflow and withdrawal inflow remain cash movements, not expenses
+  ---
+  duration_ms: 0.392658
+  type: 'test'
+  ...
+# Subtest: monthly recurring date clamp, start date, leap year
+ok 62 - monthly recurring date clamp, start date, leap year
+  ---
+  duration_ms: 0.452868
+  type: 'test'
+  ...
+# Subtest: generated ID matched before similar manual rows; two distinct real rows preserved
+ok 63 - generated ID matched before similar manual rows; two distinct real rows preserved
+  ---
+  duration_ms: 0.310848
+  type: 'test'
+  ...
+# Subtest: one actual transaction cannot satisfy two separate recurring rules
+ok 64 - one actual transaction cannot satisfy two separate recurring rules
+  ---
+  duration_ms: 0.36214
+  type: 'test'
+  ...
+# Subtest: same recurring ID with edited amount and date stays authoritative
+ok 65 - same recurring ID with edited amount and date stays authoritative
+  ---
+  duration_ms: 0.253926
+  type: 'test'
+  ...
+# Subtest: forecast flags a negative intermediate end-of-day cash balance even if month-end positive
+ok 66 - forecast flags a negative intermediate end-of-day cash balance even if month-end positive
+  ---
+  duration_ms: 0.515844
+  type: 'test'
+  ...
+# Subtest: does not mutate source, repeated calls identical and no transaction creation
+ok 67 - does not mutate source, repeated calls identical and no transaction creation
+  ---
+  duration_ms: 0.659634
+  type: 'test'
+  ...
+# Subtest: invalid dates, unsupported horizons fail closed
+ok 68 - invalid dates, unsupported horizons fail closed
+  ---
+  duration_ms: 0.447133
+  type: 'test'
+  ...
+# Subtest: safe daily budget excludes anticipated income and reserves overdue planned expense
+ok 69 - safe daily budget excludes anticipated income and reserves overdue planned expense
+  ---
+  duration_ms: 10.642365
+  type: 'test'
+  ...
+# Subtest: scope includes selected account transfers without inventing spending
+ok 70 - scope includes selected account transfers without inventing spending
+  ---
+  duration_ms: 0.515081
+  type: 'test'
+  ...
+# Subtest: future paid items handled in forecast, not current
+ok 71 - future paid items handled in forecast, not current
+  ---
+  duration_ms: 0.385826
+  type: 'test'
+  ...
+# Subtest: monthly recurring dedup and leap month clamp
+ok 72 - monthly recurring dedup and leap month clamp
+  ---
+  duration_ms: 2.368789
+  type: 'test'
+  ...
+# Subtest: reserve estimate uses only months with entries and no division by zero
+ok 73 - reserve estimate uses only months with entries and no division by zero
+  ---
+  duration_ms: 0.446386
+  type: 'test'
+  ...
+# Subtest: recurring detection requires consecutive months, close day and one payment per month
+ok 74 - recurring detection requires consecutive months, close day and one payment per month
+  ---
+  duration_ms: 0.578888
+  type: 'test'
+  ...
+# Subtest: net worth subtracts external liabilities without double counting savings
+ok 75 - net worth subtracts external liabilities without double counting savings
+  ---
+  duration_ms: 0.818256
+  type: 'test'
+  ...
+# Subtest: UTF-8 plain mail, Hungarian amount
+ok 76 - UTF-8 plain mail, Hungarian amount
+  ---
+  duration_ms: 1.921494
+  type: 'test'
+  ...
+# Subtest: multipart HTML and attachment ignored
+ok 77 - multipart HTML and attachment ignored
+  ---
+  duration_ms: 0.858064
+  type: 'test'
+  ...
+# Subtest: quoted-printable UTF-8 supported
+ok 78 - quoted-printable UTF-8 supported
+  ---
+  duration_ms: 0.395532
+  type: 'test'
+  ...
+# Subtest: base64 UTF-8 supported
+ok 79 - base64 UTF-8 supported
+  ---
+  duration_ms: 0.238523
+  type: 'test'
+  ...
+# Subtest: HTML-only and attachments rejected
+ok 80 - HTML-only and attachments rejected
+  ---
+  duration_ms: 0.471595
+  type: 'test'
+  ...
+# Subtest: ambiguous plain alternatives rejected
+ok 81 - ambiguous plain alternatives rejected
+  ---
+  duration_ms: 0.279226
+  type: 'test'
+  ...
+# Subtest: malformed MIME and invalid encodings rejected
+ok 82 - malformed MIME and invalid encodings rejected
+  ---
+  duration_ms: 0.403925
+  type: 'test'
+  ...
+# Subtest: oversize file or decoded text rejected
+ok 83 - oversize file or decoded text rejected
+  ---
+  duration_ms: 3.464913
+  type: 'test'
+  ...
+# Subtest: mail never resolves conflicting amounts by guessing
+ok 84 - mail never resolves conflicting amounts by guessing
+  ---
+  duration_ms: 0.555823
+  type: 'test'
+  ...
+# Subtest: split preserves original id, exact amount, date, and account
+ok 85 - split preserves original id, exact amount, date, and account
+  ---
+  duration_ms: 1.290326
+  type: 'test'
+  ...
+# Subtest: bad split rejects partial totals, duplicate ids, invalid type
+ok 86 - bad split rejects partial totals, duplicate ids, invalid type
+  ---
+  duration_ms: 0.389181
+  type: 'test'
+  ...
+# Subtest: review detects potential duplicate, transfer and refund without writing
+ok 87 - review detects potential duplicate, transfer and refund without writing
+  ---
+  duration_ms: 8.131964
+  type: 'test'
+  ...
+# Subtest: review ignores planned and out-of-range items
+ok 88 - review ignores planned and out-of-range items
+  ---
+  duration_ms: 0.335608
+  type: 'test'
+  ...
+# Subtest: opening, deposits, withdrawals, internal transfer, planned and future excluded
+ok 89 - opening, deposits, withdrawals, internal transfer, planned and future excluded
+  ---
+  duration_ms: 1.594296
+  type: 'test'
+  ...
+# Subtest: individual boundary including transfer to another person
+ok 90 - individual boundary including transfer to another person
+  ---
+  duration_ms: 0.575611
+  type: 'test'
+  ...
+# Subtest: daily opening and closing points
+ok 91 - daily opening and closing points
+  ---
+  duration_ms: 0.136435
+  type: 'test'
+  ...
+# Subtest: annual monthly buckets and leap day boundaries
+ok 92 - annual monthly buckets and leap day boundaries
+  ---
+  duration_ms: 1.143396
+  type: 'test'
+  ...
+# Subtest: long custom range bounded, contiguous, correct total
+ok 93 - long custom range bounded, contiguous, correct total
+  ---
+  duration_ms: 0.600005
+  type: 'test'
+  ...
+# Subtest: no savings accounts and negative balance
+ok 94 - no savings accounts and negative balance
+  ---
+  duration_ms: 0.411531
+  type: 'test'
+  ...
+# Subtest: real AES-GCM encrypts the stored capability using a non-extractable key
+ok 95 - real AES-GCM encrypts the stored capability using a non-extractable key
+  ---
+  duration_ms: 9.902119
+  type: 'test'
+  ...
+# Subtest: new authentication session cannot reuse remembered credential
+ok 96 - new authentication session cannot reuse remembered credential
+  ---
+  duration_ms: 1.891238
+  type: 'test'
+  ...
+# Subtest: other user cannot reuse remembered credential
+ok 97 - other user cannot reuse remembered credential
+  ---
+  duration_ms: 1.621383
+  type: 'test'
+  ...
+# Subtest: ciphertext tampering rejected and removed
+ok 98 - ciphertext tampering rejected and removed
+  ---
+  duration_ms: 1.580612
+  type: 'test'
+  ...
+# Subtest: invalid, expired and excessively long credentials are rejected
+ok 99 - invalid, expired and excessively long credentials are rejected
+  ---
+  duration_ms: 0.893743
+  type: 'test'
+  ...
+# Subtest: queued logout wins over earlier pending credential write
+ok 100 - queued logout wins over earlier pending credential write
+  ---
+  duration_ms: 2.647722
+  type: 'test'
+  ...
+# Subtest: disabled storage fails closed without blocking temporary login
+ok 101 - disabled storage fails closed without blocking temporary login
+  ---
+  duration_ms: 1.478198
+  type: 'test'
+  ...
+1..101
+# tests 101
+# suites 0
+# pass 101
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1680.747315
+PASS: release assets, unique HTML IDs, script syntax, legal pages, version marker
+PASS: Node.js és statikus ellenőrzés
+
+=== browser-archive-v024-test.py ===
+PASS: browser UI multi-export (mock crypto), invalid password, validated extract, historic data preserved, empty space extract, no server writes, cleanup
+PASS: authenticated archive containing duplicate space IDs rejected
+PASS: browser-archive-v024-test.py
+
+=== browser-bank-guide-test.py ===
+Browser UI: bank guide KH/OTP + manual import, owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS
+PASS: browser-bank-guide-test.py
+
+=== browser-callback-test.py ===
+PASS: two identically named spaces; original space restored; automatic single finish; callback removed; 3/0 result
+PASS: rejected expired without bank call
+PASS: rejected wrong-state without bank call
+PASS: rejected other-user without bank call
+PASS: browser-callback-test.py
+
+=== browser-capture-v028-test.py ===
+PASS: selected email parsed locally, explicit recognition, no automatic save
+PASS: spoken Hungarian amount, stale recognition isolation, ambiguous receipt, manual amount protection, no automatic financial writes, viewer control
+PASS: browser-capture-v028-test.py
+
+=== browser-history-v025-test.py ===
+PASS: role-aware active/archived directory and search
+PASS: v2 export success, unavailable capability, duplicate response and password mismatch fail closed
+PASS: local archive preview, unsupported restoration rejected, new copy and retry (mocked server), no ledger delta writes
+PASS: browser-history-v025-test.py
+
+=== browser-insights-test.py ===
+PASS: assistant, three-month forecast in both views, scenario, reconciliation, mobile, theme, dashboard preferences, privacy display; no JS errors
+PASS: browser-insights-test.py
+
+=== browser-legal-offline-test.py ===
+PASS 360px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 360px terms.html: both languages, draft label, cross-link, no overflow
+PASS 1280px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 1280px terms.html: both languages, draft label, cross-link, no overflow
+PASS: legal links at sign-in and footer
+PASS: browser-legal-offline-test.py
+
+=== browser-mobile-v023-test.py ===
+PASS: default light even on dark OS, dark selection, touch sizes and no page overflow at 320–1280 px
+PASS: single theme preference, paid-only category totals, no transfer or planned inflation, calendar drill-down
+PASS: quick category reuses existing alias, double submit saves once, original entries preserved
+PASS: favorite changes no financial writes
+PASS: multi-space export orchestration, all dates, no extra financial write; crypto tested separately
+PASS: fail closed on inaccessible or duplicate space; viewer cannot quick-edit
+PASS: browser-mobile-v023-test.py
+
+=== browser-review-test.py ===
+PASS: category split exact amount, disabled invalid sum, review panel; mocked save; no JS errors
+PASS: browser-review-test.py
+
+=== browser-savings-test.py ===
+PASS: mobile layout, 2 charts, detailed data, person filter, annual buckets; no JS errors
+PASS: browser-savings-test.py
+
+=== browser-secure-profile-test.py ===
+PASS: independently decoded local authenticator QR, correct synthetic secret and TOTP parameters
+PASS: MFA enrollment and rejection, recovery code gate, secure RPC only, private profile persistence, card PAN rejection, backup/audit UI, logout
+PASS: remote logout failure still clears local proof, ledger and session; warning shown
+PASS: staged release refuses all financial data before cutover
+PASS: browser-secure-profile-test.py
+
+=== browser-spaces-test.py ===
+PASS: collapsed menu, cancellation, archive by exact ID + revision, viewer restriction, restore with unchanged transaction, dirty guard, no JS errors
+PASS: browser-spaces-test.py
+
+=== browser-trusted-v027-test.py ===
+PASS: opt-in remembered session extended by server, no second-factor bypass
+PASS: same live session restores remembered credential after temporary storage is cleared
+PASS: own device list and remote revocation UI
+PASS: new session requires MFA; shared-device opt-out stores no durable credential
+PASS: failed remote logout clears credential and blocks automatic session restoration locally
+PASS: browser-trusted-v027-test.py
+
+=== browser-ui-test.py ===
+The aggregate command reached its external 180-second timeout during this last test; separately rerun on unchanged files:
+Browser UI: owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS
+PASS: browser-ui-test.py (separate rerun, exit 0)
+
+TOTAL: 101/101 Node tests; 14/14 browser test programs; static release checks PASS. Combined process did not finish in one invocation because of the outer timeout. No live deployment.

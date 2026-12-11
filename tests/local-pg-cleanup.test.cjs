@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {cleanupPrivateCluster}=require('./local-pg-cleanup.cjs');
+const setup=()=>{let state=0,removed=0,stops=0;return {get removed(){return removed},get stops(){return stops},opts:{mayHaveStarted:true,status:()=>state,stop:()=>{stops++;state=3;},portClosed:async()=>true,remove:()=>{removed++;},sleep:async()=>{}},setState:s=>{state=s}};};
+test('private postgres cleanup stops then removes synthetic directory',async()=>{const x=setup();await cleanupPrivateCluster(x.opts);assert.equal(x.stops,1);assert.equal(x.removed,1);});
+test('shutdown error after actual exit is verified, not confused with running server',async()=>{const x=setup();x.opts.stop=()=>{x.setState(3);throw Error('late handle failure');};await cleanupPrivateCluster(x.opts);assert.equal(x.removed,1);});
+test('Windows file locks are retried after confirmed shutdown',async()=>{const x=setup();let tries=0;x.opts.remove=()=>{if(++tries<5)throw Object.assign(Error('locked'),{code:'EPERM'});};await cleanupPrivateCluster(x.opts);assert.equal(tries,5);});
+test('running private cluster after retries prevents deletion',async()=>{const x=setup();x.opts.stop=()=>{throw Error('shutdown failed');};await assert.rejects(cleanupPrivateCluster(x.opts),/did not stop.*shutdown failed/);assert.equal(x.removed,0);});
+test('unknown status never removes directory or stops another process',async()=>{const x=setup();x.setState(4);await assert.rejects(cleanupPrivateCluster(x.opts),/Cannot verify/);assert.equal(x.stops,0);assert.equal(x.removed,0);});
+test('still listening on port prevents deletion',async()=>{const x=setup();x.opts.portClosed=async()=>false;await assert.rejects(cleanupPrivateCluster(x.opts),/still listening/);assert.equal(x.removed,0);});
+test('permanent Windows file lock reports actual failure',async()=>{const x=setup();x.opts.remove=()=>{throw Object.assign(Error('file path locked'),{code:'EBUSY'});};await assert.rejects(cleanupPrivateCluster(x.opts),/after retries: file path locked/);});
+test('failed init with no server removes only the new temporary directory',async()=>{const x=setup();x.opts.mayHaveStarted=false;await cleanupPrivateCluster(x.opts);assert.equal(x.removed,1);assert.equal(x.stops,0);});

@@ -1,0 +1,1259 @@
+TAP version 13
+# Subtest: actual AES-GCM archive validation, extraction, new password, legacy single-space recovery
+ok 1 - actual AES-GCM archive validation, extraction, new password, legacy single-space recovery
+  ---
+  duration_ms: 1158.575528
+  type: 'test'
+  ...
+# Subtest: duplicate workspaces, malformed metadata, duplicate ledger IDs and invalid amounts fail before extraction
+ok 2 - duplicate workspaces, malformed metadata, duplicate ledger IDs and invalid amounts fail before extraction
+  ---
+  duration_ms: 0.911673
+  type: 'test'
+  ...
+# Subtest: valid empty archive, no new data created
+ok 3 - valid empty archive, no new data created
+  ---
+  duration_ms: 0.233194
+  type: 'test'
+  ...
+# Subtest: v2 encrypted history roundtrip preserves archived data, full audit and role restrictions
+ok 4 - v2 encrypted history roundtrip preserves archived data, full audit and role restrictions
+  ---
+  duration_ms: 403.128821
+  type: 'test'
+  ...
+# Subtest: v2 rejects incomplete or duplicate audit, membership leakage, and unauthorized archived spaces
+ok 5 - v2 rejects incomplete or duplicate audit, membership leakage, and unauthorized archived spaces
+  ---
+  duration_ms: 0.933597
+  type: 'test'
+  ...
+# Subtest: valid subject gets cached only within the original auth generation
+ok 6 - valid subject gets cached only within the original auth generation
+  ---
+  duration_ms: 36.539579
+  type: 'test'
+  ...
+# Subtest: a token issued for another account is rejected before data request
+ok 7 - a token issued for another account is rejected before data request
+  ---
+  duration_ms: 1.982338
+  type: 'test'
+  ...
+# Subtest: expired malformed and subjectless tokens fail closed
+ok 8 - expired malformed and subjectless tokens fail closed
+  ---
+  duration_ms: 5.050419
+  type: 'test'
+  ...
+# Subtest: an old pending token cannot be reused after account switch
+ok 9 - an old pending token cannot be reused after account switch
+  ---
+  duration_ms: 2.19784
+  type: 'test'
+  ...
+# Subtest: late data response cannot cross a logout or account switch
+ok 10 - late data response cannot cross a logout or account switch
+  ---
+  duration_ms: 3.220908
+  type: 'test'
+  ...
+# Subtest: late MFA error cannot invalidate a newer session
+ok 11 - late MFA error cannot invalidate a newer session
+  ---
+  duration_ms: 1.678969
+  type: 'test'
+  ...
+# Subtest: original single-space encrypted file can be decrypted without changing contents
+ok 12 - original single-space encrypted file can be decrypted without changing contents
+  ---
+  duration_ms: 344.303007
+  type: 'test'
+  ...
+# Subtest: multi-space archive round-trips all dates and separate workspace IDs
+ok 13 - multi-space archive round-trips all dates and separate workspace IDs
+  ---
+  duration_ms: 323.244094
+  type: 'test'
+  ...
+# Subtest: wrong password or tampered ciphertext fails authenticated decryption
+ok 14 - wrong password or tampered ciphertext fails authenticated decryption
+  ---
+  duration_ms: 499.941468
+  type: 'test'
+  ...
+# Subtest: salt and IV differ between repeat exports; short passwords rejected
+ok 15 - salt and IV differ between repeat exports; short passwords rejected
+  ---
+  duration_ms: 405.547272
+  type: 'test'
+  ...
+# Subtest: Sandbox end to end; only fake rows returned, no session identifier or database writes
+ok 16 - Sandbox end to end; only fake rows returned, no session identifier or database writes
+  ---
+  duration_ms: 46.520176
+  type: 'test'
+  ...
+# Subtest: Reject missing authentication, untrusted origin, invalid token and non-owner roles
+ok 17 - Reject missing authentication, untrusted origin, invalid token and non-owner roles
+  ---
+  duration_ms: 1.834291
+  type: 'test'
+  ...
+# Subtest: No real bank even if provided by caller; production API app rejected
+ok 18 - No real bank even if provided by caller; production API app rejected
+  ---
+  duration_ms: 4.505054
+  type: 'test'
+  ...
+# Subtest: OAuth state bound to user and space, expires, rejects modification
+ok 19 - OAuth state bound to user and space, expires, rejects modification
+  ---
+  duration_ms: 1.502817
+  type: 'test'
+  ...
+# Subtest: Wrong state fails before external bank request
+ok 20 - Wrong state fails before external bank request
+  ---
+  duration_ms: 1.816301
+  type: 'test'
+  ...
+# Subtest: Reject unexpected redirect and lookalike domains
+ok 21 - Reject unexpected redirect and lookalike domains
+  ---
+  duration_ms: 4.231507
+  type: 'test'
+  ...
+# Subtest: Wrong amount, missing transaction and missing key fail closed
+ok 22 - Wrong amount, missing transaction and missing key fail closed
+  ---
+  duration_ms: 17.994479
+  type: 'test'
+  ...
+# Subtest: Another owner cannot use the developer Sandbox credentials
+ok 23 - Another owner cannot use the developer Sandbox credentials
+  ---
+  duration_ms: 0.294103
+  type: 'test'
+  ...
+# Subtest: Application-specific session header; legacy Authorization alone is not accepted
+ok 24 - Application-specific session header; legacy Authorization alone is not accepted
+  ---
+  duration_ms: 6.2503
+  type: 'test'
+  ...
+# Subtest: Canonical one-line PKCS8, native PEM, literal escaped CRLF and flattened PEM recover identical signing key
+ok 25 - Canonical one-line PKCS8, native PEM, literal escaped CRLF and flattened PEM recover identical signing key
+  ---
+  duration_ms: 32.588249
+  type: 'test'
+  ...
+# Subtest: Missing, masked, malformed and non-RSA secrets are distinguished without exposing the input
+ok 26 - Missing, masked, malformed and non-RSA secrets are distinguished without exposing the input
+  ---
+  duration_ms: 3.253024
+  type: 'test'
+  ...
+# Subtest: A different valid RSA key does not bypass bank-side signature verification
+ok 27 - A different valid RSA key does not bypass bank-side signature verification
+  ---
+  duration_ms: 2.036419
+  type: 'test'
+  ...
+# Subtest: Bank API is not contacted without second-factor proof
+ok 28 - Bank API is not contacted without second-factor proof
+  ---
+  duration_ms: 0.280975
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 12 345 Ft
+ok 29 - Nyugta: Végösszeg: 12 345 Ft
+  ---
+  duration_ms: 1.784619
+  type: 'test'
+  ...
+# Subtest: Nyugta: Fizetendő összeg:\\n12.345,00 HUF
+ok 30 - Nyugta: Fizetendő összeg:\\n12.345,00 HUF
+  ---
+  duration_ms: 0.505519
+  type: 'test'
+  ...
+# Subtest: Nyugta: Bruttó összesen: 2 500 Ft
+ok 31 - Nyugta: Bruttó összesen: 2 500 Ft
+  ---
+  duration_ms: 0.154904
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 1 200,50 Ft
+ok 32 - Nyugta: Végösszeg: 1 200,50 Ft
+  ---
+  duration_ms: 0.187961
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: -500 Ft
+ok 33 - Nyugta: Végösszeg: -500 Ft
+  ---
+  duration_ms: 0.15029
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 200 Ft
+ok 34 - Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 200 Ft
+  ---
+  duration_ms: 0.08877
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 100 Ft
+ok 35 - Nyugta: Végösszeg: 100 Ft\\nÖsszesen: 100 Ft
+  ---
+  duration_ms: 0.207272
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 100 Ft 200 Ft
+ok 36 - Nyugta: Végösszeg: 100 Ft 200 Ft
+  ---
+  duration_ms: 0.077801
+  type: 'test'
+  ...
+# Subtest: Nyugta: ÁFA: 100 Ft
+ok 37 - Nyugta: ÁFA: 100 Ft
+  ---
+  duration_ms: 0.320893
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 1 00 Ft
+ok 38 - Nyugta: Végösszeg: 1 00 Ft
+  ---
+  duration_ms: 0.451922
+  type: 'test'
+  ...
+# Subtest: Nyugta: Végösszeg: 1000000000001 Ft
+ok 39 - Nyugta: Végösszeg: 1000000000001 Ft
+  ---
+  duration_ms: 0.13834
+  type: 'test'
+  ...
+# Subtest: dátum csak egyértelmű érvényes napon
+ok 40 - dátum csak egyértelmű érvényes napon
+  ---
+  duration_ms: 0.398754
+  type: 'test'
+  ...
+# Subtest: Hang: tankolás 10 000 forint
+ok 41 - Hang: tankolás 10 000 forint
+  ---
+  duration_ms: 1.636102
+  type: 'test'
+  ...
+# Subtest: Hang: bevásárlás tízezer forint
+ok 42 - Hang: bevásárlás tízezer forint
+  ---
+  duration_ms: 0.926016
+  type: 'test'
+  ...
+# Subtest: Hang: kávé kétezer-ötszáz forint
+ok 43 - Hang: kávé kétezer-ötszáz forint
+  ---
+  duration_ms: 0.276108
+  type: 'test'
+  ...
+# Subtest: Hang: tankolás 12 000 Ft és 5 000 Ft
+ok 44 - Hang: tankolás 12 000 Ft és 5 000 Ft
+  ---
+  duration_ms: 0.172897
+  type: 'test'
+  ...
+# Subtest: Hang: étel 1200,50 forint
+ok 45 - Hang: étel 1200,50 forint
+  ---
+  duration_ms: 0.060204
+  type: 'test'
+  ...
+# Subtest: Hang: étel -500 forint
+ok 46 - Hang: étel -500 forint
+  ---
+  duration_ms: 0.100524
+  type: 'test'
+  ...
+# Subtest: Hang: étel 500 forintot
+ok 47 - Hang: étel 500 forintot
+  ---
+  duration_ms: 0.059405
+  type: 'test'
+  ...
+# Subtest: Hang: sport húszezer forint
+ok 48 - Hang: sport húszezer forint
+  ---
+  duration_ms: 0.12761
+  type: 'test'
+  ...
+# Subtest: Hang: egy könyv ezerötszáz forint
+ok 49 - Hang: egy könyv ezerötszáz forint
+  ---
+  duration_ms: 1.105141
+  type: 'test'
+  ...
+# Subtest: Negatív hangösszeg szóközzel és szóval
+ok 50 - Negatív hangösszeg szóközzel és szóval
+  ---
+  duration_ms: 0.211829
+  type: 'test'
+  ...
+# Subtest: Release check obtains anonymous token and verifies 0.21-staged
+ok 51 - Release check obtains anonymous token and verifies 0.21-staged
+  ---
+  duration_ms: 29.924916
+  type: 'test'
+  ...
+# Subtest: Release check obtains anonymous token and verifies 0.21-secure
+ok 52 - Release check obtains anonymous token and verifies 0.21-secure
+  ---
+  duration_ms: 2.093625
+  type: 'test'
+  ...
+# Subtest: Release check obtains anonymous token and verifies 0.31-bound
+ok 53 - Release check obtains anonymous token and verifies 0.31-bound
+  ---
+  duration_ms: 0.560501
+  type: 'test'
+  ...
+# Subtest: Token endpoint 401 stops before release check
+ok 54 - Token endpoint 401 stops before release check
+  ---
+  duration_ms: 0.616562
+  type: 'test'
+  ...
+# Subtest: Missing or malformed token stops before release check
+ok 55 - Missing or malformed token stops before release check
+  ---
+  duration_ms: 1.716394
+  type: 'test'
+  ...
+# Subtest: Release endpoint 401 remains a hard stop
+ok 56 - Release endpoint 401 remains a hard stop
+  ---
+  duration_ms: 0.463545
+  type: 'test'
+  ...
+# Subtest: Wrong release state is not accepted
+ok 57 - Wrong release state is not accepted
+  ---
+  duration_ms: 0.493024
+  type: 'test'
+  ...
+# Subtest: Hungarian spoken forintért and Ft-ért
+ok 58 - Hungarian spoken forintért and Ft-ért
+  ---
+  duration_ms: 6.475069
+  type: 'test'
+  ...
+# Subtest: Ambiguous refueling is not guessed
+ok 59 - Ambiguous refueling is not guessed
+  ---
+  duration_ms: 1.774721
+  type: 'test'
+  ...
+# Subtest: Explicit car or motorcycle selects distinct category
+ok 60 - Explicit car or motorcycle selects distinct category
+  ---
+  duration_ms: 2.9817
+  type: 'test'
+  ...
+# Subtest: Only one fuel category is selected automatically
+ok 61 - Only one fuel category is selected automatically
+  ---
+  duration_ms: 0.455103
+  type: 'test'
+  ...
+# Subtest: Income and merchant are recognized
+ok 62 - Income and merchant are recognized
+  ---
+  duration_ms: 0.807108
+  type: 'test'
+  ...
+# Subtest: Unknown stays unknown; prior exact name recognized
+ok 63 - Unknown stays unknown; prior exact name recognized
+  ---
+  duration_ms: 0.459465
+  type: 'test'
+  ...
+# Subtest: duplicate warning normalizes accents and detects same category, not other dates/accounts/types
+ok 64 - duplicate warning normalizes accents and detects same category, not other dates/accounts/types
+  ---
+  duration_ms: 1.741019
+  type: 'test'
+  ...
+# Subtest: monthly cash flow excludes planned, transfers and other months; savings and withdrawals accounted once
+ok 65 - monthly cash flow excludes planned, transfers and other months; savings and withdrawals accounted once
+  ---
+  duration_ms: 1.118175
+  type: 'test'
+  ...
+# Subtest: stable id reconciliation accepts exactly matching server record and sends missing records only
+ok 66 - stable id reconciliation accepts exactly matching server record and sends missing records only
+  ---
+  duration_ms: 0.674927
+  type: 'test'
+  ...
+# Subtest: directory preserves server roles and separates archived owner spaces
+ok 67 - directory preserves server roles and separates archived owner spaces
+  ---
+  duration_ms: 0.889573
+  type: 'test'
+  ...
+# Subtest: directory rejects duplicate IDs across active and archived
+ok 68 - directory rejects duplicate IDs across active and archived
+  ---
+  duration_ms: 0.525506
+  type: 'test'
+  ...
+# Subtest: directory rejects malformed lists, roles and mode
+ok 69 - directory rejects malformed lists, roles and mode
+  ---
+  duration_ms: 0.187019
+  type: 'test'
+  ...
+# Subtest: Currency conversion is exact decimal arithmetic and rounds to HUF
+ok 70 - Currency conversion is exact decimal arithmetic and rounds to HUF
+  ---
+  duration_ms: 1.048467
+  type: 'test'
+  ...
+# Subtest: Reject missing, negative, malformed and oversized rates and amounts
+ok 71 - Reject missing, negative, malformed and oversized rates and amounts
+  ---
+  duration_ms: 0.43659
+  type: 'test'
+  ...
+# Subtest: Conversion note preserves existing notes and replaces only its own prefix
+ok 72 - Conversion note preserves existing notes and replaces only its own prefix
+  ---
+  duration_ms: 0.512586
+  type: 'test'
+  ...
+# Subtest: Keypad bounds, operator replacement, decimal and deletion
+ok 73 - Keypad bounds, operator replacement, decimal and deletion
+  ---
+  duration_ms: 0.409086
+  type: 'test'
+  ...
+# Subtest: Equal split of odd amount, exact total
+ok 74 - Equal split of odd amount, exact total
+  ---
+  duration_ms: 1.747356
+  type: 'test'
+  ...
+# Subtest: Weighted, zero weight, exact total
+ok 75 - Weighted, zero weight, exact total
+  ---
+  duration_ms: 0.160775
+  type: 'test'
+  ...
+# Subtest: Large sums use exact integer arithmetic
+ok 76 - Large sums use exact integer arithmetic
+  ---
+  duration_ms: 0.207856
+  type: 'test'
+  ...
+# Subtest: Invalid weights and amounts rejected
+ok 77 - Invalid weights and amounts rejected
+  ---
+  duration_ms: 0.270446
+  type: 'test'
+  ...
+# Subtest: three month forecast spans year boundary; carry-forward exact
+ok 78 - three month forecast spans year boundary; carry-forward exact
+  ---
+  duration_ms: 6.482854
+  type: 'test'
+  ...
+# Subtest: paid past, overdue planned, future paid and planned income counted exactly once
+ok 79 - paid past, overdue planned, future paid and planned income counted exactly once
+  ---
+  duration_ms: 15.652546
+  type: 'test'
+  ...
+# Subtest: forecast does not count cash internal transfer for whole space
+ok 80 - forecast does not count cash internal transfer for whole space
+  ---
+  duration_ms: 2.487388
+  type: 'test'
+  ...
+# Subtest: savings outflow and withdrawal inflow remain cash movements, not expenses
+ok 81 - savings outflow and withdrawal inflow remain cash movements, not expenses
+  ---
+  duration_ms: 0.697285
+  type: 'test'
+  ...
+# Subtest: monthly recurring date clamp, start date, leap year
+ok 82 - monthly recurring date clamp, start date, leap year
+  ---
+  duration_ms: 0.818692
+  type: 'test'
+  ...
+# Subtest: generated ID matched before similar manual rows; two distinct real rows preserved
+ok 83 - generated ID matched before similar manual rows; two distinct real rows preserved
+  ---
+  duration_ms: 0.638061
+  type: 'test'
+  ...
+# Subtest: one actual transaction cannot satisfy two separate recurring rules
+ok 84 - one actual transaction cannot satisfy two separate recurring rules
+  ---
+  duration_ms: 0.41827
+  type: 'test'
+  ...
+# Subtest: same recurring ID with edited amount and date stays authoritative
+ok 85 - same recurring ID with edited amount and date stays authoritative
+  ---
+  duration_ms: 0.648006
+  type: 'test'
+  ...
+# Subtest: forecast flags a negative intermediate end-of-day cash balance even if month-end positive
+ok 86 - forecast flags a negative intermediate end-of-day cash balance even if month-end positive
+  ---
+  duration_ms: 0.534084
+  type: 'test'
+  ...
+# Subtest: does not mutate source, repeated calls identical and no transaction creation
+ok 87 - does not mutate source, repeated calls identical and no transaction creation
+  ---
+  duration_ms: 1.226059
+  type: 'test'
+  ...
+# Subtest: invalid dates, unsupported horizons fail closed
+ok 88 - invalid dates, unsupported horizons fail closed
+  ---
+  duration_ms: 0.721153
+  type: 'test'
+  ...
+# Subtest: MediaMarkt: explicit product and paid date
+ok 89 - MediaMarkt: explicit product and paid date
+  ---
+  duration_ms: 12.359904
+  type: 'test'
+  ...
+# Subtest: MVM gas: service address, period, due not paid
+ok 90 - MVM gas: service address, period, due not paid
+  ---
+  duration_ms: 5.72176
+  type: 'test'
+  ...
+# Subtest: NAV vehicle tax: plate, tax year
+ok 91 - NAV vehicle tax: plate, tax year
+  ---
+  duration_ms: 1.197465
+  type: 'test'
+  ...
+# Subtest: new plate format
+ok 92 - new plate format
+  ---
+  duration_ms: 1.124938
+  type: 'test'
+  ...
+# Subtest: missing facts are not guessed
+ok 93 - missing facts are not guessed
+  ---
+  duration_ms: 0.412983
+  type: 'test'
+  ...
+# Subtest: conflicting totals require manual review
+ok 94 - conflicting totals require manual review
+  ---
+  duration_ms: 0.619697
+  type: 'test'
+  ...
+# Subtest: identical totals remain one amount
+ok 95 - identical totals remain one amount
+  ---
+  duration_ms: 1.649201
+  type: 'test'
+  ...
+# Subtest: separate document source keys and repeated invoice fingerprint
+ok 96 - separate document source keys and repeated invoice fingerprint
+  ---
+  duration_ms: 1.43741
+  type: 'test'
+  ...
+# Subtest: non-HUF amount and malformed totals are not silently converted
+ok 97 - non-HUF amount and malformed totals are not silently converted
+  ---
+  duration_ms: 0.5133
+  type: 'test'
+  ...
+# Subtest: contradictory status and impossible date
+ok 98 - contradictory status and impossible date
+  ---
+  duration_ms: 0.616272
+  type: 'test'
+  ...
+# Subtest: envelope roundtrip and user isolation
+ok 99 - envelope roundtrip and user isolation
+  ---
+  duration_ms: 4.030227
+  type: 'test'
+  ...
+# Subtest: exchange requires verified MFA, returns sealed token only
+ok 100 - exchange requires verified MFA, returns sealed token only
+  ---
+  duration_ms: 32.998903
+  type: 'test'
+  ...
+# Subtest: no Google access on failed MFA
+ok 101 - no Google access on failed MFA
+  ---
+  duration_ms: 0.68781
+  type: 'test'
+  ...
+# Subtest: cross origin denied before networking
+ok 102 - cross origin denied before networking
+  ---
+  duration_ms: 0.332557
+  type: 'test'
+  ...
+# Subtest: refresh grant cannot be used by another app user
+ok 103 - refresh grant cannot be used by another app user
+  ---
+  duration_ms: 0.81826
+  type: 'test'
+  ...
+# Subtest: refresh preserves grant without new refresh token
+ok 104 - refresh preserves grant without new refresh token
+  ---
+  duration_ms: 1.368706
+  type: 'test'
+  ...
+# Subtest: excessive scopes rejected
+ok 105 - excessive scopes rejected
+  ---
+  duration_ms: 1.081301
+  type: 'test'
+  ...
+# Subtest: disconnect revokes only the authenticated user grant
+ok 106 - disconnect revokes only the authenticated user grant
+  ---
+  duration_ms: 2.239452
+  type: 'test'
+  ...
+# Subtest: callback redirects only to the same site, no credential logging
+ok 107 - callback redirects only to the same site, no credential logging
+  ---
+  duration_ms: 0.916092
+  type: 'test'
+  ...
+# Subtest: real screenshot pattern: multiline prefix currency and paid sentence
+ok 108 - real screenshot pattern: multiline prefix currency and paid sentence
+  ---
+  duration_ms: 36.348855
+  type: 'test'
+  ...
+# Subtest: real screenshot pattern: named sender, sorszám, trailing HUF and due date
+ok 109 - real screenshot pattern: named sender, sorszám, trailing HUF and due date
+  ---
+  duration_ms: 3.756021
+  type: 'test'
+  ...
+# Subtest: CSS and private invoice URLs are not displayed as financial evidence
+ok 110 - CSS and private invoice URLs are not displayed as financial evidence
+  ---
+  duration_ms: 3.350326
+  type: 'test'
+  ...
+# Subtest: fitness protein from product name, not from other text
+ok 111 - fitness protein from product name, not from other text
+  ---
+  duration_ms: 0.77434
+  type: 'test'
+  ...
+# Subtest: two explicit product rows are retained separately
+ok 112 - two explicit product rows are retained separately
+  ---
+  duration_ms: 1.177051
+  type: 'test'
+  ...
+# Subtest: One own share is optional, bounded and never changes the source total
+ok 113 - One own share is optional, bounded and never changes the source total
+  ---
+  duration_ms: 0.676743
+  type: 'test'
+  ...
+# Subtest: conflicts, failed payment, unsupported non-HUF and link-only remain uncertain
+ok 114 - conflicts, failed payment, unsupported non-HUF and link-only remain uncertain
+  ---
+  duration_ms: 1.191302
+  type: 'test'
+  ...
+# Subtest: initial HTML hides sign-in until session resolution
+ok 115 - initial HTML hides sign-in until session resolution
+  ---
+  duration_ms: 1.267008
+  type: 'test'
+  ...
+# Subtest: mixed invoice does not classify the full purchase as workout
+ok 116 - mixed invoice does not classify the full purchase as workout
+  ---
+  duration_ms: 0.60921
+  type: 'test'
+  ...
+# Subtest: currency declaration allows an explicitly labelled numeric total, not arbitrary numbers
+ok 117 - currency declaration allows an explicitly labelled numeric total, not arbitrary numbers
+  ---
+  duration_ms: 0.755892
+  type: 'test'
+  ...
+# Subtest: refresh preserves earlier pages, replaces a changed source, excludes resolved sources
+ok 118 - refresh preserves earlier pages, replaces a changed source, excludes resolved sources
+  ---
+  duration_ms: 0.958233
+  type: 'test'
+  ...
+# Subtest: known invoice duplicate displays once, prefer readable source
+ok 119 - known invoice duplicate displays once, prefer readable source
+  ---
+  duration_ms: 0.285362
+  type: 'test'
+  ...
+# Subtest: conflicting amounts block automatic amount selection, no mutation
+ok 120 - conflicting amounts block automatic amount selection, no mutation
+  ---
+  duration_ms: 0.388239
+  type: 'test'
+  ...
+# Subtest: payment text with reliable amount can be paid; subject alone cannot
+ok 121 - payment text with reliable amount can be paid; subject alone cannot
+  ---
+  duration_ms: 11.693938
+  type: 'test'
+  ...
+# Subtest: positive payment statement without amount does not guess the status
+ok 122 - positive payment statement without amount does not guess the status
+  ---
+  duration_ms: 0.870685
+  type: 'test'
+  ...
+# Subtest: same invoice conflicting payment status remains unconfirmed and links both sources
+ok 123 - same invoice conflicting payment status remains unconfirmed and links both sources
+  ---
+  duration_ms: 0.205561
+  type: 'test'
+  ...
+# Subtest: safe daily budget excludes anticipated income and reserves overdue planned expense
+ok 124 - safe daily budget excludes anticipated income and reserves overdue planned expense
+  ---
+  duration_ms: 10.49906
+  type: 'test'
+  ...
+# Subtest: scope includes selected account transfers without inventing spending
+ok 125 - scope includes selected account transfers without inventing spending
+  ---
+  duration_ms: 0.539173
+  type: 'test'
+  ...
+# Subtest: future paid items handled in forecast, not current
+ok 126 - future paid items handled in forecast, not current
+  ---
+  duration_ms: 0.398352
+  type: 'test'
+  ...
+# Subtest: monthly recurring dedup and leap month clamp
+ok 127 - monthly recurring dedup and leap month clamp
+  ---
+  duration_ms: 1.984797
+  type: 'test'
+  ...
+# Subtest: reserve estimate uses only months with entries and no division by zero
+ok 128 - reserve estimate uses only months with entries and no division by zero
+  ---
+  duration_ms: 0.583407
+  type: 'test'
+  ...
+# Subtest: recurring detection requires consecutive months, close day and one payment per month
+ok 129 - recurring detection requires consecutive months, close day and one payment per month
+  ---
+  duration_ms: 0.681224
+  type: 'test'
+  ...
+# Subtest: net worth subtracts external liabilities without double counting savings
+ok 130 - net worth subtracts external liabilities without double counting savings
+  ---
+  duration_ms: 0.951627
+  type: 'test'
+  ...
+# Subtest: recognized merchant from receipt header, with category
+ok 131 - recognized merchant from receipt header, with category
+  ---
+  duration_ms: 2.559353
+  type: 'test'
+  ...
+# Subtest: ambiguous merchants or merchant only on later line are not guessed
+ok 132 - ambiguous merchants or merchant only on later line are not guessed
+  ---
+  duration_ms: 2.703302
+  type: 'test'
+  ...
+# Subtest: standalone PWA and local icons
+ok 133 - standalone PWA and local icons
+  ---
+  duration_ms: 3.898164
+  type: 'test'
+  ...
+# Subtest: UTF-8 plain mail, Hungarian amount
+ok 134 - UTF-8 plain mail, Hungarian amount
+  ---
+  duration_ms: 2.443151
+  type: 'test'
+  ...
+# Subtest: multipart HTML and attachment ignored
+ok 135 - multipart HTML and attachment ignored
+  ---
+  duration_ms: 2.13364
+  type: 'test'
+  ...
+# Subtest: quoted-printable UTF-8 supported
+ok 136 - quoted-printable UTF-8 supported
+  ---
+  duration_ms: 0.490016
+  type: 'test'
+  ...
+# Subtest: base64 UTF-8 supported
+ok 137 - base64 UTF-8 supported
+  ---
+  duration_ms: 0.312502
+  type: 'test'
+  ...
+# Subtest: HTML-only and attachments rejected
+ok 138 - HTML-only and attachments rejected
+  ---
+  duration_ms: 0.628895
+  type: 'test'
+  ...
+# Subtest: ambiguous plain alternatives rejected
+ok 139 - ambiguous plain alternatives rejected
+  ---
+  duration_ms: 0.348288
+  type: 'test'
+  ...
+# Subtest: malformed MIME and invalid encodings rejected
+ok 140 - malformed MIME and invalid encodings rejected
+  ---
+  duration_ms: 0.712985
+  type: 'test'
+  ...
+# Subtest: oversize file or decoded text rejected
+ok 141 - oversize file or decoded text rejected
+  ---
+  duration_ms: 6.582091
+  type: 'test'
+  ...
+# Subtest: mail never resolves conflicting amounts by guessing
+ok 142 - mail never resolves conflicting amounts by guessing
+  ---
+  duration_ms: 1.076642
+  type: 'test'
+  ...
+# Subtest: speech: alma 5 000 Ft
+ok 143 - speech: alma 5 000 Ft
+  ---
+  duration_ms: 2.539663
+  type: 'test'
+  ...
+# Subtest: speech: alma 5 ezer forint
+ok 144 - speech: alma 5 ezer forint
+  ---
+  duration_ms: 0.663568
+  type: 'test'
+  ...
+# Subtest: speech: alma 5ezer Ft
+ok 145 - speech: alma 5ezer Ft
+  ---
+  duration_ms: 0.198485
+  type: 'test'
+  ...
+# Subtest: speech: alma öt ezer forint
+ok 146 - speech: alma öt ezer forint
+  ---
+  duration_ms: 1.156889
+  type: 'test'
+  ...
+# Subtest: speech: alma 5 ezer 500 Ft
+ok 147 - speech: alma 5 ezer 500 Ft
+  ---
+  duration_ms: 0.176335
+  type: 'test'
+  ...
+# Subtest: speech: alma 55000 forint
+ok 148 - speech: alma 55000 forint
+  ---
+  duration_ms: 0.585863
+  type: 'test'
+  ...
+# Subtest: speech: alma 120 000 forint
+ok 149 - speech: alma 120 000 forint
+  ---
+  duration_ms: 0.200159
+  type: 'test'
+  ...
+# Subtest: partial mixed voice value must not fall back to 1000
+ok 150 - partial mixed voice value must not fall back to 1000
+  ---
+  duration_ms: 0.611167
+  type: 'test'
+  ...
+# Subtest: two zero key
+ok 151 - two zero key
+  ---
+  duration_ms: 0.480592
+  type: 'test'
+  ...
+# Subtest: exclude Appwrite announcement
+ok 152 - exclude Appwrite announcement
+  ---
+  duration_ms: 0.958356
+  type: 'test'
+  ...
+# Subtest: exclude insurance proposal
+ok 153 - exclude insurance proposal
+  ---
+  duration_ms: 0.566605
+  type: 'test'
+  ...
+# Subtest: actual invoice and payment confirmation remain
+ok 154 - actual invoice and payment confirmation remain
+  ---
+  duration_ms: 0.4713
+  type: 'test'
+  ...
+# Subtest: PDF next line total and bank number not invoice number
+ok 155 - PDF next line total and bank number not invoice number
+  ---
+  duration_ms: 13.659952
+  type: 'test'
+  ...
+# Subtest: receipt detail from actual line, preserve original
+ok 156 - receipt detail from actual line, preserve original
+  ---
+  duration_ms: 1.586103
+  type: 'test'
+  ...
+# Subtest: missing or conflicting values remain unknown
+ok 157 - missing or conflicting values remain unknown
+  ---
+  duration_ms: 0.962511
+  type: 'test'
+  ...
+# Subtest: budget near, reached, exceeded, edit excludes old row
+ok 158 - budget near, reached, exceeded, edit excludes old row
+  ---
+  duration_ms: 0.384506
+  type: 'test'
+  ...
+# Subtest: Gmail OAuth never enters or consumes bank callback, even with stale bank flow
+ok 159 - Gmail OAuth never enters or consumes bank callback, even with stale bank flow
+  ---
+  duration_ms: 2.748124
+  type: 'test'
+  ...
+# Subtest: password-free restart preserves encrypted drafts and minimal metadata using a non-extractable key
+ok 160 - password-free restart preserves encrypted drafts and minimal metadata using a non-extractable key
+  ---
+  duration_ms: 14.201009
+  type: 'test'
+  ...
+# Subtest: workspace-bound ciphertext cannot be copied to another account or space
+ok 161 - workspace-bound ciphertext cannot be copied to another account or space
+  ---
+  duration_ms: 3.529516
+  type: 'test'
+  ...
+# Subtest: explicit local logout blocks activation immediately and keeps unsynced draft for same-account recovery
+ok 162 - explicit local logout blocks activation immediately and keeps unsynced draft for same-account recovery
+  ---
+  duration_ms: 7.459287
+  type: 'test'
+  ...
+# Subtest: tampered ciphertext and bad input fail without silently replacing the original record
+ok 163 - tampered ciphertext and bad input fail without silently replacing the original record
+  ---
+  duration_ms: 4.505591
+  type: 'test'
+  ...
+# Subtest: context change while encrypting prevents write, preserving previous encrypted data
+ok 164 - context change while encrypting prevents write, preserving previous encrypted data
+  ---
+  duration_ms: 3.876393
+  type: 'test'
+  ...
+# Subtest: service worker cache allowlist contains only public offline assets, never API or live ledger
+ok 165 - service worker cache allowlist contains only public offline assets, never API or live ledger
+  ---
+  duration_ms: 0.880645
+  type: 'test'
+  ...
+# Subtest: Local preview serves only isolated QA Auth and Data API, with test-email guard
+ok 166 - Local preview serves only isolated QA Auth and Data API, with test-email guard
+  ---
+  duration_ms: 3.705295
+  type: 'test'
+  ...
+# Subtest: Local preview disables bank calls and clearly labels test-only account use
+ok 167 - Local preview disables bank calls and clearly labels test-only account use
+  ---
+  duration_ms: 3.316409
+  type: 'test'
+  ...
+# Subtest: QA concurrent requests use only unique synthetic workspaces and archive both copies
+ok 168 - QA concurrent requests use only unique synthetic workspaces and archive both copies
+  ---
+  duration_ms: 25.066245
+  type: 'test'
+  ...
+# Subtest: QA fails if duplicate restoration creates two copies and archives only its known copies
+ok 169 - QA fails if duplicate restoration creates two copies and archives only its known copies
+  ---
+  duration_ms: 2.686563
+  type: 'test'
+  ...
+# Subtest: QA does not call any write as platform administrator
+ok 170 - QA does not call any write as platform administrator
+  ---
+  duration_ms: 0.534812
+  type: 'test'
+  ...
+# Subtest: QA does not call restore when stale write gives unverified error code
+ok 171 - QA does not call restore when stale write gives unverified error code
+  ---
+  duration_ms: 3.596604
+  type: 'test'
+  ...
+# Subtest: QA fails if only one parallel restore response is received
+ok 172 - QA fails if only one parallel restore response is received
+  ---
+  duration_ms: 2.18931
+  type: 'test'
+  ...
+# Subtest: QA assets served only by local preview and not in public directory
+ok 173 - QA assets served only by local preview and not in public directory
+  ---
+  duration_ms: 4.136641
+  type: 'test'
+  ...
+# Subtest: Resume validates existing pair, performs two idempotent retries and archives only known QA spaces
+ok 174 - Resume validates existing pair, performs two idempotent retries and archives only known QA spaces
+  ---
+  duration_ms: 2.72785
+  type: 'test'
+  ...
+# Subtest: Resume does not archive when parallel replay is incomplete or unexpected
+ok 175 - Resume does not archive when parallel replay is incomplete or unexpected
+  ---
+  duration_ms: 0.814628
+  type: 'test'
+  ...
+# Subtest: quick tile configuration preserves user choices, removal and ordering
+ok 176 - quick tile configuration preserves user choices, removal and ordering
+  ---
+  duration_ms: 2.213097
+  type: 'test'
+  ...
+# Subtest: explicit category distinguishes income, fixed and variable expenses
+ok 177 - explicit category distinguishes income, fixed and variable expenses
+  ---
+  duration_ms: 0.588566
+  type: 'test'
+  ...
+# Subtest: invalid or ambiguous tile data rejected
+ok 178 - invalid or ambiguous tile data rejected
+  ---
+  duration_ms: 0.25791
+  type: 'test'
+  ...
+# Subtest: custom preferences isolated per account and workspace
+ok 179 - custom preferences isolated per account and workspace
+  ---
+  duration_ms: 0.212979
+  type: 'test'
+  ...
+# Subtest: remembered valid session renews silently with same user and session; repeat is throttled
+ok 180 - remembered valid session renews silently with same user and session; repeat is throttled
+  ---
+  duration_ms: 4.834936
+  type: 'test'
+  ...
+# Subtest: expired, offline, changed user or changed provider session cannot silently renew
+ok 181 - expired, offline, changed user or changed provider session cannot silently renew
+  ---
+  duration_ms: 5.344591
+  type: 'test'
+  ...
+# Subtest: temporary renewal failure leaves still-valid proof intact
+ok 182 - temporary renewal failure leaves still-valid proof intact
+  ---
+  duration_ms: 1.243246
+  type: 'test'
+  ...
+# Subtest: split preserves original id, exact amount, date, and account
+ok 183 - split preserves original id, exact amount, date, and account
+  ---
+  duration_ms: 1.0743
+  type: 'test'
+  ...
+# Subtest: bad split rejects partial totals, duplicate ids, invalid type
+ok 184 - bad split rejects partial totals, duplicate ids, invalid type
+  ---
+  duration_ms: 0.433501
+  type: 'test'
+  ...
+# Subtest: review detects potential duplicate, transfer and refund without writing
+ok 185 - review detects potential duplicate, transfer and refund without writing
+  ---
+  duration_ms: 10.220749
+  type: 'test'
+  ...
+# Subtest: review ignores planned and out-of-range items
+ok 186 - review ignores planned and out-of-range items
+  ---
+  duration_ms: 0.267834
+  type: 'test'
+  ...
+# Subtest: opening, deposits, withdrawals, internal transfer, planned and future excluded
+ok 187 - opening, deposits, withdrawals, internal transfer, planned and future excluded
+  ---
+  duration_ms: 1.402711
+  type: 'test'
+  ...
+# Subtest: individual boundary including transfer to another person
+ok 188 - individual boundary including transfer to another person
+  ---
+  duration_ms: 0.696914
+  type: 'test'
+  ...
+# Subtest: daily opening and closing points
+ok 189 - daily opening and closing points
+  ---
+  duration_ms: 0.161126
+  type: 'test'
+  ...
+# Subtest: annual monthly buckets and leap day boundaries
+ok 190 - annual monthly buckets and leap day boundaries
+  ---
+  duration_ms: 1.150169
+  type: 'test'
+  ...
+# Subtest: long custom range bounded, contiguous, correct total
+ok 191 - long custom range bounded, contiguous, correct total
+  ---
+  duration_ms: 4.217841
+  type: 'test'
+  ...
+# Subtest: no savings accounts and negative balance
+ok 192 - no savings accounts and negative balance
+  ---
+  duration_ms: 0.320189
+  type: 'test'
+  ...
+# Subtest: SHA-256 derives the exact domain-separated server binding without retaining raw session token
+ok 193 - SHA-256 derives the exact domain-separated server binding without retaining raw session token
+  ---
+  duration_ms: 28.992928
+  type: 'test'
+  ...
+# Subtest: Missing or malformed credential fails closed
+ok 194 - Missing or malformed credential fails closed
+  ---
+  duration_ms: 1.929994
+  type: 'test'
+  ...
+# Subtest: RPC sends bound envelope only to known Data API, never raw session token
+ok 195 - RPC sends bound envelope only to known Data API, never raw session token
+  ---
+  duration_ms: 4.391495
+  type: 'test'
+  ...
+# Subtest: No direct legacy endpoint fallback and no RPC on missing binding
+ok 196 - No direct legacy endpoint fallback and no RPC on missing binding
+  ---
+  duration_ms: 2.258837
+  type: 'test'
+  ...
+# Subtest: Release probe carries neither session binding nor proof
+ok 197 - Release probe carries neither session binding nor proof
+  ---
+  duration_ms: 2.37584
+  type: 'test'
+  ...
+# Subtest: Explicit guard rejection refreshes only the same session and verifies existing MFA before retry
+ok 198 - Explicit guard rejection refreshes only the same session and verifies existing MFA before retry
+  ---
+  duration_ms: 5.341213
+  type: 'test'
+  ...
+# Subtest: MFA rejection never retries with a changed account, changed session, or revoked proof
+ok 199 - MFA rejection never retries with a changed account, changed session, or revoked proof
+  ---
+  duration_ms: 7.640918
+  type: 'test'
+  ...
+# Subtest: Ambiguous failure and conflict never replay a write
+ok 200 - Ambiguous failure and conflict never replay a write
+  ---
+  duration_ms: 5.509594
+  type: 'test'
+  ...
+# Subtest: A second guard failure does not start an unbounded retry loop
+ok 201 - A second guard failure does not start an unbounded retry loop
+  ---
+  duration_ms: 4.392159
+  type: 'test'
+  ...
+# Subtest: real AES-GCM encrypts the stored capability using a non-extractable key
+ok 202 - real AES-GCM encrypts the stored capability using a non-extractable key
+  ---
+  duration_ms: 14.707305
+  type: 'test'
+  ...
+# Subtest: new authentication session cannot reuse remembered credential
+ok 203 - new authentication session cannot reuse remembered credential
+  ---
+  duration_ms: 2.560398
+  type: 'test'
+  ...
+# Subtest: other user cannot reuse remembered credential
+ok 204 - other user cannot reuse remembered credential
+  ---
+  duration_ms: 2.004491
+  type: 'test'
+  ...
+# Subtest: ciphertext tampering rejected and removed
+ok 205 - ciphertext tampering rejected and removed
+  ---
+  duration_ms: 2.42289
+  type: 'test'
+  ...
+# Subtest: invalid, expired and excessively long credentials are rejected
+ok 206 - invalid, expired and excessively long credentials are rejected
+  ---
+  duration_ms: 1.437974
+  type: 'test'
+  ...
+# Subtest: queued logout wins over earlier pending credential write
+ok 207 - queued logout wins over earlier pending credential write
+  ---
+  duration_ms: 4.774089
+  type: 'test'
+  ...
+# Subtest: disabled storage fails closed without blocking temporary login
+ok 208 - disabled storage fails closed without blocking temporary login
+  ---
+  duration_ms: 1.448213
+  type: 'test'
+  ...
+1..208
+# tests 208
+# suites 0
+# pass 208
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2021.568176
+PASS: release assets, unique HTML IDs, script syntax, legal pages, version marker

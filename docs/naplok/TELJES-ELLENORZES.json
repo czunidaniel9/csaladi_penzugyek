@@ -1,0 +1,258 @@
+{
+  "version": "0.35.42",
+  "startedAt": "2026-12-09T16:10:53.985Z",
+  "updatedAt": "2026-12-09T16:14:05.017Z",
+  "status": "LOCAL_QA_PASS",
+  "sourceSha256": "cd3dc71b752087feaec2f5eb420526908941161fcf5f3ee939f987965896afbb",
+  "productionRelease": "OWNER_GATE: 02-ELESITES.cmd",
+  "deployAttempted": false,
+  "manualChecksPending": [
+    "real app Gmail OAuth and end-to-end live invoice workflow",
+    "physical iPhone Safari / PWA",
+    "audio license verification",
+    "full UX acceptance",
+    "verified current production backup (database marker read-only checked 2026-12-08)"
+  ],
+  "steps": [
+    {
+      "label": "Node regresszio + forrasellenorzes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "PostgreSQL mesterseges migracio + mentes/visszaallitas",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "PDF.js helyi telepites es PDF felismeres",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "OCR helyi telepites, napi offline proba es felismeres",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-archive-v024-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-auth-flash-v0356-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-bank-guide-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-callback-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-capture-v028-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-capture-v0355-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-charts-v03532-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-compact-v0352-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-daily-simulated-v0332-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-entry-v032-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-feedback-v03534-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-installments-v03541-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-mime-v0359-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-refresh-v0355-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-store-v03513-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-v03510-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-v03511-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-v03512-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-gmail-v0356-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-hardening-v0355-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-history-v025-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-import-v03520-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-insights-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-layout-v033-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-layout-v0355-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-legal-offline-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-mobile-v023-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-mobile-v0354-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-modern-v03525-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-money-v03522-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-native-storage-v03520-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-native-v0333-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-offline-signout-v03541-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-production-csp-v03541-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-review-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-savings-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-secure-profile-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-spaces-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-startup-recovery-v03542-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-touch-v0353-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-trusted-v027-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-ui-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-ux-v0358-test.py",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "label": "browser-voice-income-v03541-test.py",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+CSALADI PENZUGYEK v0.35.28 - EGYSÉGES CSEMPÉK ÉS PÉNZÜGYI SEGÉD
+QA-ONLY / NEM ÉLES KIADÁS
+
+Alap: az eredeti v0.35.27 QA ZIP. A korábbi produkciós adatbázis nem változott.
+- Kiadás: közös Tankolás és Rezsi, Cigaretta alapból, külön Konditerem és Sport,
+  Szépség, a megbeszélt további kategóriák. A régi egyedi kategóriák megmaradnak.
+- Egy rács: kedvencek elöl, név/ikon, sorrend, elrejtés, hozzáadás.
+  A csempebeállítások saját fiókhoz, térhez és helyi készülékhez kötődnek.
+- A csempe megnyitásakor összeg, megjegyzés, fix/változó jelölés és korábbi
+  összegek jóváhagyható javaslatai. Mentésig nem jön létre új könyvelési kategória.
+- A három típusú hozzáadás, a kiemelkedő + gomb, a világos/sötét téma maradt.
+- A Pénzügyi segéd: napi becsült keret a következő tervezett bevételig,
+  keresés, havi összevetés, szokatlan kiadások, naptár, ismétlődési díjváltozás,
+  kézzel rögzített garancialejárat, éves összegzés. Existing Gmail archive,
+  családi felosztás, keretek, előrejelzés, megtakarítási szabályok elérhetők.
+- Tétel másolása új azonosítóval; számlaazonosítót/nyugtajegyzetet nem másol.
+  Visszavonás csak az aktuális munkamenetben ismert és kézzel létrehozott tételekhez,
+  ellenőrzött állapotban. Nem ír át Gmail-archívumot és nem töröl történetet.
+- Összevont kategóriakeret a múltbeli aliasokat is összegzi. Korábbi külön
+  keretek szándékosan megmaradnak, nem olvasztjuk össze a limiteket.
+
+Ellenőrzés: Node suite és kiadási szintaxis ellenőrzése helyben.
+Chromium regresszió: BLOCKED - futtatható Chromium bináris hiányzik.
+Új browser UI ellenőrzések a csomagban, futtatásuk szükséges a kiadási kapuhoz.
+Valódi Gmail és fizikai iPhone, teljes PostgreSQL/PDF/OCR/native sor nem futott.
+Gmail tételes bontása az eredeti archivált kategóriák és összegek szerint marad;
+az összevont kimutatás az eredeti címkéket is csoportosítja.
+A korábbi DB-migrációs anyagok történeti dokumentumok, új migrációt nem indítunk.
+Nincs deploy, fizetős build vagy API-hívás. Élesítés előtt egyetlen helyi teljes QA
+és az éles forrásverzió/mentés ellenőrzése szükséges.
+A 01-VEGLEGES-KIADAS.cmd szándékosan STOP, nincs automatikus kiadás.

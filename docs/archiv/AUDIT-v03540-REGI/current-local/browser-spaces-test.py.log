@@ -1,0 +1,1 @@
+PASS: collapsed menu, cancellation, archive by exact ID + revision, viewer restriction, restore with unchanged transaction, dirty guard, no JS errors

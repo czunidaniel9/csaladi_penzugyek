@@ -1,0 +1,4 @@
+v0.35.35 local QA only; no deploy or production writes.
+Home privacy now replaces structured monetary fields with placeholders, retaining ledger rows, invoice names/status/date and daily thought. Other views retain prior full-panel privacy behavior; not a global monetary-only privacy implementation. ISO week input and week navigation added; native week control on physical iPhone not verified.
+503/503 Node tests and structural checks passed. Targeted Chromium dashboard (including new privacy and ISO week assertions), feedback (20 real WAV clips), existing charts and insights passed. Both original MoneyManager files parsed locally: 189/189 and 425/425 valid rows; no import committed, no personal data copied into package.
+Pending: one-screen entry and detail redesign, three swipeable chart modes, category colors, multi-space delete UX, standalone demo startup, physical iPhone, actual Gmail, audio license verification, full local QA. Not a final release.

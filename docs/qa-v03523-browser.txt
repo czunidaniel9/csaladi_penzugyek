@@ -1,0 +1,50 @@
+browser-archive-v024-test 0
+browser-auth-flash-v0356-test 0
+browser-bank-guide-test 0
+browser-callback-test 0
+browser-capture-v028-test 0
+browser-capture-v0355-test 0
+browser-compact-v0352-test 0
+browser-daily-simulated-v0332-test 0
+browser-entry-v032-test 0
+browser-gmail-mime-v0359-test 0
+browser-gmail-refresh-v0355-test 0
+browser-gmail-store-v03513-test 0
+browser-gmail-v03510-test 0
+browser-gmail-v03511-test 0
+browser-gmail-v03512-test 0
+browser-gmail-v0356-test 0
+browser-hardening-v0355-test 0
+browser-history-v025-test 0
+browser-import-v03520-test 0
+browser-insights-test 0
+browser-layout-v033-test 0
+browser-layout-v0355-test 0
+browser-legal-offline-test 0
+browser-mobile-v023-test 0
+browser-mobile-v0354-test 0
+browser-money-v03522-test 0
+browser-native-storage-v03520-test 1
+browser-native-v0333-test 1
+browser-review-test 0
+browser-savings-test 0
+browser-secure-profile-test 0
+browser-spaces-test 0
+browser-touch-v0353-test 0
+browser-trusted-v027-test 0
+browser-ui-test 0
+browser-ux-v0358-test 0
+Final Gmail regression rerun:
+browser-gmail-mime-v0359-test 0
+browser-gmail-refresh-v0355-test 0
+browser-gmail-store-v03513-test 0
+browser-gmail-v03510-test 0
+browser-gmail-v03511-test 0
+browser-gmail-v03512-test 0
+browser-gmail-v0356-test 0
+PASS: synchronized skip/undo, stale revision rejected, explicit refresh required
+PASS: archive and ledger sent in one request; failed save remains dirty; retry preserves all 150 items; no raw mail body
+PASS: fractional split and One own share saved exactly, original invoice retained (mocked API)
+PASS: daily backup list and read-only restore preview, no writes (mocked API)
+PASS: approved split saves both categories with one archived invoice; exact total and linked IDs
+PASS: exact category proposal, existing planned payment edited without new expense, explicit submit required

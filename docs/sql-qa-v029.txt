@@ -1,0 +1,9 @@
+POSTGRESQL QA – 2026-12-02
+Kizárólag a már létező qa-v026-20261202 tesztágon, nem a main ágon.
+PASS: a régi release-status 0.21-staged volt a 027 után; a javított aláíráslistával 0.21-secure lett. Az anonim és authenticated szerepköröknek nem volt finance_private séma USAGE joga.
+PASS: a 029 backup_restore függvény és a kiadásellenőrző valódi PostgreSQL tranzakcióban alkalmazható.
+PASS: szintetikus tulajdonos mentése és kétszeri napi visszaállítása ugyanarra az új térre; eredeti két tétel, visszaállított egy tétel, helyes korábbi állapot, nincs második másolat.
+PASS: szintetikus tulajdonos/szerkesztő/megtekintő/idegen felhasználó/szuperadmin szerepkör; szerkesztői mentés; elavult revision elutasítva; megtekintő nem ír; idegen nem exportál; szuperadmin aktív és archivált terek olvasása/exportja naplózott, más tulajdonos terébe nem ír és nem állít vissza.
+PASS: a fenti tesztfelhasználók és műveletek tranzakció-visszagörgetése. A teszt nem szolgáltatott valódi pénzügyi rekordokat a felületnek.
+NEM PASS: az első összetett, MFA-t és jogosultsági tesztet egybekötő szintetikus próba érvénytelen munkamenet hibával megszakadt. Az elkülönített mesterséges auth/actor/session próba sikerült, a napi visszaállítás és szerepkörök külön, közvetlen adatbázis-függvénytesztje sikerült. Ezek nem helyettesítik a teljes HTTP/JWT/MFA lánc ellenőrzését.
+NEM FUTOTT: két valóban egyidejű visszaállítási kérés; friss másolaton teljes migráció + rollback; éles adatbázis-mentés és visszaállítás.

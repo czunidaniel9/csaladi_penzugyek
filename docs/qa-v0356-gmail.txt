@@ -1,0 +1,2 @@
+PASS: One separate share, full amount preserved, planned invoice, cancel saves nothing
+PASS: product details and Edzés category

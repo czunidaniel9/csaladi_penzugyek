@@ -1,0 +1,18 @@
+CSALÁDI PÉNZÜGYEK v0.32 – ÖSSZEVONT KIADÁSJELÖLT / HELYI QA
+Nem éles telepítő. Ne indíts Netlify-deploy-t vagy éles SQL-t.
+
+ÚJ: devizaválasztó (20 pénznem, kézi árfolyam, ellenőrizhető forintösszeg, eredeti összeg és árfolyam a tétel megjegyzésében); ikonokkal jelölt, kereshető kategóriák, gyors típusváltás és numerikus számológép; forrás- és célszámlaválasztó, új számla külön mentésével. A napló és az összesítés alapdevizája továbbra is HUF. Nem teljes devizaszámla-könyvelés és nincs automatikus árfolyamfrissítés. Az új kezelőfelület nem igényel új SQL-migrációt a v0.31 jelölthöz képest.
+
+TESZTELÉS: 125/125 Node programteszt, 15/15 Chromium tesztprogram szimulált API-val. A felhasználó korábbi v0.30 natív tárolási próbája 5/5, v0.31 valódi HTTP/MFA próbája 7/7; a kapcsolódó alkalmazáskódot nem módosítottuk. A párhuzamos szerveres adatbiztonsági próba még szükséges. A bank és automatikus postafiók továbbra is inaktív.
+
+HELYI PRÓBA – EGYETLEN ÖSSZEVONT KÖR
+1. Állítsd le a korábbi QA parancssori ablakot (Ctrl+C), bontsd ki ezt a ZIP-et új mappába.
+2. Indítsd QA-BELEPES.cmd-t és nyisd meg http://localhost:8765/ . Ellenőrizd az ELKÜLÖNÍTETT v0.32 TESZT feliratot. A helyi kiszolgáló kizárólag a meglévő elkülönített Neon QA-ágra mutat.
+3. Lépj be a korábban létrehozott +penzugyteszt tesztfiókkal, ne használd az éles fiókot vagy jelszót. Csak mesterséges adatokat használj.
+4. Futtasd egyszer az Adatbiztonsági próba (7 ellenőrzés) gombot. Küldd el a teljes PASS/FAIL összesítést. Az ág 2026. december 3. 09:00-kor (magyar idő) lejár.
+5. Ugyanebben a QA környezetben próbáld ki az új tételt: válassz kategóriát, a billentyűzeten 3500+2400; a Deviza / Ft gombnál például 10 EUR, kézi tesztárfolyam 400 Ft, eredmény 4000 Ft. Ez nem aktuális piaci árfolyam. A számlaválasztóban válassz meglévő vagy hozz létre próbaszámlát; mentsd egyszer a tételt és ellenőrizd a megjegyzést, valamint a naplót. Ne módosíts valódi adatot.
+6. Küldd el a próba eredményét, különösen a hét adatbiztonsági ellenőrzést. Jelszót, OTP-t, tokent vagy helyreállító kódot ne küldj. Lépj ki, zárd be a helyi parancssori ablakot.
+
+ÉLESÍTÉSI STOP: a párhuzamos szerveres próba, független éles mentés és helyreállítási próba, teljes migrációs lánc és rollback, fizikai mobilos kamera/mikrofon próba, adatkezelési jóváhagyás, illetve keretek ellenőrzése továbbra is szükséges. Az automatikus postafiókhoz külön OAuth engedélyezés kell. Lásd docs/VEGSO-KIADASI-KAPUK-v031.txt, docs/MAIL-OAUTH-TERV.txt és docs/DB-MENTES-KIADASI-KAPU.txt. Az eredeti v0.31 útmutató archiválva.
+
+KÖLTSÉG: e fejlesztésben 0 Netlify build/deploy, 0 fizetős API, 0 új Neon-erőforrás, 0 szerveroldali SQL-hívás és 0 éles adatírás. A felhasználói QA a korábbi, lejáró tesztágon az ingyenes Neon keretet használhatja.

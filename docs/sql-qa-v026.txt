@@ -1,0 +1,12 @@
+2026-12-02 — v0.25 SQL-jelölt, elkülönített Neon QA ág: qa-v026-20261202.
+A migráció 10 DDL/jogosultsági utasítása egy tranzakcióban sikeres. A mesterséges tesztfelhasználók és tranzakciók ellenőrzése PostgreSQL DO blokkban: PASS (a teljes blokk kivétel nélkül lefutott).
+Ellenőrzött állítások:
+- E-mailben ellenőrzött tesztfelhasználó, valós TOTP számítás és ellenőrzés; a proof érvényes.
+- Aktív és archivált saját terek exportja, auditnapló és tagmetaadatok jelenléte.
+- Két azonos összegű, eltérő ID-jű tranzakció megmarad.
+- Visszaállítás új saját térbe, az eredeti tér érintetlen; újrapróbálkozás fordított tranzakciós sorrenddel ugyanazt a tér-ID-t adja.
+- Duplikált tranzakcióazonosító és negatív összeg elutasítása; nem keletkezik részlegesen létrehozott tér.
+- Megtekintő csak az engedélyezett aktív teret exportálhatja; audit/tagmetaadatok nem láthatók; mentési kísérlet elutasítva.
+- Más felhasználó proof-ja elutasítva; kívülállónak nincs exportálható tér; kijelentkezés után a korábbi proof elutasítva.
+- Belső exportfüggvény, nyilvános dispatcher anonim hozzáférése és a restore_receipts tábla közvetlen olvasása tiltott a tesztelt szerepköröknél.
+Hatókör: valódi PostgreSQL, mesterséges identitások, SQL tesztkörnyezetben megadott claims; nem éles HTTP/JWT end-to-end teszt. Nem olvastunk ki valódi ügyfélrekordokat. Nem igazolja a párhuzamos versenyhelyzet, a teljes superadmin útvonal és az éles visszaállítás sikerét.

@@ -1,0 +1,13 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),mail=require('../public/mail-local-v029.js'),capture=require('../public/capture-v028.js');
+const parse=s=>mail.read(Buffer.from(s,'utf8'));
+const head='From: vendor@example.invalid\r\nSubject: QA\r\n';
+test('UTF-8 plain mail, Hungarian amount',()=>{const t=parse(head+'Content-Type: text/plain; charset=UTF-8\r\n\r\nFizetendő összeg: 12 345 Ft');assert.equal(capture.receipt(t).amount,12345)});
+test('multipart HTML and attachment ignored',()=>{const t=parse(head+'Content-Type: multipart/mixed; boundary="x"\r\n\r\n--x\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nVégösszeg: 7 000 Ft\r\n--x\r\nContent-Type: text/html\r\n\r\n<img src="https://example.invalid/leak">Végösszeg: 999 Ft\r\n--x\r\nContent-Type: text/plain; name="a.txt"\r\nContent-Disposition: attachment\r\n\r\nVégösszeg: 333 Ft\r\n--x--');assert.equal(capture.receipt(t).amount,7000);assert(!t.includes('https:'));assert(!t.includes('333'))});
+test('quoted-printable UTF-8 supported',()=>assert.equal(parse(head+'Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: quoted-printable\n\nV=C3=A9g=C3=B6sszeg: 1=\n000 Ft'),'Végösszeg: 1000 Ft'));
+test('base64 UTF-8 supported',()=>assert.equal(parse(head+'Content-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: base64\n\n'+Buffer.from('Végösszeg: 500 Ft').toString('base64')),'Végösszeg: 500 Ft'));
+test('HTML-only and attachments rejected',()=>{assert.throws(()=>parse(head+'Content-Type: text/html\n\n<script>bad</script>'),/egyetlen/);assert.throws(()=>parse(head+'Content-Type: text/plain; name="x.txt"\n\nVégösszeg: 500 Ft'),/egyetlen/)});
+test('ambiguous plain alternatives rejected',()=>assert.throws(()=>parse(head+'Content-Type: multipart/mixed; boundary=q\n\n--q\nContent-Type: text/plain\n\nVégösszeg: 500 Ft\n--q\nContent-Type: text/plain\n\nVégösszeg: 600 Ft\n--q--'),/egyetlen/));
+test('malformed MIME and invalid encodings rejected',()=>{for(const t of ['Content-Type: multipart/mixed; boundary=x\n\n--x\nContent-Type: text/plain\n\nfoo','Content-Transfer-Encoding: base64\n\n%%%','Content-Transfer-Encoding: quoted-printable\n\n=GG','Content-Type: text/plain; charset=unknown\n\nfoo','Content-Type: text/plain\nContent-Type: text/html\n\nfoo'])assert.throws(()=>parse(head+t))});
+test('oversize file or decoded text rejected',()=>{assert.throws(()=>mail.read(new Uint8Array(mail.LIMIT+1)),/2 MB/);assert.throws(()=>parse(head+'\n'+'a'.repeat(20001)),/túl hosszú/)});
+test('mail never resolves conflicting amounts by guessing',()=>assert.equal(capture.receipt(parse(head+'\nVégösszeg: 1000 Ft\nFizetendő: 2000 Ft')).amount,null));

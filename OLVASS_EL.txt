@@ -1,0 +1,33 @@
+Csaladi penzugyek v0.35.42 - telepites es elesites Windows CMD-bol
+
+ELOFELTETEL (egyszer):
+  winget install OpenJS.NodeJS.LTS        (Node.js 22.13+)
+  winget install Python.Python.3.13
+  Utana uj CMD ablak. Internet kell (PostgreSQL, PDF.js, OCR, Playwright letoltes).
+
+LEPESEK (a kibontott mappaban, sorrendben, normal felhasznalokent):
+  1. 00-INDITAS.cmd   Telepiti a hianyzo osszetevoket, lefuttatja a teljes helyi QA-t
+                      (csak mesterseges adat, eles rendszert nem er el). 15-40 perc.
+                      Eredmeny: TELJES-ELLENORZES.json / .log
+  2. 01-MENTES.cmd    Neon > main ag > Connect > Connection string beillesztese.
+                      Csak olvas. Mentes + helyi visszaallitasi proba (sorszam-egyezes).
+                      Hely: %LOCALAPPDATA%\Penzugyek_Biztonsagi_Mentes
+  3. 02-ELESITES.cmd  24 oran belul. Ellenoriz: QA sikeres es azota semmi nem valtozott,
+                      friss ellenorzott mentes, eles DB jelzo = 0.35.22-minor.
+                      Netlify bejelentkezes (bongeszo), majd IGEN (hanglicenc) es
+                      ELESITES beirasa utan EGY deploy. Utana automatikus eles ellenorzes.
+                      Csak proba, deploy nelkul: 02-ELESITES.cmd --check
+  4. 03-ADATBAZIS.cmd Ugyanazon 24 oran belul, a 3. lepes utan. 6 szerverfuggveny javitasa EGY
+                      tranzakcioban (database/03541-adatvedelem.sql). Csak akkor fut, ha a 2. lepes
+                      probaja a mentes masolatan PASS volt. Adatsort nem modosit; barmely elteresnel
+                      semmi nem valtozik. ADATBAZIS beirasa utan fut.
+
+ELESITES ELOTT A NETLIFY-BAN: GMAIL_CLIENT_ID es GMAIL_CLIENT_SECRET legyen beallitva
+(kulonben a Gmail-kapcsolat nem mukodik; a 3. lepes jelzi).
+
+VISSZAALLITAS: a 3. lepes kiirja az elozo deploy cimet: Netlify > Deploys > Publish deploy.
+Az 1-3. lepes az adatbazist nem modositja. A 4. lepes visszavonasa (a 6 fuggveny eredeti
+definicioja all vissza, adatsor nem valtozik): 03-ADATBAZIS.cmd --visszaallitas
+(friss 01-MENTES.cmd kell hozza; ha egy fuggvenyt azota mas is modositott, STOP, nem ir felul).
+
+Diagnosztika (nem kell): kiadas\diagnosztika\*.cmd

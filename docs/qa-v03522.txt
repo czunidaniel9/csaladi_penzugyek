@@ -1,0 +1,25 @@
+CSALÁDI PÉNZÜGYEK 0.35.22 — HELYI QA, NEM ÉLES KIADÁS
+
+ELVÉGZETT JAVÍTÁSOK
+- Keresés után megmarad a tranzakció felosztásának gombja.
+- A kompakt áttekintésen a választható elemzési/megtakarítási panelek és a rendszer-téma helyesen jelennek meg.
+- Pontos egész-fillér alapú számítás: napló, számlaegyenleg, havi összesítések, előrejelzés, megtakarítás, keretek, kategóriaelemzés, vagyon és családi elszámolás.
+- A kézi, CSV/Excel, OCR, hangos, devizás, Gmail és offline rögzítés pontos tizedesösszegét a szerver külön kiadási jelzője engedélyezi. A jelenlegi éles 0.31-bound szerver nem ad ilyen jelzőt. Régi szerveren a Gmail pontos számlaösszegét megőrizzük a megjegyzésben, nem kerekítjük és nem könyveljük automatikusan.
+- A tizedes számlák automatikus kategóriánkénti Gmail-bontása még egészforintos szerverfeltételhez kötött. A One saját rész összege továbbra is egész forintos. Ezek nem minősülnek kész, éles fillérmigrációnak.
+- A tényleges Neon PostgreSQL 17 séma katalógusát csak olvasással ellenőriztük: a tranzakciók és számlák JSONB-összegeket tárolnak, így a régi adatok átírása nem szükséges. A validátorok két tizedesjegyre bővítésére és veszteségmentes visszaállítására helyi, szintetikus teszt SQL készült. A migráció nem futott éles adatbázison. A helyi migráció és visszaállítás valódi PostgreSQL motorral még nem igazolt. A teszt ideiglenes, localhost-only klasztert hoz létre, véletlen jelszóval, külön adatbázisokban. Tizedes tételek esetén a visszaállítás megáll, nem kerekít; a dump/restore ellenőrzi a pontos értékeket.
+- Windows pg_ctl: fájlba irányított kimenet, explicit várakozási idő és szervernapló, a háttérfolyamat örökölt pipe-jainak elkerülése. Windows alatti újrafuttatás szükséges.
+- A Python csomagok és a hordozható PostgreSQL újrahasználhatók. Hiányzó cv2 esetén csak a helyi virtuális környezet bővül. A korábbi jelszavas offline teszt a tests/legacy alatt megőrizve, mert a jelenlegi eszközkulcsos folyamat váltotta fel. Nem számoljuk sikeresnek. Az új offline tesztek a jelenlegi működést ellenőrzik. A régi felülethez tartozó tesztelvárásokat a jelenlegi működésre igazítottuk, nem hagytuk el az érintett funkciók ellenőrzését.
+
+ELLENŐRZÖTT EREDMÉNYEK
+- Node: 411/411 sikeres; forrás és kiadási struktúra PASS.
+- Böngésző: 34/36 sikeres tesztprogram, a két nativ HTTPS tárolási programot az ellenőrző környezet ERR_BLOCKED_BY_ADMINISTRATOR hibával megállította. Nincs sikeresnek nyilvánítva. A módosított családi/elemzési kód után az érintett böngészős regressziókat ismét lefuttattuk.
+- Külön új böngészős próba: hitelesített szintetikus fillér-képesség, 1234.56 pontosan továbbítva, 1.001 elutasítva, hang, nyugta, offline parser, felosztás, régi szerver korlátozása. Két Gmail böngészős próba: pontos 12345.67 az új képességnél, a régi szerveren üres összeg és pontos megjegyzés.
+- A felhasználó 0.35.21 Windows-jelentése: PDF.js, OCR, 15 natív napi ellenőrzés sikeres. A 0.35.22 csomagra ezeket újra kell futtatni. Korábbi siker nem helyettesíti a mostani teljes futást.
+- A valódi PostgreSQL motor ebben a környezetben hiányzik. Nincs SQL-motoros PASS. A Windows-indító futása itt nem ellenőrizhető.
+
+EGYETLEN HELYI INDÍTÁS
+Csomagold ki új mappába. Indítsd: 00-HIANYZO-OSSZETEVOK-ES-ELLENORZES.cmd.
+A meglévő helyi összetevőket újrahasználja. A TELJES-ELLENORZES.log és .json fájlokat küldd el. A tesztcsomag nem fog élesíteni.
+
+KIADÁSI STOP
+Szükséges: a mostani Windows helyi teljes teszt, SQL-motoros migráció és visszaállítás, teljes Gmail-archívum kompatibilitás (tizedes bontás), valódi Gmail- és fizikai iPhone-próba, aktuális ellenőrzött mentés és jóváhagyott éles migráció. A 0.35.22-minor képességjelző jelenleg csak a tesztben létezik, éles szerveren nincs aktiválva. Éles adatbázis-írás, Netlify build/deploy és új felhős erőforrás nem történt. A Neon séma és csomaghasználat ellenőrzése olvasási művelet volt az ingyenes csomagban.

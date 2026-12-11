@@ -1,0 +1,2 @@
+PASS: delayed remembered session does not display sign-in
+PASS: no session displays sign-in only after check

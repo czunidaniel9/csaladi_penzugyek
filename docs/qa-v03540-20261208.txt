@@ -1,0 +1,28 @@
+CSALÁDI PÉNZÜGYEK – v0.35.40 – EGYBEN, HELYI KIADÁSJELÖLT
+1. Bontsd ki ezt a ZIP-et egy új mappába.
+2. Csak a 00-INDITAS.cmd fájlt indítsd el. A már telepített helyi QA-környezetet használja.
+3. A cél 43/43 PASS; helyi QA OK esetén a 00-INDITAS.cmd 0-val lép ki.
+   Ha STOP, a TELJES-ELLENORZES.json és .log fájlokat küldd el.
+   Nincs automatikus élesítés, Git push, Netlify build vagy Neon-írás.
+
+Az előző v0.35.39 csomag felhasználói Windows-jelentése: 43/43 PASS, 507/507 Node.
+Az új csomag változásai:
+- Összegelrejtés: a képernyők, a dátumok, kategóriák, számlák és vezérlők megmaradnak,
+  a formázott összegek maszkolva jelennek meg. A szerkesztett és exportált eredeti adatok megmaradnak.
+- Pénzügyi terek: egyértelmű pipálható többes kijelölés, darabszám, inaktív törlés üres
+  kijelölésnél, törlés után zárt választó. Tulajdonosi jogosultság és visszaállítható Lomtár.
+- Gmail: az összeg előtti HUF: jelölés felismerése; a nem egyező tételek továbbra is ellenőrzendők.
+- Megtartott funkciók, húsz hang, színkeverő, számológép, diagramok és offline működés.
+
+Közvetlenül ellenőrzött v0.35.40: 511/511 Node; 39 Python böngészőteszt szintaktikai ellenőrzése.
+A két eredeti MoneyManager JSON 189+425=614 sora hibamentesen beolvasható,
+ismételt importáláskor nulla új duplikáció. A magánadatok nincsenek a csomagban.
+Valódi Gmail One értesítő: kereskedő, összeg, határidő sikeres; fillérpontos bontás sikeres.
+Két valódi PDF-ből helyi szövegkinyerés és teljesösszeg-felismerés; az eltérő tételsorok
+ellenőrzendők, nem automatikusan könyveltek. Ez nem igazolja az app saját OAuth-folyamatát.
+Neon main: csak olvasással ellenőrizve, marker 0.35.22-minor, mind az öt Gmail-tábla megvan.
+Nincs új adatbázismódosítás vagy deploy.
+
+Hátravan: v0.35.40 valódi Windows böngészőpróba (itt nincs működő Chromium);
+az app saját OAuth-folyamata, fizikai iPhone, hanglicencek végső igazolása, aktuális
+visszaállítható production mentés. A kiadási kapu zárva marad. Ez nem production csomag.

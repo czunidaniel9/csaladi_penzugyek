@@ -1,0 +1,4 @@
+PASS: One separate share, full amount preserved, planned invoice, cancel saves nothing
+PASS: product details and Edzés category
+PASS: defer, restore, skip, undo, no ledger mutation
+PASS: actionable reconnect, existing review cards preserved

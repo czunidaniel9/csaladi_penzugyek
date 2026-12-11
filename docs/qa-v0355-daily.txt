@@ -1,0 +1,2 @@
+{'ok': True, 'checks': ['favorite_order', 'compact_daily_entry', 'amount_and_voice_format', 'monthly_summary', 'system_theme', 'encrypted_offline_drafts', 'reconnect_sync', 'lost_response_no_duplicate', 'password_free_reopen', 'conflict_preserved', 'read_only_gate']}
+PASS: 11 browser-flow checks (test adapters, native browser storage not verified)

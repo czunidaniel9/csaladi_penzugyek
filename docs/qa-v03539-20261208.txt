@@ -1,0 +1,20 @@
+CSALÁDI PÉNZÜGYEK – v0.35.39 – JAVÍTOTT HELYI QA
+1. Bontsd ki ezt a ZIP-et egy új mappába.
+2. Csak a 00-INDITAS.cmd fájlt indítsd el. A korábban telepített helyi QA-környezetet használja.
+3. A cél: 43/43 PASS; helyi QA OK esetén a 00-INDITAS.cmd 0-val lép ki.
+   Ha STOP, a TELJES-ELLENORZES.json és .log fájlokat küldd el.
+   Nincs automatikus élesítés, Git push, Netlify build vagy Neon-írás.
+   
+v0.35.38 Windows-napló: 39/43 PASS, 4 FAIL. A PostgreSQL mesterséges migráció,
+mentés/visszaállítás, PDF, valamint a tényleges helyi OCR-felismerés sikeres.
+A három elavult böngészőteszt javítva: az 500 Ft-ot 5-0-0 gombokkal viszi be,
+és továbbra is ellenőrzi a mentett összeget, a dátumot, a kategóriát és a jogosultságokat.
+A natív offline próbához a helyi HTTP-szerver mind a húsz WAV hangot is kiszolgálja.
+A cache-ellenőrzés pontosan a hét alapfájlt és a húsz hangot várja; a hiányzó kérés látható a naplóban.
+Új HTTP- és service-worker regresszió (szimulált Cache API), billentyűszelektor-ellenőrzés.
+507/507 Node teszt sikeres, a 39 Python böngészőteszt szintaktikai ellenőrzése sikeres.
+A v0.35.39 teljes Windows böngészőtesztje még szükséges; a fejlesztői gépen a Chromium futtatható bináris hiányzik.
+Az app funkcióit ebben a célzott QA-javításban nem módosítottuk; a verzió- és cache-azonosító frissült.
+A valódi Gmail-integráció, fizikai iPhone, hanglicencek, a még nyitott UX-elfogadás
+és az aktuális ellenőrzött éles mentés továbbra is kiadási feltétel.
+Nem éles kiadás. A korábbi éles alkalmazás változatlan.

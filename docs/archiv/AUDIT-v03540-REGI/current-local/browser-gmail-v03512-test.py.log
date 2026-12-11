@@ -1,0 +1,3 @@
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes

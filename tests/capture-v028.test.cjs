@@ -1,0 +1,7 @@
+'use strict';const {test}=require('node:test'),a=require('node:assert/strict'),c=require('../public/capture-v028.js');
+const cases=[['Végösszeg: 12 345 Ft',12345],['Fizetendő összeg:\n12.345,00 HUF',12345],['Bruttó összesen: 2\u202f500 Ft',2500],['Végösszeg: 1 200,50 Ft',null],['Végösszeg: -500 Ft',null],['Végösszeg: 100 Ft\nÖsszesen: 200 Ft',null],['Végösszeg: 100 Ft\nÖsszesen: 100 Ft',100],['Végösszeg: 100 Ft 200 Ft',null],['ÁFA: 100 Ft',null],['Végösszeg: 1 00 Ft',null],['Végösszeg: 1000000000001 Ft',null]];
+for(const [s,n] of cases)test('Nyugta: '+s,()=>a.equal(c.receipt(s).amount,n));
+test('dátum csak egyértelmű érvényes napon',()=>{a.equal(c.receipt('2026.02.29\n2026.12.02').date,'2026-12-02');a.equal(c.receipt('2026.12.01 2026.12.02').date,'');});
+for(const [s,amount,query] of [['tankolás 10 000 forint',10000,'tankolás'],['bevásárlás tízezer forint',10000,'bevásárlás'],['kávé kétezer-ötszáz forint',2500,'kávé'],['tankolás 12 000 Ft és 5 000 Ft',null],['étel 1200,50 forint',null],['étel -500 forint',null],['étel 500 forintot',500,'étel'],['sport húszezer forint',20000,'sport'],['egy könyv ezerötszáz forint',1500,'egy könyv']])test('Hang: '+s,()=>{let r=c.voice(s);a.equal(r.amount,amount);if(query!==undefined)a.equal(r.query,query);});
+
+test('Negatív hangösszeg szóközzel és szóval',()=>{a.equal(c.voice('étel - 500 forint').amount,null);a.equal(c.voice('étel mínusz ötszáz forint').amount,null);});

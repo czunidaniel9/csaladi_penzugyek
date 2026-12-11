@@ -1,0 +1,24 @@
+CSALÁDI PÉNZÜGYEK v0.28 – ÖSSZEVONT KIADÁSJELÖLT / NEM ÉLES TELEPÍTŐ
+
+A v0.27 integrált alkalmazásból készült. Az előző csomagokat őrizd meg. A jelen csomag nem indít deploy-t, SQL-migrációt, fizetős API-t vagy CI-t. A szerveroldali források, SQL-fájlok és Netlify-konfiguráció változatlanok a v0.27-hez képest. A docs/EREDETI-* és korábbi QA-jegyzőkönyvek történetiek, nem telepítési utasítások.
+
+MEGLÉVŐ FUNKCIÓK
+- Nappali alapértelmezés, esti mód, nagy gyorsgombok, kedvencek, naptár és diagramok.
+- Pénzügyi terek, számlák, költségtervezés, megtakarítások, családi elszámolás, háromhavi előrejelzés.
+- QR-kódos MFA; választható megjegyzett munkamenet legfeljebb 30 napig, legfeljebb az eredeti Auth munkamenet végéig. Új vagy lejárt munkamenetnél MFA szükséges. Saját eszközök listája, másik munkamenet MFA-jogosultságának visszavonása. A megjegyzett igazolás eredethez kötött IndexedDB AES-GCM tárolóban van, nem véd az azonos eredetű kódfuttatás (XSS) ellen.
+- Titkosított, teljes időszakos előzménymentés az engedélyezett aktív és archivált terekről; jogosultságtól függő napló/taginformációk; visszaállítás új saját térbe. Nem teljes adatbázis-mentés, nem állítja vissza az eredeti tagságot, meghívókat, hitelesítési adatokat vagy korábbi szerveres mentéseket. A szerveroldali bővítések élesítése még nem történt meg.
+- Szuperadmin: mások tereihez naplózott olvasási jogosultság; mások adataihoz nincs általános írási jog. Tulajdonosok és szerkesztők a saját vagy engedélyezett terekben írhatnak.
+
+v0.28 ÚJ
+- Helyi nyugta-/számlaszöveg-feldolgozás: egyértelmű pozitív egész forintösszeg, magyar ezres tagolás és ,00; ellentmondó vagy nem egész összeget nem talál ki. Egyértelmű érvényes dátumot ajánl, nem írja felül a kézzel megadott eltérő dátumot.
+- Hangbevitel: számjegyes és több gyakori magyar számnévi összeg felismerése. Nem ír felül már megadott összeget, nem ment automatikusan, a felismert kategóriát ellenőrizni kell. Az alkalmazás továbbra sem tartalmaz saját, általános OCR- vagy beszédfelismerő motort. A natív böngészős OCR nem minden eszközön érhető el. A beszédfelismerő külső szolgáltatást használhat; ehhez külön megerősítés kell. Támogatás nélkül kézi rögzítés.
+- Aszinkron felismerési válaszok csak az eredeti nyitott tételszerkesztőben, azonos térben és fiókban alkalmazhatók. Késve érkező eredmény nem ír át másik tételt. Nincs párhuzamos pénzügyi adattárolás.
+- Egyetlen összevont helyi tesztparancs: node tests/run-final-qa.cjs. Függőségek: meglévő Node.js, Python, Playwright és Chromium. A tesztkörnyezet Linux; a böngészőtesztek az /usr/bin/chromium útvonalat használják. A Windows TELEPITES.cmd nem telepít függőséget, nem élesít, és csak megfelelően előkészített tesztkörnyezetben futtatható. Hiányzó függőség esetén hibával megáll. A Node tesztek külön: node tests/run-tests.cjs.
+
+ÖSSZEVONT HELYI QA – 2026-12-02
+92/92 Node.js programteszt, kiadási és statikus ellenőrzés PASS; 14/14 Chromium böngészős tesztprogram PASS. Összesen 15/15 tesztprogram (Node+statikus ellenőrzés egy program, böngésző 14). A teljes napló: docs/qa-v028-local.txt. A böngészőtesztek mesterséges adatokkal, szimulált szerverrel és blokkolt külső kérésekkel futottak. Hangfelismerő adaptert használnak, nem fizikai mikrofont; a tényleges titkosítás külön WebCrypto-tesztekben ellenőrzött. A korábbi valódi PostgreSQL tesztágon végzett v0.25/0.27 próbák eredményei a docs/sql-qa-v026.txt és docs/sql-qa-v027.txt fájlokban vannak, ebben a körben nem indult új felhős teszt.
+
+ÉLESÍTÉSI KAPUK – NEM TELJESÜLTEK MÉG
+Lásd docs/EGYETLEN-ELESITESI-TERV.txt. Az új SQL-t ne futtasd élesben, a Netlify-ra ne töltsd fel ezt a csomagot. A teljes szuperadmin export- és konkurens visszaállítási szerverteszt, az érvényes Auth/JWT HTTP-kapcsolat, natív IndexedDB többfüles próbája, fizikai mobil és visszaállítható éles mentés ellenőrzése hátravan. A szolgáltatói engedély és a számlatulajdonosi jóváhagyás nélküli valódi banki hozzáférés, valamint e-mail OAuth nincs bekapcsolva. A Sandbox és a kézi import továbbra is rendelkezésre áll. A jogi oldalak tervezetként jelöltek.
+
+KÖLTSÉG AZ AKTUÁLIS KÖRBEN: 0 Netlify-deploy, 0 fizetős API, 0 új Neon-erőforrás, 0 éles adatírás. A felhasználó fiókjának tényleges szabad keretét nem ellenőriztük újra.

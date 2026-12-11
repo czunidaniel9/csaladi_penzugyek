@@ -1,0 +1,8 @@
+Release: v0.33.2 development candidate only; production stays unchanged.
+- 137/137 Node tests passed; static release checks passed.
+- Chromium responsive layout and mocked API regression passed (320–1280 px).
+- 9 daily-use browser-flow checks passed with simulated browser storage/locks and AES-GCM/PBKDF2 in Python: favorites, monthly summary, theme, two encrypted drafts, reconnect append-only sync, lost-response reconciliation, incorrect password, conflict retention, read-only gate.
+- Actual native browser WebCrypto/storage/Web Locks and OCR WebAssembly: pending. The managed browser policy blocks localhost; no restrictions were bypassed. 01-OCR-ELOKESZITES.cmd runs 9 native browser checks before npm pack and real local OCR; all backend calls in daily tests are simulated. No live data or production credentials used.
+- Offline capture is opt-in, for new income/expense drafts in an already authenticated, open app, using existing accounts/categories. A separate local passphrase is needed; reopening requires online authentication and the passphrase. Browser storage deletion or password loss can lose unsynced drafts. No offline ledger or offline auth. Reconnect auto-sync requires the vault to be unlocked and no other unsaved changes; ambiguous conflicts require manual review.
+- Favorites are per account on this device. Existing generic preferences are not copied across accounts.
+- No database changes, no Netlify build/deploy, no paid API. The deploy launcher is intentionally blocked.

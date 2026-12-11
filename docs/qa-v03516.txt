@@ -1,0 +1,21 @@
+V0.35.16 — OSSZEVONT QA JELENTES
+
+Igazolt helyi eredmenyek:
+- A v0.35.15 kiindulo 303 tesztje sikeres. A vegso valtozat 311/311 Node tesztet teljesitett. A release asset/HTML ID/JS szintaxis/jogi oldalak/verzioellenorzes sikeres. Reszletes tesztkimenet: qa-v03516-node.txt.
+- 8/8 kivalasztott bongeszos program sikeres, szintetikus levelek/API-k/adatok. A tesztprogramok nem a felhasznalo fizikai telefonjat vagy Gmail-fiokjat vizsgaljak. A szimulalt offline teszt 11 folyamatellenorzese nem nativ WebCrypto/IndexedDB-igazolas. Reszletek: qa-v03516-browser.txt.
+- A repository PDF- es PNG-fixture-jeinek tenyleges helyi feldolgozasa Poppler pdftotext / Tesseract hun+eng motorral es az alkalmazas parserével: 3/3 sikeres. 189990 Ft es Samsung TV; ket teteles PDF 1,45 Ft egyezesi elterese jelolve; nyugta Lidl 12490 Ft, helyes datum. Nem PDF.js/Tesseract.js bongeszos E2E. Reszletek: qa-v03516-media.txt.
+
+Forrasmodositasok:
+1. A Gmail parser ekezet nelkuli termek, brutto vegosszeg es fizetendo osszeg mezoket is felismer; a szerver mirror szinkronban van. Regression test added.
+2. A napi Gmail-mentes SQL-jeloltben kulon titkositott, byte-alapon csoportositott reszek, titkositott fejlec, reszszam/rekordszam-ellenorzes, felhasznalo/ter/nap/reszazonosito kotes. A nagy archivum napi mentese mar nem hivja a korlatozott egyfajlos exportot. A teljes egyfajlos export meretkorlatja megmaradt. Nagy archivum eseten a napi mentes tovabbra is tarhelyet, CPU-t es idot igenyel; valodi terhelesmeres nincs. A visszaallitasi terv reszenkent olvas, ellenorzi a hianyokat/utkozeseket; a forrasmentest megorzi az utolso beillesztes vegeig, csak utana tisztitja a retenciot. A reszek kaszkadosan torlodnek a mentessel. SQL ellenorzesek itt statikusak, nem SQL-futtatasi igazolasok.
+3. A tests/ledger-minor-v03516.cjs pontos BigInt fillermodell, a regi egesz forintos nyitok es tetelosszegek v2 string formatumba konvertalasanak es visszaforditasanak probaja. A tort fillert elutasitja, veszteseges visszairast tiltja. Nincs bekotve az eles/QA appba, nem a teljes penzugyi naplo migracioja; tervek, celok, importok, API, offline adat es valodi schema migracioja meg hianyzik. A jelenlegi HUF-formatumot szandekosan nem modositottuk.
+4. 02-HELYI-POSTGRES-QA.cmd es tests/postgres-v03516-local.cjs: friss helyi PostgreSQL klaszter izolalt random porttal, helyi jelszoval, szintetikus schemaval; nagy archivum, visszaallitas, hianyzo resz, hozzafereces-ellenorzes, pg_dump/pg_restore es rollback tesztterv. A postgres parancsok hianya miatt futtatasa blokkolt ebben a kornyezetben. A teszt sem a valodi Neon Auth/MFA megvalositas, sem a produkcios schema/adat visszaallitas igazolasa. A csomag 00 helyi kapuja most ezt a probat is megkoveteli. A 01 kiadasi kapu feltetel nelkul STOP.
+
+Megmaradt kiadasi akadalyok:
+- A teljes naplo fillerre atallasa, valodi production schema es meglvo adatok migracioja, szerveroldali ellenorzesek es visszaallitas.
+- Valodi PostgreSQL-futtatas; nincs helyi postgres binaris. Neon free plan metaadat ellenorizve, de a fennmarado kvota nem igazolt. Meglevo backup agakhoz nem nyultunk, uj ag/compute nem jott letre. Egyfajlos export tovabbra is meretkorlatos.
+- Valodi alkalmazason beluli Gmail OAuth es a felhasznalo szamlai; a QA csomag nincs elesitve es a connector nem helyettesiti az app sajat OAuth-kapcsolatat.
+- A bongeszos PDF.js/Tesseract.js runtime meg nincs telepitve, a nativ secure-context offline proba a kornyezet blokkolasa miatt nem futott, fizikai iPhone nem elerheto. Reszletek: qa-v03516-blocked.txt.
+- Teljes RED TEAM kiadasi jovahagyas nem adhato. A 311 teszt nem garantalja minden hiba megtalalasat.
+
+Koltseg/infra: 0 Netlify build/deploy; 0 adatbazis SQL muvelet a felhoben; csak Neon projekt/ag/csomag metaadat lekerdezes. Nem hoztunk letre fizetos vagy uj cloud eroforrast, nem modositottunk eles adatot.

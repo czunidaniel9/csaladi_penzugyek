@@ -1,0 +1,8 @@
+PASS: 134/134 Node regression tests and release asset checks.
+PASS: actual Chromium, simulated secure server; widths 320–1280 px.
+PASS: permanent Other tile, free text, type inference from exact known names, explicit override, one mock write; viewer cannot write.
+PASS: mocked OCR results populate fields without writing; late results cannot overwrite another editor.
+PASS: native Tesseract recognition on synthetic test receipt with included Hungarian/English language models: Lidl, 12 490 Ft, 2026-12-03, Bevasarlas.
+PENDING: actual Tesseract.js/WebAssembly browser recognition. This environment could not resolve the public npm registry. The Windows preparation command downloads pinned packages and runs a real isolated Chrome/Edge OCR test before writing OCR-VERIFIED.json.
+PENDING: iOS/Android device test; real receipts vary.
+No Netlify deploy, database modifications or paid OCR requests.

@@ -1,0 +1,2 @@
+PASS: selected email parsed locally, explicit recognition, no automatic save
+PASS: spoken Hungarian amount, stale recognition isolation, ambiguous receipt, manual amount protection, no automatic financial writes, viewer control

@@ -1,0 +1,19 @@
+CSALÁDI PÉNZÜGYEK v0.35.23 — ÖSSZEVONT HELYI QA
+
+Elvégzett javítások:
+- A Gmail kategóriabontás fillérben számít és a pontos kategóriaösszegeket adja át, csak ellenőrzött szerverképesség mellett. A régi szerveren továbbra sem engedi a törtforintos könyvelést. A figyelmeztetéssel, részfizetéssel, bizonytalan vagy hiányos tételekkel érkező számlák bontása tiltott.
+- A One saját részének megadása két tizedesjegyű, az eredeti számlaösszeg változatlan. A család fennmaradó része egész fillérek kivonásával keletkezik. A régi szerveren nem helyettesíti és nem kerekíti a törtforintos saját részt. A felhasználó külön választhat teljes számlát.
+- A Gmail SQL kategóriabontási jelölt ellenőrzi a pontos összeget, a filléren aluli értékeket, a felső határt és a null értékű pontosösszeg fallbackjét. A jelölt SQL továbbra is csak helyi próbára szolgál. Új motoros integrációs fixture ellenőrzi az elutasítást, a kategóriaösszegeket, az archívumot és az ismételt mentést; a fixture saját tranzakcióját visszagörgeti. A pénzügyi validátorok korábbi migrációs és dump/restore próbája változatlan.
+- PostgreSQL: a pg_ctl háttérindítást a Windows pipe-időtúllépéstől függetlenítettük. Külön, véletlen jelszóval hitelesített loopback kapcsolat ellenőrzi, hogy valóban a friss tesztklaszter adatmappája működik. Szervernapló és indítónapló hiba esetén. Nem csatlakozik meglévő adatbázishoz. A korábban letöltött komponenseket újrahasználja.
+- Helyi QA jelentés a futás közben RUNNING, lezárva LOCAL_QA_ONLY vagy STOP; productionRelease mindig BLOCKED.
+
+Tényleges ellenőrzés:
+- Node 415/415, forrásstruktúra PASS.
+- Teljes böngészős kör 34/36, két natív HTTPS teszt ERR_BLOCKED_BY_ADMINISTRATOR miatt nem futott. Loopback kísérlet ugyanezzel a tiltással állt meg; az eredeti HTTPS fixture-eket visszaállítottuk, nincs tesztmegkerülés. A Windows v0.35.21 naplóban az első natív tárolási teszt PASS, a második 11 sikeres ellenőrzés után egy elavult 9-es darabszám-elvárás miatt állt meg; azt a v0.35.22 már javította. Ez nem igazolja az új verziót.
+- Gmail célzott böngészős próba: 750.23 + 500.34 = 1250.57, eredeti dokumentum és két naplósor megmarad. One: 39547.56 eredeti összeg, 10000.23 saját rész mentve, eredeti összeg archívumban. Mock API, nem valódi Gmail/Neon.
+- PostgreSQL motor nincs telepítve ebben a fejlesztői környezetben, így a SQL-próbákat itt nem tudtuk lefuttatni. A Windows indító új futása szükséges. A valódi Gmail OAuth és fizikai iPhone nincs igazolva. Korábbi Windows PDF/OCR/native daily eredmények nem helyettesítik az új csomag eredményeit.
+- Az éles 0.31-bound szerver nem tud törtforintot menteni. A 0.35.22-minor protokollképesség tesztelt kliensoldalon, de az éles jelző aktiválása külön, ellenőrzött mentés és jóváhagyott adatbázis-migráció után lehetséges. Az archívum és a validátor SQL itt csak QA jelölt.
+
+Egyetlen helyi teendő: 00-HIANYZO-OSSZETEVOK-ES-ELLENORZES.cmd normál felhasználóként. Küldd el a JSON-t és naplót. A korábbi telepítést nem kell eltávolítani. A teszt nem kér éles Gmail jelszót és nem ír éles adatot.
+
+Valódi eszközpróba az ellenőrzött kiadás után, egy alkalommal: Gmailben ellenőrizd a One számla teljes összegét/saját részt és egy tételes PDF termékeit; ne hagyj jóvá hibás tételt. iPhone Safari/PWA: újranyitás, MFA meglévő eszközön, nyugtafotó, offline próbatétel és egyszeri szinkron. Ezeket a szintetikus tesztek nem helyettesítik. Éles adat csak mentés után, visszaállítható módon módosítható. Netlify build/deploy és felhős írás nem történt.

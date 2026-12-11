@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/data/finance-v0355/tests/browser-capture-v028-test.py", line 16, in <module>
+    page.click('#quickVoice');page.evaluate("__speech[0].onresult({results:[[{transcript:'tankolás tízezer forint'}]]})");assert page.locator('#txAmount').input_value()=='10000';assert page.locator('#txSearch').input_value()=='tankolás';assert page.evaluate('__writes')==0
+                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+1

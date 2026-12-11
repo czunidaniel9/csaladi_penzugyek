@@ -1,0 +1,9 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const c=require('../public/capture-v028.js'),entry=require('../public/entry-v032.js'),src=fs.readFileSync(require.resolve('../public/quick-v08.js'),'utf8'),ctx=vm.createContext({});vm.runInContext(src.slice(0,src.indexOf('const normalized')),ctx);const amount=vm.runInContext('parseAmount',ctx);
+test('receipt negative sign without colon cannot become an expense',()=>{for(const t of ['Végösszeg -500 Ft','Végösszeg –500 Ft','Végösszeg −500 Ft'])a.equal(c.receipt(t).amount,null);});
+test('receipt and voice refuse clipped sources',()=>{a.equal(c.receipt('Végösszeg: 100 Ft\n'+' '.repeat(20000)+'\nÖsszesen: 200 Ft').amount,null);a.equal(c.voice('étel 500 forint'+' '.repeat(500)+'200 forint').amount,null);});
+test('receipt and voice reject mixed grouping separators',()=>{a.equal(c.wholeHuf('1.234 567'),null);a.equal(c.voice('étel 1 234.567 forint').amount,null);});
+test('manual calculator never rounds an imprecise intermediate floating point value',()=>{a.equal(amount('1000000000000000000+1000-1000000000000000000'),1000);a.equal(amount('0,1+0,7+0,2'),1);a.equal(amount('1/3*3'),1);a.ok(Number.isNaN(amount('1/0')));});
+test('manual calculator rejects malformed grouping, supports valid Hungarian grouping and precedence',()=>{for(const x of ['1 2 3','12 34','1\t000','1\n000','12  345'])a.ok(Number.isNaN(amount(x)),x);a.equal(amount('1 234 + 5 * 2'),1244);a.equal(amount('1\u202f234'),1234);a.equal(amount('2/4*10'),5);a.ok(Number.isNaN(amount('2/3')));});
+test('foreign currency input rejects malformed numeric grouping',()=>{a.throws(()=>entry.convert('EUR','1 2 3','400'));a.throws(()=>entry.convert('EUR','10','4 0 0'));a.equal(entry.convert('EUR','1 234,50','400').huf,493800);});

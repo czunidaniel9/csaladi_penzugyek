@@ -1,0 +1,8 @@
+Felhasználó által bemásolt eredmény (nem az eredeti JSON-fájl):
+PASS: célzott forrásjavítás; eredeti fájlok mentve.
+PASS: 416/416 Node teszt.
+Native offline cold-start QA: csak helyi mesterséges adatok.
+PASS: 15 daily browser checks, native encryption, cold-start UI and simulated API, no live data
+PASS: 15/15 napi ellenőrzés, titkosított helyi mentés, újranyitás, szinkron.
+A korábbi PostgreSQL/PDF/OCR teszteket nem futtattuk újra; azok a v0.35.23 naplójában vannak.
+Eredmény: 0. Nincs élesítés.

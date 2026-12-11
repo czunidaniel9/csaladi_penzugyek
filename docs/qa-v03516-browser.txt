@@ -1,0 +1,60 @@
+=== browser-auth-flash-v0356-test.py.log ===
+PASS: delayed remembered session does not display sign-in
+PASS: no session displays sign-in only after check
+PASS: network error shows retry, not sign-in; retry restores session
+
+=== browser-daily-simulated-v0332-test.py.log ===
+{'ok': True, 'checks': ['favorite_order', 'compact_daily_entry', 'amount_and_voice_format', 'monthly_summary', 'system_theme', 'encrypted_offline_drafts', 'reconnect_sync', 'lost_response_no_duplicate', 'password_free_reopen', 'conflict_preserved', 'read_only_gate']}
+PASS: 11 browser-flow checks (test adapters, native browser storage not verified)
+
+=== browser-gmail-mime-v0359-test.py.log ===
+PASS: missing/duplicate MIME part IDs use stable distinct fallback IDs (PDF decoder mocked)
+PASS: actual MIME processing, detailed HTML, integer amounts, Hungarian date, hidden HTML ignored, scripts inert, conflict held for review
+
+=== browser-gmail-store-v03513-test.py.log ===
+PASS: synchronized skip/undo, stale revision rejected, explicit refresh required
+PASS: archive and ledger sent in one request; failed save remains dirty; retry preserves all 150 items; no raw mail body
+PASS: daily backup list and read-only restore preview, no writes (mocked API)
+PASS: approved split saves both categories with one archived invoice; exact total and linked IDs
+PASS: exact category proposal, existing planned payment edited without new expense, explicit submit required
+
+=== browser-gmail-v03512-test.py.log ===
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes
+
+=== browser-hardening-v0355-test.py.log ===
+(320, 568) {'scroll': 569, 'height': 552, 'bottom': 547, 'vh': 568}
+(390, 664) {'scroll': 620, 'height': 620, 'bottom': 625.90625, 'vh': 664}
+(430, 844) {'scroll': 625, 'height': 625, 'bottom': 718.546875, 'vh': 844}
+(1280, 800) {'scroll': 633, 'height': 633, 'bottom': 704.328125, 'vh': 800}
+PASS: fast touch sequence 120000 zoom 1
+PASS: fast touch sequence 55000 zoom 1
+PASS: fast touch sequence 20000 zoom 1
+PASS: compact layout, amount, income, quick expense save, other, category change
+PASS: optional name, no auto input focus, double zero
+PASS: one tap navigation
+PASS: budget creation and threshold warning
+PASS: Gmail long strings fit 320/390/430px, original source, sticky close
+PASS: new entry uses today, repeated submit writes one record
+PASS: stale editor cannot write as viewer
+PASS: invoice conflict is not silently assigned an amount
+
+=== browser-layout-v0355-test.py.log ===
+PASS: permanent Other tile, free name and default category, learned type, manual type preserved, single write, mocked OCR fill, stale OCR isolation
+PASS: compact app shell, navigation, mobile widths, settings-only install/account/backup/favorites, category editor, search, automatic type, grouped amount, secure single save, read-only gate
+
+=== browser-mobile-v0354-test.py.log ===
+(320, 568) {'scroll': 569, 'height': 552, 'bottom': 547, 'vh': 568}
+(390, 664) {'scroll': 620, 'height': 620, 'bottom': 625.90625, 'vh': 664}
+(430, 844) {'scroll': 625, 'height': 625, 'bottom': 718.546875, 'vh': 844}
+(1280, 800) {'scroll': 633, 'height': 633, 'bottom': 704.328125, 'vh': 800}
+PASS: fast touch sequence 120000 zoom 1
+PASS: fast touch sequence 55000 zoom 1
+PASS: fast touch sequence 20000 zoom 1
+PASS: compact layout, amount, income, quick expense save, other, category change
+PASS: optional name, no auto input focus, double zero
+PASS: one tap navigation
+PASS: budget creation and threshold warning
+PASS: Gmail long strings fit 320/390/430px, original source, sticky close
+

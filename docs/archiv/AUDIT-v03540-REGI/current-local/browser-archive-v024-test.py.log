@@ -1,0 +1,2 @@
+PASS: browser UI multi-export (mock crypto), invalid password, validated extract, historic data preserved, empty space extract, no server writes, cleanup
+PASS: authenticated archive containing duplicate space IDs rejected

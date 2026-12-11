@@ -1,0 +1,7 @@
+v0.35.13 — local QA, no production access
+- Node regression suite: 284 tests passed, zero failed/skipped. Includes 6 new store tests, one of which is a static SQL contract test, NOT actual PostgreSQL execution.
+- Release asset existence, HTML IDs and JavaScript syntax checks: PASS.
+- Chromium with synthetic fixtures/mocked Gmail and Neon: browser-gmail-store-v03513-test.py PASS (skip/undo, stale revision, failed save and retry, complete 150-item archive request, omitted raw body/mailbox).
+- Chromium previous regression programs: browser-gmail-v03512-test.py, browser-gmail-v03511-test.py, browser-gmail-mime-v0359-test.py PASS.
+- Live SQL/role/backup/restore/atomicity not verified. Native PDF/OCR, offline, actual Gmail and physical iPhone not tested in this round.
+- Deployment command and preflight intentionally STOP. No production modification, build, deployment or paid API usage.

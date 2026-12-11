@@ -1,0 +1,1 @@
+192/192 Node. Chromium mobile mocked API: amounts, touch, optional name, one-tap nav, budget save/warning, long Gmail cards. Bank OAuth isolation tested with synthetic state; standalone old bank callback browser suite timed out, not claimed as passed. Real iOS and real Gmail invoices still unverified. No production change, no deploy.

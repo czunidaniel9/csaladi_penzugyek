@@ -1,0 +1,19 @@
+CSALÁDI PÉNZÜGYEK v0.29 – ÖSSZEVONT KIADÁSJELÖLT / NEM ÉLES TELEPÍTŐ
+
+A v0.28 továbbfejlesztése, az előző funkciók megtartásával. A bankkapcsolat továbbra is Sandbox / kézi import; éles bankkapcsolat nincs engedélyezve. A fájl nem indít deploy-t vagy migrációt.
+
+ÚJ v0.29
+- Helyben kiválasztható .eml e-mail-fájl, egyszerű szöveges levéltörzs, UTF-8 és támogatott MIME-kódolások. HTML, csatolmány és külső erőforrás nincs betöltve. Kézi ellenőrzés és mentés szükséges. Automatikus postafiók-hozzáférés nincs, ahhoz külön OAuth-beállítás és felhasználói hozzájárulás szükséges.
+- A függőben lévő 027 migrációban a biztonsági kiadásellenőrző javítása: pontos RPC-aláíráslista, anonim hozzáférés korlátozása. A régi ellenőrző a három új MFA RPC engedélyezése után blokkolta a biztonságos kiadást a tesztágon.
+- Új 029 migráció: a napi szervermentések visszaállítása is a 025 idempotens másolati mechanizmusát használja. Az eredeti tér változatlan. Az ismételt azonos visszaállítás ugyanarra a másolatra mutat.
+
+TESZTEK 2026-12-02
+101/101 Node.js programteszt, statikus ellenőrzés PASS; 14/14 Chromium böngészős tesztprogram PASS. A teljes helyi parancs az utolsó tesztnél külső időkorlátba ütközött; azt változatlan forráson külön sikeresen újrafuttattuk. A részletes napló a docs/qa-v029-local.txt. A böngészőtesztek szimulált szerverrel futottak, nincs valódi banki vagy e-mail API. A valódi PostgreSQL ellenőrzések összefoglalója: docs/sql-qa-v029.txt.
+
+ÉLESÍTÉSI KAPUK
+A 025, 027 és 029 migrációs fájlok a database/pending könyvtárban vannak; NEM FUTTATHATÓK ÉLESBEN a környezet és a független mentés igazolása nélkül. A tesztágon a már korábban felvitt 025/027 SQL-hez a javított kiadásellenőrzőt és a 029 mentési függvényt adtuk hozzá; a teljes migrációs lánc és visszaállítás egy friss adatbázismásolaton még külön ellenőrzendő.
+Éles HTTP/JWT és MFA bejelentkezési teszt, natív IndexedDB többfüles próba, fizikai mobilos kamera/mikrofon, egyidejű szerveroldali visszaállítás, független éles adatbázismentés és visszaállítási próba, végleges adatkezelési szabályok és aktuális keretellenőrzés hátravan. A szerveroldali szerepkörteszt mesterséges identitással, elkülönített ágon sikeres. Automatikus postafiók-hozzáférés nincs engedélyezve. A v0.29 nem igazolt 100%-os éles kiadás.
+
+KÖLTSÉG: 0 új Netlify deploy/build, 0 fizetős API, 0 új Neon-erőforrás, 0 éles adatírás. A korábbi ideiglenes Neon QA-ágon futtatott lekérdezések a Neon számítási keretét használhatják. A tényleges keretfogyasztás nem lett újra lekérve.
+
+Helyi tesztparancs: node tests/run-final-qa.cjs. Függőségek: Node, Python, Playwright, Chromium (/usr/bin/chromium a jelenlegi Linux tesztekben). TELEPITES.cmd kizárólag helyi QA-t futtat. További részletek: docs/EREDETI-v028-OLVASS_EL.txt és docs/EGYETLEN-ELESITESI-TERV.txt.

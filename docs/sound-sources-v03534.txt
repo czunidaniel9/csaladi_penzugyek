@@ -1,0 +1,3 @@
+Felhasználó által feltöltött hangok. Eredeti fájlnevek és módosítások: public/sounds-v03534/manifest.json.
+A forráslicencek önálló ellenőrzése és szükséges attribúció a nyilvános kiadás előtt még szükséges.
+Helyi mono PCM, 24 kHz, max 1,98 s, rövid fade és RMS/csúcs korrekció. Nem hallás alapján ellenőrzött.

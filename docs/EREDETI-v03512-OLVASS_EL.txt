@@ -1,0 +1,107 @@
+CSALADI PENZUGYEK v0.35.12 - RED TEAM JAVITO KIADASJELOLT
+
+Alap: v0.35.11. Nincs elesites, adatbazis-migracio, eles API-hivas.
+1. A jovobeli fizetesi datum nem igazol fizetest. A szokasos idezett levelek es HTML blockquote/Gmail quote reszek nem fizetesi bizonyitekok.
+2. A tablazatban a cimkezett brutto oszlop adja a tetelosszeget, nem az utolso AFA oszlop. A felismert tetelosszegek egyezoseget ellenorizzuk; elteresnel az osszegmezo ures marad.
+3. Ellentmondo dokumentum-kereskedonevek, eltero tetellistak, nulla es pozitiv vegosszeg utkozese jelzest kap. Eltero listak kulon forrasvaltozatkent latszanak, nem osszeadva.
+4. Negativ fizetendo osszeg jovairo bizonylatkent kezelt; csak hatraleknal nem talalunk ki teljes szamlaosszeget, a hatralek felajanlhato tervezett kiadaskent.
+5. Minden azonos tipusu MIME szoveges es HTML torzs feldolgozasa; olvasasi hiba es figyelmeztetes eseten nincs automatikus osszegjavaslat.
+6. Bovitett alapkereses; kulon, felhasznalo altal inditott kulcsszo nelkuli kereses. 30-as szakaszok, Tovabbi levelek gomb; nincs vegtelen automatikus lekeres. A relevanciafelismeres megmarad, nem garantalja minden ismeretlen szamlaformatum megtalalasat.
+7. Mar konyvelt, azonos azonositoju szamla uj levele ellenorzesre megjelenhet; masodik kiadas tiltva. A meglevo naplot nem modositja automatikusan. Mas eszkozrol korabbi levelek is ujra megjelenhetnek.
+8. Helyi kihagyas/felretetel 2000-es limitje torolve. Tarolasi hiba jelzest kap. A v03511 tarolokulcsok megmaradnak a korabbi dontesekert.
+9. Egy veletlenszeruen hibazo banki teszt pontositva (a tesztelt allapot elso karaktere mindig tenylegesen megvaltozik); banki forraskod valtozatlan.
+
+ELLENORZES: 278/278 Node-teszt ket egymast koveto futasban. 5/5 Chromium tesztprogram szintetikus adatokkal. Reszletek: docs/qa-v03512.txt.
+NYITOTT: eszkozok kozotti dontesszinkron, teljes szamlaadatok adatbazisos tarolasa, filler-pontossagu naplo, vegyes szamla automatikus kategoria-bontasa, szamla fizetesi esemenyek automatikus egyeztetese. A PDF 12 MB / 30 oldal / 3 OCR-oldal biztonsagi korlatok, helyi futtatokornyezet-elokeszites es a 30 talalatos keresesi szakasz megmarad. Nativ offline/PDF/OCR/eles Gmail/fizikai iPhone nincs igazolva. Az eles adatbazis-migraciot kulon, mentett es izolalt kornyezetben kell tervezni/tesztelni.
+NE ELESITSD: ez reszleges javito kiadasjelolt, nem vegleges kiadas. 00-INGYENES-ELLENORZES.cmd helyi ellenorzes, nem deploy.
+
+--- Korabbi v0.35.11 dokumentacio (torteneti) ---
+CSALADI PENZUGYEK v0.35.11 - GMAIL ADATPONTOSSAGI KIADASJELOLT
+
+Alap: v0.35.10. Nincs elesites, adatbazis-migracio, eles API-hivas.
+- Reszfizetesnel a teljes osszeg es a mar kifizetett resz megorzese, ellenorzott hatralek felajanlasa tervezett kiadaskent. Ellentmondasnal ures osszegmezo, nincs automatikus fizetett statusz.
+- Nulla kifizetes es fizetesi datum egyuttesen nem igazolja a teljesitest. Az osszegkomponensek egyezoseget ellenorizzuk.
+- Negativ jovairo/helyesbito bizonylat megjelenik, automatikus kiadaskent nem mentheto; a tenyleges visszateritest kulon kell igazolni.
+- Egyertelmu amerikai szamjegyes datumok es egyertelmu tablazati egysegarak felismerese. Ketertelmu perjeles datumnal nincs talalgatas.
+- Gmail-dontesek felhasznalo ES penzugyi ter szerinti helyi kulcsokkal, a korabbi terhez nem kotott dontesek nem masolodnak at automatikusan; emiatt korabban kihagyott levelek ujra megjelenhetnek. Mar rogzitett tetelt a determinisztikus azonosito tovabbra is ved.
+- Az ot PDF-mellekletes limit eltunt; a MIME es PDF biztonsagi eroforras-korlatok megmaradtak. Olvasasi hiba nem rejti el a figyelmeztetest.
+- Vegyes kategoriak jelzese; automatikus konyvelesi bontas nincs, mert a netto/brutto sorok, kedvezmenyek es szallitasi dij megosztasa nem igazolhato minden szamlan.
+
+ELLENORZES: 260/260 Node-teszt, 8/8 most futtatott Chromium tesztprogram szintetikus adatokkal. Reszletek: docs/qa-v03511.txt. A valodi PDF-dekoder es Gmail-fiok nem volt hasznalva.
+NYITOTT: eszkozok kozotti Gmail-dontesszinkron, teljes szamlaadatok adatbazisos tarolasa (a teljes felismert adat JSON-exportja megmarad), vegyes szamla automatikus bontasa, nativ offline/PDF/OCR/eles Gmail/fizikai iPhone. Ezeket nem minositjuk kesznek. Adatbazis-modositas elott ellenorzott mentes es izolalt teszt szukseges.
+NE ELESITSD a vegleges kiadasi kapuk teljesitese elott. 00-INGYENES-ELLENORZES.cmd helyi ellenorzes, nem deploy.
+
+--- Korabbi v0.35.10 dokumentacio (torteneti) ---
+CSALADI PENZUGYEK v0.35.10 - GMAIL HIBAJAVITO KIADASJELOLT
+
+Alap: v0.35.9. Az eles rendszerhez nem csatlakoztunk. Nincs deploy, adatbazis-migracio vagy fizetos API-hivas.
+
+Uj javitasok:
+- Felteteles, jovo ideju fizetesi szoveg nem jelent automatikusan megtortent fizetest.
+- A teljes szamlaosszeg, kifizetett resz es fennmarado tartozas kulon mezo; reszfizetes nem minosul teljes kifizetesnek. Ellentmondo adatoknal ellenorzes szukseges.
+- Ellentmondas nem veszhet el egy tovabbi level vagy kezzel hozzaadott PDF osszefesulesekor.
+- Tort forintos osszeg pontosan megjelenik; a naplo egesz forintos, kerekites csak kulon jovahagyassal, eredeti osszeg a megjegyzesben.
+- Hosszu numerikus szamlaszamok es angol datumok feldolgozasa.
+- A szerver es a bongeszo parser logikaja azonos, automatikus egyezosegi regresszios teszt vedi. Az azonosito-hash adapter a kompatibilitas miatt kulonbozik.
+- A Gmail keresese nincs 90 napra vagy promotions kategoriara korlatozva; futasonkent legfeljebb 3 x 10 level, tovabbi oldalak a Tovabbi levelek gombbal. Sikeres oldalak nem vesznek el egy kesobbi lekeresi hibanal.
+- Nincs 40 teteles limit. A teljes felismert szamlaadat JSON-kent letoltheto. A naplo 2000 karakteres korlatja valtozatlan; hosszabb szamla csak a teljes adatok letoltesenek kulon jovahagyasa es roviditett megjegyzes mellett rogzitendo.
+- PDF: 12 MB, 30 oldal, legfeljebb 200000 karakter; OCR tovabbra is legfeljebb 3 szkennelt oldal es 120 masodperc PDF-enkent. A korlatnal figyelmeztetes, nem hallgatolagos teljesites. A tenyleges nagy PDF/OCR futas meg nincs igazolva.
+- Kihagyas/felretetel tovabbra is eszkozonkent tarolt. Ezt a felulet jelzi. Biztonsagos, felhasznalonkenti szerveroldali szinkronizacio kulon adatbazis-fejlesztest, mentest es jogosultsagi tesztet igenyel; ebben a csomagban nincs bevezetve.
+
+ELLENORZES: 248/248 Node-teszt (13 uj), 10/10 Chromium tesztprogram szintetikus adatokkal. Reszletek: docs/qa-v03510.txt. Nativ offline, valodi Gmail, PDF.js/Tesseract teljes futas es fizikai iPhone tovabbra sem igazolt. A ZIP nem kapott vegleges elesitesi jovahagyast.
+00-INGYENES-ELLENORZES.cmd: helyi ellenorzes, deploy nelkul. NE inditsd a vegleges kiadast amig a fennmarado kapuk nincsenek teljesitve.
+
+--- Korabbi v0.35.9 dokumentacio (torteneti, a fenti valtozasok felulirjak a megfelelo korlatokat) ---
+CSALADI PENZUGYEK v0.35.9 - JAVITOTT GMAIL KIADASI JELOLT
+
+Ez a v0.35.8 forrasa alapjan keszult. A jelenlegi eles rendszert nem modositottuk.
+Az osszes korabbi feluleti funkciot megtartja. Nincs adatbazis-migracio, fizetos AI vagy automatikus build.
+
+Uj javitasok (v0.35.9):
+- HUF tablazatban egesz forintos sorosszeg is felismerheto, penznem nelkul nem talalgat.
+- Magyar szoveges datumok (pl. 2026. december 3.) ellenorzott feldolgozasa.
+- A plain es HTML levelvaltozatot kulon feldolgozza, a reszletesebb tetelsort megtartja.
+- A valtozatok vagy a PDF ellentmondo osszeget/szamlaszamot nem hagyjak automatikusan jovahagyni osszegellenorzes nelkul; figyelmeztetes jelenik meg.
+- Ismetelt teteltablazatot nem ad ossze ket kulon szamlakent.
+
+Korabbi javitasok (megmaradtak):
+- A Gmail kartya osszege elore kerult, a kesobbre tett es kihagyott szamlak visszahozhatok.
+- Lejart Gmail-jogosultsag: kozvetlen ujracsatlakozas, a betoltott lista megorzese a munkameneten belul.
+- Reszfizetes es azonos rendeleshez tartozo fizetesi visszaigazolas jelzese.
+- Atmeneti halozati hiba nem jeleniti meg azonnal a belepo urlapot; ujraprobalhato.
+- Nagyobb osszeg az offline rogzitoben, kezelesi es akadalymenessegi finomitasok.
+- 00-INGYENES-ELLENORZES.cmd: helyi teszt, soha nem deploy-ol. Az ellenorzesi bizonylat azonos fajlok eseten ujra felhasznalhato.
+- PDF vizualis sorok es oszlopok helyzet szerinti rendezese, tetelsorok, mennyisegek, tizedes sorarak.
+- Fizetesi visszaigazolas, One szamla alapjan fizetendo osszeg, kulon vegosszeg es hatralek.
+- Kiállitas, hatarido, rendeles es fizetesi mod mezok kulon kezelese.
+- Marketing es ajanlatok szigorubb szurese; ellentmondo vagy hianyzo adatnal nincs kitalalt osszeg.
+- A One havi sajat resze egyszer allithato be; csak jovaagyas utan kerul a naploba.
+- Offline rogzitokben opcionális nev, nincs automatikus nevmezo fokusz; friss offline gyorsitotar.
+- A szambillentyuzeten touch-action: none, mashol a normal nagyitas megmarad.
+- Minden korabbi gyorsrogzitesi, Gmail, bejelentkezesi, tervezesi, biztonsagi es mobiljavitas benne van.
+
+ELLENORZES EREDMENYE:
+235/235 Node-teszt (11 uj), 9 Chromium tesztprogram (mockolt API) sikeres.
+A v0.35.9 MIME tesztben valodi HTML DOM es szintetikus Gmail-uzemmod: egesz forintos sorok, magyar datum, ellentmondo osszeg, rejtett HTML es inaktiv szkript.
+A v0.35.9 eles Gmail kapcsolaton NEM volt tesztelve. Az alabbi eredeti PDF/level proba a v0.35.8 ellenorzesehez tartozik.
+Egy eredeti PDF helyi poziciokinyeresevel ellenoriztuk a parser mukodeset:
+6860 Ft, kifizetve, 2 sor (termek mennyisege 3 db, szallitas kulon), datum, hatarido, rendeles, fizetesi mod.
+Ket eredeti Gmail-level szovegen is ellenoriztuk a felismeresi mintakat.
+A szemelyes levelek es az eredeti PDF NEM reszei a csomagnak.
+A PDF.js/Tesseract teljes bongeszos futasa itt a csomagletoltes halozati korlatja miatt nem igazolt.
+A nativ IndexedDB/WebCrypto/Service Worker proba az itteni bongeszos navigacios tiltason megallt.
+A 00-INGYENES-ELLENORZES.cmd ezeket a sajat Windows gepeden szintetikus adatokkal automatikusan ellenorzi. Nem igenyel Netlify CLI-t es nem erinti az eles adatokat. A HELYI-ELLENORZES.json tartalmazza az eredmenyt.
+Fizikai iPhone/Safari nincs igazolva; a Chromium mobil emulacio nem helyettesiti.
+
+FONTOS KORLATOK:
+- Kulso szamlalink mogotti, a levelben es mellekletben nem szereplo adatokhoz a PDF-et be kell szerezni.
+- A Gmail tesztuzemu hozzaferes 7 nap utan lejarhat. A Google korlatai es feltetelei ervenyesek.
+- A Neon szerveroldali munkamenet-lejaratot/visszavonast nem keruljuk meg. Korlátlan online login nincs igazolva.
+- A banki kapcsolat tovabbra is tesztuzem. Hangfelismeres a bongeszo felismero motorjatol fugg.
+- A szamlaeredmenyek javaslatok. Jovahagyas nelkul nincs konyveles. A tetel megteritendo jelolese megjegyzes.
+
+01-VEGLEGES-KIADAS.cmd: ingyenes helyi ellenorzesek, majd kifejezett TELEPIT jovahagyas utan egyetlen deploy.
+Az ellenorzeseknel hiba eseten STOP, nincs deploy. A TELEPIT helyett barmely mas szoveggel kilephetsz.
+A telepito ellenorzi az elozo deploy azonositojat, VISSZAALLITASI-PONT.json fajlba menti.
+A becsult deploy koltseg 15 Netlify kredit; a tenyleges keretet a Netlify feluleten ellenorizd.
+Bizonytalan deploy eseten NE inditsd ujra. Ne hasznalj korabbi csomagot.

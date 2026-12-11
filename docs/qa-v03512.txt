@@ -1,0 +1,61 @@
+v0.35.12 local QA. No production or deployment.
+Two complete Node runs after deterministic test fixture fix:
+btest: related payment messages suggest order duplicates but do not collapse different documents
+ok 278 - related payment messages suggest order duplicates but do not collapse different documents
+  ---
+  duration_ms: 0.921135
+  type: 'test'
+  ...
+1..278
+# tests 278
+# suites 0
+# pass 278
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1952.889003
+PASS: release assets, unique HTML IDs, script syntax, legal pages, version marker
+
+ubtest: related payment messages suggest order duplicates but do not collapse different documents
+ok 278 - related payment messages suggest order duplicates but do not collapse different documents
+  ---
+  duration_ms: 0.54506
+  type: 'test'
+  ...
+1..278
+# tests 278
+# suites 0
+# pass 278
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1683.656499
+PASS: release assets, unique HTML IDs, script syntax, legal pages, version marker
+
+
+Chromium programs with mocked Gmail and Neon (not real Gmail/PDF/OCR/iPhone):
+
+browser-gmail-v03512-test
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes
+
+browser-gmail-v03511-test
+PASS: three-page bounded scan, continuation, no date or promotion exclusion
+PASS: exact decimal amount with explicit whole-forint confirmation; full 75-item export before note shortening; no ledger writes
+PASS: partial balance proposal, payment conflict blank, credit blocked, space-scoped skip
+PASS: all six PDF attachments enumerated, unique IDs; PDF decoder mocked
+
+browser-gmail-mime-v0359-test
+PASS: actual MIME processing, detailed HTML, integer amounts, Hungarian date, hidden HTML ignored, scripts inert, conflict held for review
+
+browser-gmail-v0356-test
+PASS: One separate share, full amount preserved, planned invoice, cancel saves nothing
+PASS: product details and Edzés category
+
+browser-auth-flash-v0356-test
+PASS: delayed remembered session does not display sign-in
+PASS: no session displays sign-in only after check
+PASS: network error shows retry, not sign-in; retry restores session

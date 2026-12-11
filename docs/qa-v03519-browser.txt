@@ -1,0 +1,7 @@
+PASS: missing/duplicate MIME part IDs use stable distinct fallback IDs (PDF decoder mocked)
+PASS: actual MIME processing, detailed HTML, integer amounts, Hungarian date, hidden HTML ignored, scripts inert, conflict held for review
+PASS: oversized real MIME body cannot bypass incomplete-source check
+PASS: three-page bounded scan, continuation, no date or promotion exclusion
+PASS: exact decimal amount with explicit whole-forint confirmation; full 75-item export before note shortening; no ledger writes
+PASS: partial balance proposal, payment conflict blank, credit blocked, space-scoped skip
+PASS: all six PDF attachments enumerated, unique IDs; PDF decoder mocked

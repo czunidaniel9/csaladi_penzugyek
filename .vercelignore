@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+*.dump
+*.log
+TELJES-ELLENORZES.json

@@ -1,0 +1,11 @@
+2026-12-02 — v0.27 jelölt SQL, elkülönített Neon QA ág: qa-v026-20261202.
+A 027-remembered-session-TEST-ONLY.sql hat DDL és jogosultsági utasítása egy tranzakcióban sikeres. A mesterséges identitású PostgreSQL DO tesztblokk kivétel nélkül lefutott.
+Ellenőrzött állítások:
+- Valódi TOTP beállítás és az eredeti, legfeljebb 8 órás proof ellenőrzése.
+- A megjegyzett munkamenet időkorlátja max. 30 nap; rövidebb Neon Auth session esetén annak tényleges lejárata.
+- Az eredeti proof nem jogosít fel egy másik session azonosítójához tartozó megjegyzésre, MFA-status ott nem autorizált.
+- Második session helyreállító kóddal hitelesíthető (mesterséges tesztfiók).
+- A saját fiók munkamenetei listázhatók, másik fiók munkamenetei nem; más fiók proof-ja nem használható, annak sessionje nem vonható vissza.
+- Másik saját session visszavonása után a proof nem érvényes; ismételt visszavonás nem módosít újabb rekordot; a jelenlegi session visszavonása helyett a Kilépés használandó.
+- Lejárt Neon Auth session proof-ja érvénytelen; nem hosszabbítható meg. Az anonim szerep nem hívhatja a megjegyzés és visszavonás RPC-jét.
+Hatókör: valódi PostgreSQL, mesterséges identitások, SQL tesztkörnyezetben megadott claims. Nem éles HTTP/JWT end-to-end teszt. Nem olvastunk ki valódi ügyfélrekordot. A 025 migráció párhuzamos restore tesztjének előkészítése blokkolva; csak a szekvenciális újrapróbálkozás igazolt.

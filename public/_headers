@@ -1,0 +1,31 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; manifest-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gmail.googleapis.com https://ep-morning-shape-bhta5t7n.neonauth.c-10.eu-central-1.aws.neon.tech https://ep-morning-shape-bhta5t7n.apirest.c-10.eu-central-1.aws.neon.tech; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+
+/ocr-v6/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: no-store
+/index.html
+  Cache-Control: no-store
+/release.json
+  Cache-Control: no-store
+/privacy.html
+  Cache-Control: no-store
+/terms.html
+  Cache-Control: no-store
+/offline.html
+  Cache-Control: no-store
+/sw-v09.js
+  Cache-Control: no-store
+
+/*.js
+  Cache-Control: no-cache
+/*.css
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

@@ -1,0 +1,21 @@
+CSALADI PENZUGYEK v0.35.26 - MOBIL UI FINOMITAS, QA-ONLY
+
+A v0.35.25 kiadasjeloltre epul, az eles v0.35.24 valtozatlan.
+Kedvencek: egyetlen kategoriaracs, beallitott sorrendben elol; a kedvenc
+kategoriak nem ismetlodnek. A fix es valtozo kiadasok kulon maradnak.
+Beveteli ikonok: penz/ajandek, nem kes-villa; az etelkiadas ikonja megmarad.
+Kozepso plusz: 80/72/64 px (asztali/mobil/keskeny), azonos szinvilag.
+Szoveges bevitel plusz: 52 px, mikrofon es kamera 44 px.
+A kategoriatipus valtoja egyszerre csak egy aktiv allapotot mutat.
+
+Uj ellenorzesek: 423/423 Node PASS, release/forrasellenorzes PASS.
+Harom celzott Chromium program PASS: modern, mobile-v023, layout-v033.
+A modern proba 320-1280 px-en ellenorzi a kozepso gombot, szomszedos
+menugombokat, kategoriaracsot, ikont, mentest es jogosultsagot.
+A v0.35.25 teljes browser eredmenye 35/37; ket nativ teszt kornyezetileg
+blokkolt volt. Ezeket es a teljes korabbi browser csomagot most nem
+futtattuk ujra. Valodi Gmail, iPhone, nativ offline tovabbra is ellenorizendo.
+Nincs uj deploy, Neon iras, adatbazis-migracio, uj eroforras vagy fizetos hivas.
+A csomag QA-only; PDF/OCR futtatoassetekhez a korabbi helyi telepites szukseges.
+A 01-VEGLEGES-KIADAS.cmd szandekosan STOP. Az AUDIT mappa a v0.35.24,
+a qa-v03525 dokumentumok az elozo valtozat torteneti bizonyitekai.

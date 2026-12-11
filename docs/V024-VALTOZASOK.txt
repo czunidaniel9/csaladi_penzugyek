@@ -1,0 +1,10 @@
+v0.24 – QR-kódos MFA és többteres mentés kinyerése
+
+1. A v0.23 forrásból folytatva: nincs párhuzamos alkalmazás vagy adatbázis.
+2. Helyben futó QR-kód, kézi tartalék beállítás; nincs külső hálózati kérés a kód előállításához. A meglévő MFA szerverprotokoll és időkorlát változatlan.
+3. Többteres AES-GCM mentés megnyitása és validált egyteres AES-GCM fájl exportálása, új jelszóval. Nincs automatikus adatbázisírás. Hibás jelszó, duplikált tér/tétel és hibás pénzügyi összeg elutasítása. A korábbi fájlformátumok kompatibilisek. A helyi böngésző memóriájában lévő állapotot bezáráskor elengedjük; ez nem garantált fizikai memóriatörlés.
+4. 47/47 Node teszt, 11/11 Chromium tesztfájl. A valódi QR-kód OpenCV-vel dekódolva; a mentés titkosítása valódi Node WebCrypto, a böngészős mentési folyamat szimulált kriptográfiával. A böngésző navigációs korlátozása miatt nincs teljes HTTPS E2E igazolás.
+5. A database/ és netlify/functions/ állománya változatlan. Az éles szolgáltatásokhoz nem kapcsolódtunk. Nincs deploy, CI vagy fizetős API.
+6. Hátravan: megbízható eszközökre vonatkozó szerveroldali tervezés és ellenőrzés; teljes archivált tér/audit/snapshot mentés; közvetlen többteres visszaállítás; szuperadmin vezérlőpult; banki és e-mailes integráció; éles többfelhasználós ellenőrzés és független adatbázismentés visszaállítási próbája.
+
+NE telepítsd élesbe, amíg a szükséges éles mentési és jogosultsági ellenőrzések nem történtek meg. Az eredeti SQL fájlok csak történeti dokumentációk, ne futtasd újra.

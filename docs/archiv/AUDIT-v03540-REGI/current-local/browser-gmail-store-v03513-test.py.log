@@ -1,0 +1,6 @@
+PASS: synchronized skip/undo, stale revision rejected, explicit refresh required
+PASS: archive and ledger sent in one request; failed save remains dirty; retry preserves all 150 items; no raw mail body
+PASS: fractional split and One own share saved exactly, original invoice retained (mocked API)
+PASS: daily backup list and read-only restore preview, no writes (mocked API)
+PASS: approved split saves both categories with one archived invoice; exact total and linked IDs
+PASS: exact category proposal, existing planned payment edited without new expense, explicit submit required

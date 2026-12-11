@@ -1,0 +1,1 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),c=require('../public/categories-v03528.js');test('category color round trip and invalid CSS rejection',()=>{const r={category:'Sport',label:'Sport',hidden:false,favorite:false,icon:'sport',color:'#AB1234'};a.equal(c.clean([r])[0].color,'#ab1234');a.equal(c.clean([{...r,color:'url(x)'}])[0].color,undefined);});

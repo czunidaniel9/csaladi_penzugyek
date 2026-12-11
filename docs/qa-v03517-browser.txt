@@ -1,0 +1,5 @@
+PASS: missing/duplicate MIME part IDs use stable distinct fallback IDs (PDF decoder mocked)
+PASS: actual MIME processing, detailed HTML, integer amounts, Hungarian date, hidden HTML ignored, scripts inert, conflict held for review
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes

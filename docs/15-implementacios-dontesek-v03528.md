@@ -1,0 +1,11 @@
+# v0.35.28 megvalósítási döntések
+- Forrás: v0.35.27 QA archívum; nem igazolt, hogy az éles verzió v0.35.27.
+- A csempék felhasználó/eszköz/tér szerinti megjelenítési beállításai nem pénzügyi rekordok.
+- A meglévő rekordok nem migrálódnak. A kézi új rögzítés és a felületi Gmail/OCR/hang út kategóriája az összevont kategóriába kerül; az eredeti Gmail tételes bontást nem változtatjuk meg.
+- A régi részkeretek nem automatikusan összevont keretek, mert a felhasználó által megadott limitek jelentése eltérhet.
+- A beszédfelismerés meglévő technikáját használjuk; új külső AI/API nincs.
+- Garancia: kézzel jóváhagyott lejárat a meglévő jegyzetben, nem feltételezett jótállási idő.
+- Visszavonás: ismert kézi tranzakcióhoz, munkameneten belül, kizárólag aktuális állapotellenőrzéssel. Gmail/tömeges művelet és korábbi munkamenet nem automatikusan visszavonható.
+- A kategóriák elrejtése nem törli őket a történetből. A csempelabel átnevezése nem könyveli át a tételeket.
+- Teljes helyi böngészős, PostgreSQL, felismerő és valódi eszköz QA hiánya blokkolja az éles kiadást.
+- Független forrásreview (böngésző nélkül): a fix jelölés elavult kategóriára válthatott; javítva az aktív kategória/típus ellenőrzésével és reseteléssel. A régi Online rendelés továbbra is megjeleníthető a szerkesztőből, alapból rejtett. Gmail jóváhagyási állapot kizárja a kézi visszavonást.

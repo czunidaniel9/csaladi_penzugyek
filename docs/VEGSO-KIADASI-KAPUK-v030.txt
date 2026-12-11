@@ -1,0 +1,26 @@
+VÉGLEGES KIADÁSI KAPUK – 2026-12-02
+A helyi tesztcsomag sikeres; az élesítés STOP.
+
+IGAZOLT EBBEN A KÖRBEN
+[x] 107/107 programteszt, 14/14 Chromium tesztprogram, szimulált API.
+[x] Kliensoldali JWT subject és munkamenet-generáció ellenőrzés; késői válaszok elutasítása.
+[x] Helyi tesztkiszolgáló csak 127.0.0.1-en, csak a három QA-eszköz, nincs külső API.
+[x] Kiadásjelölt: bank és automatikus e-mail kikapcsolva.
+[x] Nem módosult az éles adatbázis, nem futott Netlify-deploy.
+
+KORÁBBAN IGAZOLT, DE NEM HELYETTESÍTI A TELJES KIADÁSI PRÓBÁT
+[x] SQL elkülönített ágon: szerepkörök, szuperadmin audit, soros visszaállítási idempotencia, mentés és helyreállítás; a korábbi jegyzőkönyvek szerint.
+
+HÁTRALÉVŐ ELLENŐRZÉSEK
+[ ] Natív eszköztároló 5/5 (ESZKOZTESZT.cmd, próbaadatokkal).
+[ ] Valódi HTTP/JWT, MFA: regisztráció vagy elkülönített tesztfiók, bejelentkezés, helyes/helytelen második faktor, ugyanazon és új munkamenet, visszavonás, lejárat. A szolgáltató ellenőrzött JWT-claimjeinek struktúráját csak mezőnevek/típusok szintjén kell ellenőrizni; a token vagy jelszó nem kerülhet a jegyzőkönyvbe. A jelenlegi szerveroldali proof-ellenőrzés nem igazolja a kérés aktuális JWT session azonosítóját; a két külön munkamenethez tartozó proof elfogadás/elutasítás próbája szükséges. Ha nincs hiteles session claim, a hitelesítési architektúra külön javítandó, nem lazítható.
+[ ] Egyidejű azonos visszaállítási kérelmek: egyetlen új tér, két válaszban azonos ID, eredeti rekordok változatlanok.
+[ ] Teljes 025 -> 027 -> 029 migrációs lánc és fordított rollback a tényleges v0.21 sémából, izolált környezetben; nincs főági próbamigráció.
+[ ] Fizikai mobil: kamera/mikrofon működése, engedély megtagadásakor kézi bevitel, hibás felismerés nem menthető jóváhagyás nélkül.
+[ ] Bank: külön későbbi, opcionális, read-only engedélyezés. Automatikus e-mail: külön OAuth és engedély; enélkül csak .eml és kézi bevitel.
+[ ] Adatkezelési szabályok: üzemeltető, megőrzési/törlési folyamat, hozzáférések és felhasználók tájékoztatása jóváhagyva.
+[ ] Éles adatok független, titkosított és ellenőrzött mentése, izolált visszaállítási próba; a felhasználói export nem egyenértékű a teljes adatbázismentéssel. Mentésben lévő rekordokhoz és hitelesítési adatokhoz csak üzemeltetői hozzáférés.
+[ ] Aktuális Netlify és Neon keret ellenőrizve, nincs automatikus fizetős bővítés.
+[ ] Csak a fenti kapuk teljesülése után, jóváhagyott egyetlen élesítés. Egy olvasási smoke ellenőrzés és dokumentált visszaállítási lehetőség.
+
+TILOS: köztes deploy, kétes eredmény miatti ismételt találomra deploy, éles adatok tesztelési célú módosítása, fizetős szolgáltatás engedély nélküli aktiválása, jelszó/JWT/MFA-kód megosztása a chatben.

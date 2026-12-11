@@ -1,0 +1,1 @@
+v0.35.1: 169/169 Node-test pass; release syntax/assets pass; 9/9 simulated browser checks pass, including custom tile add, income selection and deletion without financial write. Native browser OCR/PDF and live OAuth not verified here. Installer performs required local tests before deploy. No production changes.

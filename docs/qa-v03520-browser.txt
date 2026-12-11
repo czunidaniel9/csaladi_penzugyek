@@ -1,0 +1,30 @@
+=== entry-updated.log ===
+PASS: category tiles, type tabs, calculator, explicit FX conversion, existing and new account selection, single HUF transaction and currency note preserved on edit
+=== capture-updated.log ===
+PASS: selected email parsed locally, explicit recognition, no automatic save
+PASS: spoken Hungarian amount, stale recognition isolation, ambiguous receipt, manual amount protection, no automatic financial writes, viewer control
+=== browser-gmail-v03512-test.py.log ===
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes
+=== browser-gmail-store-v03513-test.py.log ===
+PASS: synchronized skip/undo, stale revision rejected, explicit refresh required
+PASS: archive and ledger sent in one request; failed save remains dirty; retry preserves all 150 items; no raw mail body
+PASS: daily backup list and read-only restore preview, no writes (mocked API)
+PASS: approved split saves both categories with one archived invoice; exact total and linked IDs
+PASS: exact category proposal, existing planned payment edited without new expense, explicit submit required
+=== browser-daily-simulated-v0332-test.py.log ===
+{'ok': True, 'checks': ['favorite_order', 'compact_daily_entry', 'amount_and_voice_format', 'monthly_summary', 'system_theme', 'encrypted_offline_drafts', 'reconnect_sync', 'lost_response_no_duplicate', 'password_free_reopen', 'conflict_preserved', 'read_only_gate']}
+PASS: 11 browser-flow checks (test adapters, native browser storage not verified)
+=== browser-import-v03520-test.py.log ===
+PASS: rejected crc — Sérült Excel-összetevő (ellenőrzőösszeg).
+PASS: rejected duplicate — Ismétlődő Excel-cella.
+PASS: rejected formula — A képletet tartalmazó munkalapot előbb mentsd értékekként vagy CSV-ként.
+PASS: valid compressed workbook retained, corrupted/ambiguous Excel input rejected
+=== Native storage BLOCKED ===
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://finance-qa.invalid/
+Call log:
+  - navigating to "https://finance-qa.invalid/", waiting until "domcontentloaded"
+
+BLOCKED: PostgreSQL initdb/pg_ctl/psql/pg_dump/pg_restore nem található. PG_BIN = helyi PostgreSQL bin mappa.

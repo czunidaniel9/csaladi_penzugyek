@@ -1,0 +1,4 @@
+PASS: independently decoded local authenticator QR, correct synthetic secret and TOTP parameters
+PASS: MFA enrollment and rejection, recovery code gate, secure RPC only, private profile persistence, card PAN rejection, backup/audit UI, logout
+PASS: remote logout failure still clears local proof, ledger and session; warning shown
+PASS: staged release refuses all financial data before cutover

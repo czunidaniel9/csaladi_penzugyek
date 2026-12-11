@@ -1,0 +1,5 @@
+V0.35.17 - HELYI RED TEAM GMAIL JAVITAS
+Kiindulo v0.35.16: 311/311 automatikus teszt. A forrasmodositasok utan 325/325, 14 uj regresszios teszt, 2/2 Chromium tesztprogram (szintetikus levelek, mock API/PDF). Kiadasszerkezeti teszt sikeres.
+Javitasok: egy tizedesjegyu HUF osszegek; ellentmondo vagy idegen penznemjeloles; tobb vagy ervenytelen fizetesi datum; egy dokumentumban elt ero szamlaszam; kerdo fizetesi mondat; osszefesult fizetesi reszosszegek egyezese; tul hosszu forrasszoveg nem tekintheto teljesnek. A Gmail feldolgozo nem irja felul a parser hiányjelzeset. A browser/server parser tukrozese egyezik.
+A teljes filler naplo, PostgreSQL migracio es visszaallitas, valodi Gmail, PDF.js/Tesseract.js E2E, nativ offline es fizikai iPhone tovabbra sem igazolt, nem modositott teruletek. A v0.35.16 adatbazis QA korlatai tovabbra is ervenyesek (docs/qa-v03516.txt). Nem teljes koru hibatlansagi vagy kiadasi igazolas. A 01 kiadasi kapu STOP.
+0 felhos muvelet, 0 deploy/build, 0 uj cloud eroforras. Csak helyi munkakopia es helyi QA ZIP.

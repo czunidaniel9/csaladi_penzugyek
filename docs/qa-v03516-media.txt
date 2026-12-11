@@ -1,0 +1,4 @@
+PASS: actual PDF text extraction: 189990 HUF, Samsung TV
+PASS: actual table PDF extraction, exact rows, 1.45 HUF mismatch flagged
+Estimating resolution as 371
+PASS: actual image OCR hun+eng and application parser

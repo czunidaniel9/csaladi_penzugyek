@@ -1,0 +1,18 @@
+CSALADI PENZUGYEK v0.35.25 - MOBIL UI/UX KIADASJELOLT
+
+A v0.35.24 kiadas ellenorzott forrasara epul. Az eles alkalmazas nem valtozott.
+Uj: kozepso plusz gomb; kiadas/bevetel/atutalas; kedvencek, teljes kategoria-racs,
+opcionalis uj kategoriak; gyors szoveges bevitel; Gmail, foto es hang a meglevo
+folyamatokon; napi tetellista, idoszaki osszesites, grafit-arany nappali/esti tema.
+A penzugyi mentest a meglevo jogosultsag-ellenorzott szerkeszto vegzi.
+Az atvezetes nem indit banki utalast. Az SQL migraciok valtozatlanok: NE futtasd ujra.
+
+Ellenorzes: 421/421 Node, 35/37 Chromium program PASS. Ket nativ HTTPS
+probat a futtato kornyezet ERR_BLOCKED_BY_ADMINISTRATOR hibaval tiltott.
+A valodi iPhone, Gmail OAuth, foto/hang es nativ offline ujraellenorzes meg hatra van.
+A korabbi PDF/OCR/PostgreSQL eredmenyek nem ezen a verzion ujrafuttatott tesztek.
+Nincs Netlify deploy, nincs Neon iras, nincs uj eroforras.
+A PDF/OCR helyi futtatoassetek nem teljesek a rekonstruált forrasban;
+a felhasznalo korabban telepitett, ellenorzott assetjeit meg kell orizni.
+A csomag QA-only, a 01-VEGLEGES-KIADAS.cmd szandekosan STOP.
+A korabbi AUDIT mappa a v0.35.24 torteneti bizonyiteka, nem az uj verzio hash-listaja.

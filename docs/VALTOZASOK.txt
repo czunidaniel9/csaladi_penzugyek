@@ -1,0 +1,12 @@
+Eredeti csomag SHA-256: 5aa33ac4adc86dfc4ebe7967a48953ad7e6dd00dfb83ace2234b162eb9b291e4
+Módosított eredeti fájlok:
+OLVASS_EL.txt
+TELEPITES.cmd
+public/index.html
+public/insights-v016.js
+public/manifest.webmanifest
+public/release.json
+tests/check-published.cjs
+tests/check-release.cjs
+tests/eredmenyek.txt
+A database/, netlify/ és netlify.toml bájtról bájtra változatlan.

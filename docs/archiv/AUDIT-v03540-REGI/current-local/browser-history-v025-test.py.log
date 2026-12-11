@@ -1,0 +1,3 @@
+PASS: role-aware active/archived directory and search
+PASS: v2 export success, unavailable capability, duplicate response and password mismatch fail closed
+PASS: local archive preview, unsupported restoration rejected, new copy and retry (mocked server), no ledger delta writes

@@ -1,0 +1,18 @@
+CSALADI PENZUGYEK v0.35.27 - KIEMELT KOZEPEN LEVO PLUSZ GOMB, QA-ONLY
+
+A v0.35.26 kiadasjeloltre epul, az eles v0.35.24 valtozatlan.
+Csak az also navigacio kozepso plusz gombjanak elhelyezese valtozott:
+24 px negativ felso margoval 15-16 px-rel a navigacios sav fole nyulik.
+A koralak, arany szin es 80/72/64 px meret megmaradt, az arnyek finoman erosodott.
+A masik negy menupont es a szoveges bevitel gombjai valtozatlanok.
+
+Most futtatott ellenorzesek: 423/423 Node PASS, release/forrasellenorzes PASS.
+3/3 celzott Chromium program PASS (modern, mobile-v023, layout-v033).
+A modern teszt 320, 360, 390, 430, 768, 1280 px-en ellenorzi a kiemelest,
+kozepre igazitasat, szomszedoktol valo elkulonulest, es a kilogo resz kattinthatosagat.
+A kategoriak, a mentest vegzo utak es a csak olvasasi jogosultsag ellenorzese PASS.
+Teljes browser/nativ offline es fizikai iPhone, valodi Gmail nem futott ujra.
+Nincs deploy, Neon iras, uj eroforras vagy fizetos hivas.
+A csomag QA-only; PDF/OCR assetekhez a korabbi helyi telepites szukseges.
+A 01-VEGLEGES-KIADAS.cmd szandekosan STOP. Az AUDIT mappa a v0.35.24,
+a qa-v03525 es qa-v03526 dokumentumok az elozo valtozatok torteneti bizonyitekai.

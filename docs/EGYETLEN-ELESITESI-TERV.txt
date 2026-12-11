@@ -1,0 +1,18 @@
+KIADÁSI STRATÉGIA – KÖLTSÉGMINIMALIZÁLÁS
+
+A v0.29 az összevont helyi kiadásjelölt, nem éles kiadás. A további módosításokat egy munkacsomagban kell gyűjteni; nem szabad minden részfeladatra Netlify-buildet, preview deploy-t, új Neon-ágat, időzített banki hívást vagy fizetős API-t indítani. A köztes verziók nem telepítendők. Csak helyi, hálózat nélküli fejlesztői ellenőrzések; a végső teljes helyi regresszió újra lefuttatható, ha a kód módosul.
+
+1. A fennmaradó helyi kód lezárása és a támogatott böngészők/telefonok próbarögzítése, fizikai kamera/mikrofon és natív eszköztároló vizsgálata. A felismerés minden esetben ellenőrizhető javaslat legyen.
+2. A bank- és e-mail-integráció külön engedélyezési feltétel: szolgáltatói hozzáférés, aktuális díjak/kvóták, felhasználónkénti OAuth/hozzájárulás, csak olvasás, tokenek szerveroldali védelme, hozzáférés visszavonása, duplikációszűrés. E feltételek nélkül maradjon Sandbox/kézi import; sem számlaszinkron, sem e-mail-ütemező nem kapcsolható be. Az alkalmazásnak e funkciók nélkül is működnie kell.
+3. Egyetlen összevont szerveres tesztkör, amennyiben a költségkeret ezt lehetővé teszi: a meglévő projektben külön, lejárattal ellátott QA-környezet (nem a main, nem a mentési ág), lehetőség szerint szintetikus rekordokkal; teljes szerepkörmátrix és szuperadmin audit, archivált terek, különálló és egyidejű duplikációs visszaállítás, tényleges HTTP/JWT és MFA, visszavonás, elveszett hozzáférés, hibás válaszok, tranzakciók és mentések egyenlege, párhuzamos szerkesztés. Ne kérjen le valódi banki adatokat a próbához. Nincs production változás. A v0.29 helyi QA-napló nem helyettesíti ezt.
+4. Minden kritikus és magas súlyosságú hiba javítva, ellenőrzések újra sikeresek. Adatkezelési tájékoztató végleges, minden résztvevő tudja, hogy a szuperadmin olvashatja a tereket. A környezet aktuális verziója és a tesztelt SQL-ek egyeznek.
+5. Közvetlenül élesítés előtt egy független, titkosított adatbázismentés és visszaállítási próba, előző frontend csomag és rollback-terv; összevetett tér-/tételszámok, egyenlegek, audit- és hozzáférési szabályok. Friss Netlify/Neon keretellenőrzés, fizetős erőforrás csak külön előzetes engedéllyel. A meglévő hitelesítési és adatbázis-azonosítókat meg kell őrizni.
+6. Csak a sikeres kapuk után egy összevont main kiadás / egy élesítés, köztes preview nélkül. A production migráció kizárólag ellenőrzött sorrendben és mentéssel, az elérhető tesztelt kiadási/rollback utasítások szerint. A változatlan környezethez képest egy olvasási smoke teszt; hiba esetén visszaállítás, nem újabb találomra történő deploy.
+
+A banki jóváhagyás és az esetleges díjfizetés nem delegálható automatikus jóváhagyásra. A helyi fejlesztéshez nem kell külön felhasználói jóváhagyást kérni.
+
+A 029 kiadásjelöltben a 027 SQL javított kiadásellenőrzőt tartalmaz; migrációk sorrendje a meglévő igazolt v0.21 biztonságos sémára: 025 -> 027 -> 029. Visszaállítási sorrend fordított; a 025 dispatcher rollback nem töröl visszaállított tereket. Egyik művelet sem futtatható élesben ellenőrzött mentés és jóváhagyott kiadási kapuk nélkül.
+
+V0.30 KIEGÉSZÍTÉS: docs/VEGSO-KIADASI-KAPUK-v030.txt az aktuális kiadási STOP lista; az előbbi terv történeti előzményként érvényes.
+
+V0.31 KIEGÉSZÍTÉS: a legújabb kiadási STOP lista docs/VEGSO-KIADASI-KAPUK-v031.txt. Migrációs sorrend: 025 -> 027 -> 029 -> 031. QA-BELEPES.cmd csak a lejáró elkülönített QA-ágat éri el helyi böngészőből; nincs deploy.

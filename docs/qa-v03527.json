@@ -1,0 +1,28 @@
+{
+  "version": "0.35.27",
+  "edition": "QA-only",
+  "node": {
+    "passed": 423,
+    "total": 423
+  },
+  "releaseCheck": "PASS",
+  "targetedBrowser": {
+    "browser-modern-v03525-test.py": "PASS",
+    "browser-mobile-v023-test.py": "PASS",
+    "browser-layout-v033-test.py": "PASS"
+  },
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1280
+  ],
+  "fullBrowserRerun": false,
+  "nativeOfflineRerun": false,
+  "physicalIPhone": false,
+  "realGmail": false,
+  "deploy": false,
+  "productionDatabaseWrite": false
+}

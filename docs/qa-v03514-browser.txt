@@ -1,0 +1,14 @@
+PASS: synchronized skip/undo, stale revision rejected, explicit refresh required
+PASS: archive and ledger sent in one request; failed save remains dirty; retry preserves all 150 items; no raw mail body
+PASS: exact category proposal, existing planned payment edited without new expense, explicit submit required
+=== browser-gmail-v03512-test.py
+PASS: broad explicit search and multiple MIME bodies, quoted HTML excluded
+PASS: mismatching item totals blank amount; balance only proposes outstanding
+PASS: existing invoice review-only; more than 2000 skip decisions retained; no ledger writes
+=== browser-gmail-v03511-test.py
+PASS: three-page bounded scan, continuation, no date or promotion exclusion
+PASS: exact decimal amount with explicit whole-forint confirmation; full 75-item export before note shortening; no ledger writes
+PASS: partial balance proposal, payment conflict blank, credit blocked, space-scoped skip
+PASS: all six PDF attachments enumerated, unique IDs; PDF decoder mocked
+=== browser-gmail-mime-v0359-test.py
+PASS: actual MIME processing, detailed HTML, integer amounts, Hungarian date, hidden HTML ignored, scripts inert, conflict held for review

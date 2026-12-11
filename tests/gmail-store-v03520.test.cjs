@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const c=vm.createContext({TextEncoder});vm.runInContext(fs.readFileSync(require.resolve('../public/gmail-store-v03513.js'),'utf8'),c);const p=vm.runInContext('financeGmailStore',c),k='a'.repeat(64),j='b'.repeat(64),id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',id2='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const row=(id,sourceKey,transactionIds)=>({id,createdAt:'2026-12-03T00:00:00Z',document:{version:1,transactionId:id,record:{sourceKey},...(transactionIds?{transactionIds}:{})}});
+const backup=documents=>({format:'finance-gmail-archive',version:1,userId:'u',workspaceId:'w',createdAt:'2026-12-03T00:00:00Z',decisions:{revision:1,skipped:{},deferred:{}},documents});
+test('malformed remote decision maps are rejected before syncing rather than silently dropping keys',()=>{for(const x of [{revision:1,skipped:{[k]:0},deferred:{}},{revision:1,skipped:null,deferred:{}},{revision:1,skipped:{},deferred:[]},{revision:1,skipped:{bad:123},deferred:{}}])a.throws(()=>p.normalize(x));});
+test('archive overlapping split transaction IDs are rejected in either order',()=>{for(const docs of [[row(id,k,[id,id2]),row(id2,j)],[row(id2,j),row(id,k,[id,id2])]])a.throws(()=>p.verifyBackup(backup(docs),'u','w'));a.equal(p.verifyBackup(backup([row(id,k,[id,id2])]),'u','w').documents,1);});

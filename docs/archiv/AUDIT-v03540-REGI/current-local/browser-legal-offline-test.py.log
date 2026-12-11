@@ -1,0 +1,5 @@
+PASS 360px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 360px terms.html: both languages, draft label, cross-link, no overflow
+PASS 1280px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 1280px terms.html: both languages, draft label, cross-link, no overflow
+PASS: legal links at sign-in and footer

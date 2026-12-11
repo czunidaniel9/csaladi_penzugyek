@@ -1,0 +1,27 @@
+Családi pénzügyek v0.35.20 — RED TEAM, helyi QA. 2026-12-03.
+Alap: v0.35.19. Élesítés továbbra is tiltott. Sem Netlify, sem Neon, sem Gmail éles hívás, nincs új felhő-erőforrás.
+
+Ellenőrzési körök (minden kör után teljes Node regresszió):
+1. Gmail szerver/böngésző: negatív kedvezmény, hibás ezres elválasztás, címkézetlen több ár, nulla hátralék + fizetendő státusz ütközése, hibás referencia-dátum, rendelésduplikáció kereskedőnév-határa. 12 új, előző verzión reprodukált sikertelen próba; javítás után 371/371. Szerver SHA256-azonosító megmaradt.
+2. CSV: idézőjeles fejléc elválasztója, negatív bevétel, ismeretlen fix státusz; pozitív/negatív kiadás kontroll. 375/375.
+3. Gmail archívum: sérült döntési map nem törölhet észrevétlenül kulcsokat, átfedő kategóriabontás-azonosító elutasítása. 377/377.
+4. Nyugta/hang: negatív összeg, levágott szöveg és hibás tagolás nem generál pozitív összeget. Kézi számológép: pontos BigInt racionális műveletek (a napló továbbra is egész HUF), tagolás ellenőrzése. Deviza: hibás tagolás elutasítása. 383/383.
+5. XLSX: CRC32 ellenőrzés, ismétlődő cellák, képletes cellák elutasítása (értékek vagy CSV szükséges), adatsorszám-ellenőrzés. A három hibát Chromiumban reprodukáltuk; javítás után érvényes tömörített munkafüzet olvasható és a három hibás bemenet elutasítva. 383/383.
+6. Offline: szigorú összegfeldolgozás és azonosító-egyezés a szinkronizálási sorban. 385/385.
+7. Megjelenítő formázás nem távolít el hibás számközöket; régi capture teszt csoportosított összeghez igazítva (régi teszt a v0.35.19-en is hibázott; a törlést explicit DOM-bevitellel szimuláljuk, nem állítjuk, hogy a fizikai billentyűzetet teszteltük). A service worker offline cache verziója frissült. 385/385 + statikus kiadásellenőrzés.
+
+Futtatott böngészős programok (mesterséges adatok, mock API, nem valódi Gmail):
+- browser-entry-v032-test.py PASS, új hibás tagolás ellenőrzésével.
+- browser-capture-v028-test.py PASS, elavult teszt javítása után.
+- browser-gmail-v03512-test.py PASS.
+- browser-gmail-store-v03513-test.py PASS.
+- browser-daily-simulated-v0332-test.py PASS.
+- browser-import-v03520-test.py PASS.
+- browser-native-storage-v03520-test.py BLOCKED: ERR_BLOCKED_BY_ADMINISTRATOR a szintetikus HTTPS tesztcímen; natív IndexedDB/WebCrypto integráció nem igazolt.
+
+Megmaradt akadályok / nem igazolt feladatok:
+- PostgreSQL initdb/pg_ctl/psql/pg_dump/pg_restore nem található. A 03513–03516 SQL-migráció, jogosultság és visszaállítás még nem futott valódi PostgreSQL-en. A teljes napló fillérpontosságú átállítása nem készült el; a pontos számológép nem változtatja meg a tárolást.
+- Éles Gmail/OAuth, valódi számlák end-to-end felismerése, böngészős PDF.js/Tesseract.js lánc (a szükséges futtatókörnyezet nincs a ZIP-ben), natív offline újraindítás/szinkron, fizikai iPhone, éles Neon munkamenet még nem igazolt.
+- A szegmentált napi archívum SQL és a teljes visszaállítás még valódi DB tesztet igényel; az egyfájlos export méretkorlátja megmaradt.
+- A PDF/OCR erőforráskorlátok, manuális jóváhagyás, egész forintos napló és képletek nélküli XLSX import tudatos korlátozások. Nem teljes körű hibamentességi vagy biztonsági tanúsítás.
+- A v0.35.20-ban nem indult deploy vagy build a felhőben, nem módosult éles adat.

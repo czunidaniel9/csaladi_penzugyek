@@ -1,0 +1,4 @@
+175/175 Node teszt, kiadási ellenőrzés PASS.
+Chromium, mobil érintés-emuláció, mockolt szerver: 120000, 55000, 20000; visualViewport.scale=1; törlés, megszakított érintés, kattintás, mentés, bevétel és Egyéb, X/Mégse/Escape PASS.
+320/390/430/1280 px elrendezés ellenőrizve. iOS Safari fizikai teszt NEM történt.
+Csak érintéskezelés és kiadási verzió. Netlify deploy nem indult.

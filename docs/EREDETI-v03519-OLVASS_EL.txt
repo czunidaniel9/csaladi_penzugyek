@@ -1,0 +1,11 @@
+CSALADI PENZUGYEK v0.35.19 — ADATBAZIS-QA TESZTCSOMAG, NEM TELEPITHETO
+
+A v0.35.18 folytatasa, forrasjavitas es helyi QA. A napi Gmail-archivum SQL-terve szegmentalt, titkositott menteseket keszit; a korabbi 20 MB-os egyfajlos exportkorlat nem all a napi mentest igenylo modositasok utjaban. A visszaallitasi terv ellenorzi a reszeket es megorzi a forrasmentest a visszaallitas vegeig. A nagy egyfajlos export korlatja tovabbra is megvan. Az SQL meg nem futott valodi PostgreSQL-en.
+
+A fillerpontos penzugyi mag referenciamodellje es a vesztesegmentes v1/v2 migracios proba a tests mappaban van. A teljes alkalmazas es az adatbazis penznem-migracioja NINCS kesz, a naplo tovabbra is egesz forintos. A korabbi teteleket nem alakitottuk at. A Gmail-feldolgozo ekezet nelkuli szamlamezoket is felismer. A valodi PDF-szovegkinyeres es kep-OCR helyi motorral, mesterseges mintakon sikeres volt; nem a bongeszobe epitett PDF.js/Tesseract.js integracio tesztje.
+
+00-INGYENES-ELLENORZES.cmd: helyi technikai ellenorzes; nem kiadasi engedely. A teljes PDF/OCR/native ellenorzeshez nyilvanos csomagok letoltese szukseges. 02-HELYI-POSTGRES-QA.cmd: uj ideiglenes helyi PostgreSQL klaszter, kizarolag mesterseges adatok. Nem kapcsolodik Neonhoz, nem erint meglevo adatbazist. A PostgreSQL 17 bin mappat automatikusan keresi, vagy PG_BIN kornyezeti valtozoban megadhato. 01-VEGLEGES-KIADAS.cmd: STOP. Nincs automatikus migracio vagy deploy.
+
+A 03513-gmail-store-TEST-ONLY.sql bovult, elso alkalmazas elotti QA migracio, nem a mar futtatott 03513 frissitoje. Csak kulon, visszaallitott tesztadatbazison futtathato. Valodi Gmail, fizikai iPhone, nativ offline tarolas es a production schema migracioja nincs igazolva. Reszletes eredmenyek: docs/qa-v03519.txt.
+
+Uj parser-javitasok: docs/qa-v03519.txt. Az SQL es a teljes naplo migralasa nem valtozott.

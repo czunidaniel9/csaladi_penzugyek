@@ -1,0 +1,11 @@
+CSALADI PENZUGYEK v0.35.14 — ADATBAZIS-QA TESZTCSOMAG, NEM TELEPITHETO
+
+A v0.35.13 folytatasa. Elkeszult a felismert HUF szamlatetelek filler-pontos egyeztetese; a vegyes kategoriaju szamlak osszegbontasi JAVASLATA; az egyertelmuen azonosithato, korabban fizetendokent rogzitett teljes szamla uj fizetesi ertesito alapjan torteno kezi modositasi JAVASLATA; kulon, titkositott Gmail-archivum export es irasmentes ellenorzes; az ures OCR oldalak elutasitasa es az ismetlodo Gmail-lapozasi azonosito hibajelzese. A kapcsolodo levelek felismert adatai megmaradnak a szamlaarchivumban.
+
+FONTOS: a naplo tovabbra is egesz forintot kezel. Nincs automatikus kategoriabontas, automatikus fizetesi konyveles vagy uj fizetesi esemenyek teljes archivalasa. Az uj Gmail-archivum export kulon fajl; nem a napi mentest boviti, es nincs automatikus adatbazis-visszaallitas. A fizetesi javaslat csak pontos egyezesnel jelenik meg; a mentest a felhasznalo vegzi. PDF meret- es oldalkorlatok megmaradtak (12 MB, 30 oldal, legfeljebb 3 OCR oldal). A Gmail keresesi szakasz megmaradt 30 levelesnek.
+
+STOP: a database/pending/03513-gmail-store-TEST-ONLY.sql bovult egy privat, MFA-kotott mentest kiolvaso muvelettel. Csak izolalt, visszaallitott tesztadatbazison futtathato. PostgreSQL futtatas nem tortent; a teljes SQL tranzakcios, jogosultsagi es visszaallitasi vizsgalat kotelezo. Nincs elesites ebbol a csomagbol. A regi, adatbazis-migracio nelkuli helyi csomag v0.35.12 marad.
+
+00-INGYENES-ELLENORZES.cmd: helyi teszt (nem deploy), PDF/OCR elokeszites szukseg szerint publikus csomagletoltesekkel. Ez onmagaban nem igazolja az adatbazis migraciojat. 01-VEGLEGES-KIADAS.cmd: kifejezetten letiltva. A preflight is stop-pal ter vissza.
+
+Reszletes eredmenyek: docs/qa-v03514.txt. Elozmenyek es SQL QA: docs/GMAIL-STORE-v03513-QA.txt (korabbi allapot; a kulon export a v0.35.14-ben uj).

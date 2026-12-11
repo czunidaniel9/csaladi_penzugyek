@@ -1,0 +1,225 @@
+{
+  "baseVersion": "0.35.40",
+  "revision": "local-release-lock-1",
+  "productionRelease": "BLOCKED",
+  "node": {
+    "passed": 513,
+    "failed": 0
+  },
+  "browser": [
+    {
+      "test": "browser-archive-v024-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-auth-flash-v0356-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-bank-guide-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-callback-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-capture-v028-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-capture-v0355-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-charts-v03532-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-compact-v0352-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-daily-simulated-v0332-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-entry-v032-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-feedback-v03534-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-mime-v0359-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-refresh-v0355-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-store-v03513-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-v03510-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-v03511-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-v03512-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-gmail-v0356-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-hardening-v0355-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-history-v025-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-import-v03520-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-insights-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-layout-v033-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-layout-v0355-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-legal-offline-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-mobile-v023-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-mobile-v0354-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-modern-v03525-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-money-v03522-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-native-storage-v03520-test.py",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "reason": "Chromium managed policy ERR_BLOCKED_BY_ADMINISTRATOR; synthetic navigation not executed"
+    },
+    {
+      "test": "browser-native-v0333-test.py",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "reason": "Chromium managed policy ERR_BLOCKED_BY_ADMINISTRATOR; synthetic navigation not executed"
+    },
+    {
+      "test": "browser-review-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-savings-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-secure-profile-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-spaces-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-touch-v0353-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-trusted-v027-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-ui-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "test": "browser-ux-v0358-test.py",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "otherBlocked": [
+    "PostgreSQL binaries unavailable",
+    "PDF.js distribution unavailable locally",
+    "OCR runtime unavailable locally",
+    "Windows CMD execution",
+    "real Gmail OAuth",
+    "physical iPhone",
+    "audio licenses",
+    "full UX acceptance",
+    "current production backup"
+  ],
+  "changedFiles": [
+    "kiadas/release-v03530.cjs",
+    "kiadas/all-local-qa.cjs",
+    "tests/release-lock-v03540.test.cjs"
+  ],
+  "deployAttempted": false
+}

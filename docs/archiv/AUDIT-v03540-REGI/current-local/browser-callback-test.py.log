@@ -1,0 +1,4 @@
+PASS: two identically named spaces; original space restored; automatic single finish; callback removed; 3/0 result
+PASS: rejected expired without bank call
+PASS: rejected wrong-state without bank call
+PASS: rejected other-user without bank call

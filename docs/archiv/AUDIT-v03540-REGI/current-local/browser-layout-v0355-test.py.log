@@ -1,0 +1,2 @@
+PASS: permanent Other tile, free name and default category, learned type, manual type preserved, single write, mocked OCR fill, stale OCR isolation
+PASS: compact app shell, navigation, mobile widths, settings-only install/account/backup/favorites, category editor, search, automatic type, grouped amount, secure single save, read-only gate

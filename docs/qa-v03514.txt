@@ -1,0 +1,17 @@
+v0.35.14 QA — 2026-12-03. No production access or deploy.
+
+Executed in local container:
+- node tests/run-tests.cjs: 293 tests passed, zero failed/skipped. Includes 9 new tests; one static SQL contract test and one mocked PDF/OCR wrapper test. Browser/server invoice parser mirror is checked by existing tests.
+- Release assets, unique HTML IDs, script syntax and version marker: PASS.
+- node --check public/pdf-reader-v035.mjs: PASS.
+- Real Chromium with fully synthetic Gmail and mocked secure API (network intercepted): browser-gmail-store-v03513-test.py PASS, including category amount proposal, planned transaction review/explicit update (no new transaction), 150-item archive request, skip/undo and stale version handling; browser-gmail-v03512-test.py, browser-gmail-v03511-test.py, browser-gmail-mime-v0359-test.py PASS.
+- Node WebCrypto: archive encrypted and decrypted with AES-GCM, wrong password rejected, user/workspace scope and duplicate document IDs checked. Browser archive export UI and database operation not yet end-to-end tested.
+- PDF wrapper: mocked multi-page extraction fails on blank OCR page rather than returning a partial document; actual PDF/OCR engine still not exercised.
+
+Release blockers / decisions:
+1. Whole-HUF ledger contract unchanged. Minor-unit arithmetic is only used for extracted invoice comparison and category proposals. A whole-ledger migration needs reviewed real schema, all input/import/export/forecast/bank/offline/backup paths, backwards compatibility and restored DB tests. Do not mix units in version 1 records.
+2. Category groups are advisory only, no automatic multi-transaction save. Unknown category remains explicitly reviewable. The exact sum is not evidence that categorization is correct.
+3. Payment review proposes editing an existing planned expense only with matching deterministic invoice ID, full exact amount and valid paid date, and no known conflicts. User must submit. Partial payments, bank match, and event history require further design. New payment notice is not automatically archived or marked processed. Original archive stays unchanged.
+4. Existing pending SQL 03513-gmail-store-TEST-ONLY.sql expanded with a scoped read-only snapshot operation, size capped. This modifies the candidate, not any live DB. Same rollback retains archive data. The separate encrypted file can be verified without writes. Daily backup/restore still does not cover this archive. There is NO automatic restore command; a separately verified PostgreSQL dump and a reviewed privacy/retention-aware per-user restore design are required. No cross-user archive exposure in shared workspace backups.
+5. PDF/OCR caps remain deliberately bounded. Incomplete OCR page rejects whole extraction with a review message. Full real PDF/OCR, live Gmail, native offline, persistent auth and physical iPhone not verified. Search still bounded to 30 messages per run, repeated page token now explicitly fails instead of falsely reporting completion.
+6. PostgreSQL binary unavailable here. No actual SQL execution, role verification, restore or transaction atomicity test. No production change; deployment and preflight remain STOP.

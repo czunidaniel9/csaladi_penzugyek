@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(require.resolve('../public/import-v09.js'),'utf8');const ctx=vm.createContext({normalized:s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()});vm.runInContext(src.slice(0,src.indexOf('function drawImport')),ctx);const amount=vm.runInContext('importAmount',ctx),build=vm.runInContext('importBuild',ctx);
+test('CSV amount rejects invalid whitespace grouping instead of changing digits',()=>{for(const t of ['1 2 3','12 34','1\t000','1\n000','12  345','1 234 56','0','12,34'])a.ok(Number.isNaN(amount(t)),t);for(const [t,n] of [['1 234,00 HUF',1234],['-1\u202f234 Ft',-1234],['+1000',1000],['1\u00a0234\u00a0567',1234567]])a.equal(amount(t),n,t);});
+test('CSV import rejects competing aliases for a financial column',()=>{for(const h of [['Dátum','Megnevezés','Összeg','amount'],['Dátum','date','Megnevezés','Összeg'],['Dátum','Megnevezés','Összeg','Összeg']])a.throws(()=>build([h,['2026-12-01','Test','123','999']],'x','Other'),/Nem egyértelmű importoszlop/);});
+test('Excel shared string index cannot be empty or coerced from a decimal',()=>a.match(src,/if\(!\/\^\\d\+\$\/\.test\(v\)\|\|!Number\.isInteger\(ix\)/));

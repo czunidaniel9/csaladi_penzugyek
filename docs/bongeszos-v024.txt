@@ -1,0 +1,26 @@
+PASS: browser UI multi-export (mock crypto), invalid password, validated extract, historic data preserved, empty space extract, no server writes, cleanup
+PASS: authenticated archive containing duplicate space IDs rejected
+Browser UI: bank guide KH/OTP + manual import, owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS
+PASS: two identically named spaces; original space restored; automatic single finish; callback removed; 3/0 result
+PASS: rejected expired without bank call
+PASS: rejected wrong-state without bank call
+PASS: rejected other-user without bank call
+PASS: assistant, scenario, reconciliation, mobile, theme, dashboard preferences, privacy display; no JS errors
+PASS 360px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 360px terms.html: both languages, draft label, cross-link, no overflow
+PASS 1280px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 1280px terms.html: both languages, draft label, cross-link, no overflow
+PASS: legal links at sign-in and footer
+PASS: default light even on dark OS, dark selection, touch sizes and no page overflow at 320–1280 px
+PASS: single theme preference, paid-only category totals, no transfer or planned inflation, calendar drill-down
+PASS: quick category reuses existing alias, double submit saves once, original entries preserved
+PASS: favorite changes no financial writes
+PASS: multi-space export orchestration, all dates, no extra financial write; crypto tested separately
+PASS: fail closed on inaccessible or duplicate space; viewer cannot quick-edit
+PASS: category split exact amount, disabled invalid sum, review panel; mocked save; no JS errors
+PASS: mobile layout, 2 charts, detailed data, person filter, annual buckets; no JS errors
+PASS: independently decoded local authenticator QR, correct synthetic secret and TOTP parameters
+PASS: MFA enrollment and rejection, recovery code gate, secure RPC only, private profile persistence, card PAN rejection, backup/audit UI, logout
+PASS: staged release refuses all financial data before cutover
+PASS: collapsed menu, cancellation, archive by exact ID + revision, viewer restriction, restore with unchanged transaction, dirty guard, no JS errors
+Browser UI: owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS

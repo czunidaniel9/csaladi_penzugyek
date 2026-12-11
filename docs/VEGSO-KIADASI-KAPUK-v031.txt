@@ -1,0 +1,10 @@
+VÉGLEGES KIADÁSI KAPUK — 2026.12.02 — STOP
+[x] v0.30 natív eszközteszt a felhasználó böngészőjében 5/5; tárolókód változatlan.
+[x] Valódi v0.30 Auth diagnosztika: egyező subject, érvényes JWT, HTTP 200, azonos session, nincs ismert session claim, session.token elérhető.
+[x] v0.31 új session credential + session-specifikus MFA, exact RPC allowlist, szintetikus SQL QA, helyi Node és Chromium regresszió.
+[ ] QA-BELEPES: valódi Auth token mező és tárolt token egyezés igazolása a kötött RPC-n; valódi HTTP, MFA enrollment/verify, session reload, elutasítások. QA-only CORS, nincs Netlify deploy. Ellenőrizendő a provider cookie/CORS és schema cache.
+[ ] Két valóban egyidejű restore kérés és két azonos ID-válasz; a korábbi második kérés blokkolódott.
+[ ] Teljes 025 -> 027 -> 029 -> 031 migrációs lánc és fordított rollback a friss v0.21 sémából, izolált környezetben; ellenőrizni, hogy a 031 rollback visszaállítja a v0.30 szerverkaput. A 031-v0.31 átállás régi API-jogok visszavonása miatt összehangolt karbantartást igényel; a rollback régi, lazább session ellenőrzést állít vissza, csak dokumentált vészhelyzeti döntéssel, nem automatikusan.
+[ ] Fizikai mobilos kamera/mikrofon, engedélymegtagadás és kézi bevitel; bank külön marad; automatikus e-mail külön OAuth/felhasználói engedély nélkül nem aktív.
+[ ] Adatkezelési feltételek véglegesítése; titkosított, független DB backup és visszaállítási próba; régi és új frontend/SQL verziók, pénzügyi rekordok és hozzáférések egyezése.
+[ ] Aktuális Netlify/Neon keret, egyetlen jóváhagyott összevont élesítés, utána read-only smoke, rollback lehetősége. Sem fizetős bővítés, sem main migráció mentés nélkül.

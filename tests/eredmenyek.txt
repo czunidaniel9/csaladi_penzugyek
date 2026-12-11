@@ -1,0 +1,8 @@
+v0.35.7
+Node regression: 217/217 PASS. Release asset / syntax / unique IDs PASS.
+Chromium, mocked API: mobile-v0354, touch-v0353, hardening-v0355, gmail-refresh-v0355, gmail-v0356, auth-flash-v0356, daily-simulated-v0332 PASS (7 programs).
+Native browser offline cold start: BLOCKED_BY_ADMINISTRATOR navigating to test origin; not passed.
+Original PDF: local position extraction + visualRows + parser PASS; not PDF.js end-to-end.
+Real email text examples: payment confirmation and One invoice wording parsed correctly.
+Actual Gmail OAuth, physical Safari, PDF.js/wasm and native cold-start in this environment are not certified.
+Windows release script gates publication on native local checks and PDF/OCR checks, plus rollback point and explicit user approval.

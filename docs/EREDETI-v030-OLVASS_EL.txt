@@ -1,0 +1,24 @@
+CSALÁDI PÉNZÜGYEK v0.30 – BANK NÉLKÜLI, ÖSSZEVONT KIADÁSJELÖLT
+NEM ÉLES TELEPÍTŐ. A v0.29 funkcióit és az eredeti adatokat megőrzi.
+
+VÁLTOZÁSOK
+- A JWT fiókazonosítója (sub) kötelezően egyezik az aktuális bejelentkezett fiókkal. Érvénytelen vagy lejárt token nem indíthat adatlekérést. Ez kiegészítő kliensoldali védelem; a JWT aláírásának ellenőrzése továbbra is a szerver feladata.
+- Fiók-/munkamenetváltáskor a korábbi JWT gyorsítótára érvényét veszti. Egy késve érkező korábbi RPC-válasz vagy MFA-hiba nem fogadható el az új munkamenetben. A félbemaradt hitelesítési felületet az új munkamenet lezárja.
+- A helyi tárolóból visszatérő hitelesítési rekord feldolgozása is ellenőrzi az aktuális munkamenetet.
+- Külön helyi, natív IndexedDB/WebCrypto és többfüles tárolóteszt: ESZKOZTESZT.cmd. A teszt csak mesterséges rekordot használ, Node.js-en kívül nem igényel új csomagot. Nem küld hálózati kérést a helyi tesztkiszolgálón kívül; nem telepít.
+- A banki éles kapcsolat és az automatikus postafiók-hozzáférés továbbra is kikapcsolt. A kézi CSV/Excel és .eml import elérhető.
+
+ELLENŐRZÖTT EREDMÉNYEK
+107/107 Node.js programteszt (6 új hitelesítési teszt), 14/14 Chromium tesztprogram szimulált szerverrel. Statikus kiadásellenőrzés sikeres. A natív tesztkiszolgáló helyi HTTP-smoke tesztje sikeres. A natív böngészős tesztet a futtatási környezet navigációs szabálya blokkolja; 5/5 natív tárolási ellenőrzés még nincs igazolva. A 025, 027 és 029 SQL korábbi elkülönített PostgreSQL ellenőrzései a docs/sql-qa-*.txt fájlokban szerepelnek. SQL ebben a körben nem futott, a migrációk byte szerint változatlanok.
+
+KIADÁSI STOP
+A helyi tesztek nem egyenértékűek egy éles végponttól végpontig tartó teszttel. A szerveroldali MFA-proof jelenleg a saját felhasználó egy élő munkamenetéhez tartozik, de az RPC nem ellenőrzi külön a kérés JWT-jének tényleges munkamenet-azonosítóját. Egy valódi, hitelesített tesztmunkamenetből ellenőrizni kell, hogy a szolgáltató ad-e ellenőrzött session claimet; enélkül nem szabad találomra módosítani a szerveroldali hitelesítést. Azonos fiók külön munkamenetén egy megszerzett régi proof elfogadásának elutasítását igazolni kell. Az új kliensoldali fiókellenőrzés ezt nem helyettesíti.
+A teljes HTTP/JWT+MFA próba, egyidejű visszaállítás, natív többfüles tárolás, fizikai mobilos kamera/mikrofon, független éles adatbázismentés és visszaállítás, a teljes migrációs lánc és visszagörgetés friss tesztkörnyezetben, valamint az adatkezelési szabályok és aktuális keret jóváhagyása továbbra is kapu. Automatikus e-mail nincs; később külön OAuth-beállítás és felhasználói engedély kell. Nincs 100%-os éles készültségi állítás.
+
+MIT LEHET MOST TENNI?
+1. A v0.30 csomagot bontsd ki külön könyvtárba; a meglévő éles alkalmazáshoz ne nyúlj.
+2. Ha a natív böngészőteszt szükséges: ESZKOZTESZT.cmd, nyisd meg a konzolban kiírt helyi címet, kattints a Teszt indítása gombra, engedélyezd a második tesztlapot. A teljes eredmény szövegét küldd vissza. A teszt után Ctrl+C. Sem valódi jelszó, sem banki adat nem szükséges.
+3. A TELEPITES.cmd kizárólag helyi QA-t futtat. A 14 automatizált Chromium teszt jelenlegi harness-e Linux + Python/Playwright + Chromium környezetet igényel; a külön ESZKOZTESZT.cmd Windows + Node.js + normál böngésző alatt futtatható. Nem telepít új csomagokat.
+4. A kiadási kapuk listája: docs/VEGSO-KIADASI-KAPUK-v030.txt. A végleges deploy és SQL külön, mentés után történhet.
+
+KÖLTSÉG EBBEN A KÖRBEN: 0 Netlify build/deploy, 0 fizetős API, 0 Neon-lekérdezés vagy új erőforrás, 0 éles adatírás. A tényleges egyenleget nem ellenőriztük újra.

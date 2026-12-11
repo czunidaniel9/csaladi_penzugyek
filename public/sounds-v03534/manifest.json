@@ -1,0 +1,162 @@
+[
+  {
+    "id": "register",
+    "label": "Pénztárgép – ka-ching",
+    "group": "classic",
+    "source": "dragon-studio-cash-register-kaching-376867.mp3",
+    "duration": 0.95,
+    "sha256": "32931a0b4e3bb6ee7178706b84d9b61cf61f1d80c38704ccedbf50b698664749"
+  },
+  {
+    "id": "register2",
+    "label": "Pénztárgép – csengés",
+    "group": "classic",
+    "source": "dragon-studio-register-cha-ching-376896.mp3",
+    "duration": 0.74,
+    "sha256": "e367fd92a0f6177003e488fc17b3436635432dba13c5edaa4399e16d4843621f"
+  },
+  {
+    "id": "vintage",
+    "label": "Régi mechanikus pénztárgép",
+    "group": "classic",
+    "source": "freesound_community-vintage-cash-register-67225.mp3 (jóváhagyott kivágás)",
+    "duration": 1.9,
+    "sha256": "132f3cca8c005841ac54a61915e01952fd34549363a31d047f0be1d89a3268e9"
+  },
+  {
+    "id": "coins",
+    "label": "Érmék csörgése",
+    "group": "classic",
+    "source": "alexzavesa-clinking-coins-11-468435.mp3",
+    "duration": 1.98,
+    "sha256": "15c5f60b60368e7e55c05431bbbc46432ec8d03d0c2f8f43a34e13bcc49860de"
+  },
+  {
+    "id": "coin",
+    "label": "Érme bedobása",
+    "group": "classic",
+    "source": "freesound_community-coin-drop-39914.mp3",
+    "duration": 1.29,
+    "sha256": "f79e5b3c91ec4b59efbfbea544094aa98472c6ea3cba482a212819a4afd5adaa"
+  },
+  {
+    "id": "piggy",
+    "label": "Persely csörgése",
+    "group": "classic",
+    "source": "freesound_community-coin-bank-shaking-sound-100482.mp3",
+    "duration": 1.98,
+    "sha256": "c20a8113e15fc5ce840d0b7af4b7b1bc14887e5131203cfc991d1eda2f60aaa2"
+  },
+  {
+    "id": "cash",
+    "label": "Bankjegyek számolása",
+    "group": "classic",
+    "source": "mubeenstudio-money-counting-machine-sfx-406495.mp3",
+    "duration": 1.91,
+    "sha256": "35268fcd5b9f97034c79649e00bee4e7742a0a1fc56938868a9b8eae21e30e0e"
+  },
+  {
+    "id": "bell",
+    "label": "Klasszikus csengő",
+    "group": "classic",
+    "source": "freesound_community-single-bell-96131.mp3",
+    "duration": 1.98,
+    "sha256": "022077bf1a8ecac490abb17731c13c07688d9f00064766416afc7c6667070f5f"
+  },
+  {
+    "id": "piano",
+    "label": "Finom zongorahang",
+    "group": "classic",
+    "source": "freesound_community-piano-normal-d4wav-14838.mp3",
+    "duration": 1.66,
+    "sha256": "e8d729daa072e56bb2a3e09a8b427c688925c7726a6b52a1574144d57d8f0947"
+  },
+  {
+    "id": "click",
+    "label": "Mechanikus gombnyomás",
+    "group": "classic",
+    "source": "dragon-studio-button-press-382713.mp3",
+    "duration": 0.28,
+    "sha256": "f59095e5b9f64cb0ebe5e592b5199bf12a74408faa860f22c9efa575bfde1286"
+  },
+  {
+    "id": "soft",
+    "label": "Finom értesítés",
+    "group": "classic",
+    "source": "universfield-soft-notification-124468.mp3",
+    "duration": 0.19,
+    "sha256": "8c327b6a792f8a3f51dbdc7d0a2a86e55f0479a8a2e5ff7759d47ace1c34ff70"
+  },
+  {
+    "id": "duck",
+    "label": "Kacsahápogás",
+    "group": "fun",
+    "source": "iedurodrigues-duck-quack-112941.mp3",
+    "duration": 0.43,
+    "sha256": "ad6ddfc0077b5b54e52c4b31805bcde129659b841ba5aff416b6cabf2f63ae7e"
+  },
+  {
+    "id": "pig",
+    "label": "Malacröfögés",
+    "group": "fun",
+    "source": "freesound_community-pig-oink-47167.mp3",
+    "duration": 0.7637,
+    "sha256": "284c926345a45a07ef0f269bcdbd1c27348c8705270d34be118e8f18ef40e907"
+  },
+  {
+    "id": "bubble",
+    "label": "Buborékpukkanás",
+    "group": "fun",
+    "source": "universfield-bubble-pop-04-323580.mp3",
+    "duration": 0.13,
+    "sha256": "c8fb734502062ede02a3ce1bf7350715a0c32a77e8c8cb49a642015a87f3f666"
+  },
+  {
+    "id": "boing",
+    "label": "Rajzfilmes rugóhang",
+    "group": "fun",
+    "source": "universfield-boing-flexatone-wobble-310482.mp3",
+    "duration": 0.96,
+    "sha256": "f1486c88f061cf7a8108efcb0c58de64ad5aefd5eb89d3695b4b7d6169c8cbbb"
+  },
+  {
+    "id": "trumpet",
+    "label": "Vicces trombita",
+    "group": "fun",
+    "source": "universfield-failure-trumpet-242645.mp3",
+    "duration": 1.94,
+    "sha256": "7e857329c1c3cc76004c817a0f555de294e5ce289925f1d5bec785122a5a36c7"
+  },
+  {
+    "id": "applause",
+    "label": "Taps",
+    "group": "fun",
+    "source": "freesound_community-applause-47657.mp3",
+    "duration": 1.588,
+    "sha256": "8e3707f1ab62e1a0f56607ea0a2a24aeafcde66601aa4b970ac17af1867a76ac"
+  },
+  {
+    "id": "drum",
+    "label": "Dobpergés",
+    "group": "fun",
+    "source": "lazychillzone-drum-roll-1-228356.mp3",
+    "duration": 1.29,
+    "sha256": "7cb16cd7c734ac70d9737a09986e77e185fcb3d8c875916f1b317e69907740ed"
+  },
+  {
+    "id": "arcade",
+    "label": "Játéktermi nyeremény",
+    "group": "fun",
+    "source": "freesound_community-086028_39win39-video-game-sound-effect-38176.mp3",
+    "duration": 1.02,
+    "sha256": "18d2386de07a209ef4383490c67e3bb1462c06950dca2525802944567a78e768"
+  },
+  {
+    "id": "whistle",
+    "label": "Rajzfilmes fütty",
+    "group": "fun",
+    "source": "universfield-whistle-slide-down-323778.mp3",
+    "duration": 0.85,
+    "sha256": "5c64e3b4eb43859910469f017d42f553c104ddf51110b5e4c399aab3d1984d61"
+  }
+]

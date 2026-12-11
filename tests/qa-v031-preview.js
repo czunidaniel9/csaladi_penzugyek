@@ -1,0 +1,14 @@
+'use strict';
+(()=>{const button=document.getElementById('qaCheck'),out=document.getElementById('qaReport');let testing=false;const ready=()=>location.origin==='http://localhost:8765'&&session&&mfaProof&&!dirty&&!busy&&mfaExpires>Date.now()&&/^[^@]+\+penzugyteszt@[^@]+$/i.test(session.user?.email||'');setInterval(()=>{button.disabled=testing||!ready();},500);
+button.onclick=async()=>{if(testing||!ready())return;testing=true;button.disabled=true;const s=session,g=authGeneration,proof=mfaProof;let rows=[];const add=(label,value)=>{rows.push({label,ok:value===true});out.textContent=rows.map(x=>(x.ok?'PASS':'FAIL')+' – '+x.label).join('\n');};const run=async(label,fn)=>{try{assertAuthContext(s,g);const result=await fn();assertAuthContext(s,g);add(label,result);}catch{add(label,false);}};
+try{await run('Elkülönített QA végpontok és aktuális munkamenet',async()=>{const fresh=await authSession();return AUTH_URL.startsWith('https://ep-purple-hill-bhaq5eta.')&&DATA_URL.startsWith('https://ep-purple-hill-bhaq5eta.')&&fresh?.sid===s.sid&&fresh.user.id===s.user.id&&fresh.binding===s.binding;});
+await run('Szerver kiadási kapu: 0.31-bound',async()=>await rawRpc('release_status')==='0.31-bound');
+await run('Valódi szerver igazolja a munkamenetet és MFA-t',async()=>{const r=await rawRpc('mfa_status',{sid:s.sid,proof});return r?.enabled===true&&r?.authorized===true;});
+await run('Jogosult olvasási művelet',async()=>Array.isArray(await rpc('list_spaces')));
+const reject=async(path,args,expected)=>{const token=await authToken();assertAuthContext(s,g);const r=await fetch(DATA_URL+'/rpc/'+path,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+token},body:JSON.stringify(args)});if(r.ok)return false;if(!expected)return [401,403,404].includes(r.status);let body;try{body=await r.json();}catch{return false;}return [401,403].includes(r.status)&&body?.message===expected;};
+await run('Hibás munkameneti igazolóérték elutasítása',()=>reject('finance_bound',{op:'mfa_status',args:{},sid:s.sid,binding:s.binding==='0'.repeat(64)?'1'.repeat(64):'0'.repeat(64)},'SESSION_REQUIRED'));
+await run('MFA nélküli hozzáférés elutasítása',()=>reject('finance_bound',{op:'secure',args:{op:'list_spaces',args:{}},sid:s.sid,binding:s.binding},'MFA_REQUIRED'));
+await run('Régi, közvetlen RPC útvonal lezárva',()=>reject('finance_secure',{op:'list_spaces',args:{},proof},null));
+const passed=rows.filter(x=>x.ok).length;out.textContent=`HITELESÍTÉSI QA v0.31: ${passed}/${rows.length}\n`+out.textContent+'\nMegjegyzett munkamenet: '+(mfaRemembered?'igen':'nem');
+}catch{out.textContent+='\nA próba nem fejezhető be.';}finally{testing=false;button.disabled=!ready();}};
+})();

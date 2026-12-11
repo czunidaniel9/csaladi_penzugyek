@@ -1,0 +1,23 @@
+{
+  "version": "0.35.26",
+  "edition": "database-qa-only",
+  "base": "0.35.25",
+  "node": {
+    "passed": 423,
+    "total": 423
+  },
+  "releaseCheck": "PASS",
+  "targetedBrowser": {
+    "passed": 3,
+    "total": 3,
+    "tests": [
+      "browser-modern-v03525-test.py",
+      "browser-mobile-v023-test.py",
+      "browser-layout-v033-test.py"
+    ]
+  },
+  "fullBrowserSuiteRerun": false,
+  "nativeOfflineRerun": false,
+  "productionDeploy": false,
+  "databaseWrites": false
+}

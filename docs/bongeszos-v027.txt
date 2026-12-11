@@ -1,0 +1,61 @@
+
+tests/browser-archive-v024-test.py exit=0
+PASS: browser UI multi-export (mock crypto), invalid password, validated extract, historic data preserved, empty space extract, no server writes, cleanup
+PASS: authenticated archive containing duplicate space IDs rejected
+
+tests/browser-bank-guide-test.py exit=0
+Browser UI: bank guide KH/OTP + manual import, owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS
+
+tests/browser-callback-test.py exit=0
+PASS: two identically named spaces; original space restored; automatic single finish; callback removed; 3/0 result
+PASS: rejected expired without bank call
+PASS: rejected wrong-state without bank call
+PASS: rejected other-user without bank call
+
+tests/browser-history-v025-test.py exit=0
+PASS: role-aware active/archived directory and search
+PASS: v2 export success, unavailable capability, duplicate response and password mismatch fail closed
+PASS: local archive preview, unsupported restoration rejected, new copy and retry (mocked server), no ledger delta writes
+
+tests/browser-insights-test.py exit=0
+PASS: assistant, three-month forecast in both views, scenario, reconciliation, mobile, theme, dashboard preferences, privacy display; no JS errors
+
+tests/browser-legal-offline-test.py exit=0
+PASS 360px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 360px terms.html: both languages, draft label, cross-link, no overflow
+PASS 1280px privacy.html: both languages, draft label, cross-link, no overflow
+PASS 1280px terms.html: both languages, draft label, cross-link, no overflow
+PASS: legal links at sign-in and footer
+
+tests/browser-mobile-v023-test.py exit=0
+PASS: default light even on dark OS, dark selection, touch sizes and no page overflow at 320–1280 px
+PASS: single theme preference, paid-only category totals, no transfer or planned inflation, calendar drill-down
+PASS: quick category reuses existing alias, double submit saves once, original entries preserved
+PASS: favorite changes no financial writes
+PASS: multi-space export orchestration, all dates, no extra financial write; crypto tested separately
+PASS: fail closed on inaccessible or duplicate space; viewer cannot quick-edit
+
+tests/browser-review-test.py exit=0
+PASS: category split exact amount, disabled invalid sum, review panel; mocked save; no JS errors
+
+tests/browser-savings-test.py exit=0
+PASS: mobile layout, 2 charts, detailed data, person filter, annual buckets; no JS errors
+
+tests/browser-secure-profile-test.py exit=0
+PASS: independently decoded local authenticator QR, correct synthetic secret and TOTP parameters
+PASS: MFA enrollment and rejection, recovery code gate, secure RPC only, private profile persistence, card PAN rejection, backup/audit UI, logout
+PASS: remote logout failure still clears local proof, ledger and session; warning shown
+PASS: staged release refuses all financial data before cutover
+
+tests/browser-spaces-test.py exit=0
+PASS: collapsed menu, cancellation, archive by exact ID + revision, viewer restriction, restore with unchanged transaction, dirty guard, no JS errors
+
+tests/browser-trusted-v027-test.py exit=0
+PASS: opt-in remembered session extended by server, no second-factor bypass
+PASS: same live session restores remembered credential after temporary storage is cleared
+PASS: own device list and remote revocation UI
+PASS: new session requires MFA; shared-device opt-out stores no durable credential
+PASS: failed remote logout clears credential and blocks automatic session restoration locally
+
+tests/browser-ui-test.py exit=0
+Browser UI: owner-only button, status, bank selection, non-Mock disabled, viewer hidden, no JS errors: PASS

@@ -1,0 +1,5 @@
+PASS: rejected crc — Sérült Excel-összetevő (ellenőrzőösszeg).
+PASS: rejected duplicate — Ismétlődő Excel-cella.
+PASS: rejected formula — A képletet tartalmazó munkalapot előbb mentsd értékekként vagy CSV-ként.
+PASS: valid compressed workbook retained, corrupted/ambiguous Excel input rejected
+PASS: JSON UI import, duplicate/error preview, stale revision blocked, explicit one-row save, existing accounts preserved

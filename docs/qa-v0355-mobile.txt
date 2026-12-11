@@ -1,0 +1,12 @@
+(320, 568) {'scroll': 561, 'height': 552, 'bottom': 551, 'vh': 568}
+(390, 664) {'scroll': 616, 'height': 616, 'bottom': 627.90625, 'vh': 664}
+(430, 844) {'scroll': 621, 'height': 621, 'bottom': 720.546875, 'vh': 844}
+(1280, 800) {'scroll': 633, 'height': 633, 'bottom': 704.328125, 'vh': 800}
+PASS: fast touch sequence 120000 zoom 1
+PASS: fast touch sequence 55000 zoom 1
+PASS: fast touch sequence 20000 zoom 1
+PASS: compact layout, amount, income, quick expense save, other, category change
+PASS: optional name, no auto input focus, double zero
+PASS: one tap navigation
+PASS: budget creation and threshold warning
+PASS: Gmail long strings fit 320/390/430px, original source, sticky close

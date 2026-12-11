@@ -1,0 +1,3 @@
+# Családi pénzügyek 0.35.42 – Vercel kiadási jelölt
+A fehér QA csomag és a jóváhagyásra bemutatott két javított fájl egyesítése. Node regresszió: 624/624 PASS. A teljes Windows QA, élő integrációk és telepítés még nem igazoltak.
+Windows: bontsd ki, majd CMD-ben `call TELEPITES.cmd`. A folyamat teljes helyi QA-t, friss Neon mentést és helyi visszaállítási próbát kér. A meglévő Neon végpontok már a public/app-2.js és vercel.json fájlban szerepelnek. Ne futtass éles SQL migrációt automatikusan. A Vercel projektben ellenőrizd a környezeti változókat, a Neon Auth engedélyezett originjeit és a Gmail OAuth redirectet. A régi Netlify élesítő parancsot ne használd. A deploy után ellenőrizd a belépést és mentést; hiba esetén Vercel rollback, az eredeti Netlify oldal változatlan.

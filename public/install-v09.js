@@ -1,0 +1,2 @@
+'use strict';
+let installEvent=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('installApp').hidden=false;});$('installApp').onclick=async()=>{if(!installEvent)return;const e=installEvent;installEvent=null;await e.prompt();$('installApp').hidden=true;};window.addEventListener('appinstalled',()=>{$('installApp').hidden=true;installEvent=null;});if(location.protocol==='https:'&&'serviceWorker' in navigator){navigator.serviceWorker.register('/sw-v09.js').catch(()=>{});}

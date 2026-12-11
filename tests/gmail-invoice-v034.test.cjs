@@ -1,0 +1,13 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {parseInvoice:p,amountHuf}=require('../netlify/functions/lib/gmail-invoice.cjs');
+test('MediaMarkt: explicit product and paid date',()=>{const r=p({subject:'MediaMarkt számla',text:'Termék: Samsung TV\nBruttó végösszeg: 189 990 Ft\nFizetés dátuma: 2026.12.03.'});a.equal(r.title,'MediaMarkt – Samsung TV');a.equal(r.amount,189990);a.equal(r.status,'paid');a.equal(r.category,'Elektronika');a.equal(r.decision,'pending')});
+test('MVM gas: service address, period, due not paid',()=>{const r=p({subject:'MVM földgáz',text:'Felhasználási hely: Minta utca 12.\nElszámolási időszak: 2026. november\nFizetendő összeg: 18 450 Ft\nFizetési határidő: 2026.12.15.'});a.equal(r.title,'MVM – Gázszámla');a.equal(r.address,'Minta utca 12.');a.equal(r.period,'2026. november');a.equal(r.amount,18450);a.equal(r.status,'due')});
+test('NAV vehicle tax: plate, tax year',()=>{const r=p({subject:'NAV gépjárműadó',text:'Rendszám: ABC-123\nAdóév: 2026\nFizetendő: 32 000 Ft'});a.equal(r.plate,'ABC-123');a.equal(r.period,'2026');a.equal(r.title,'NAV – Gépjárműadó');a.equal(r.amount,32000)});
+test('new plate format',()=>a.equal(p({text:'Rendszám: AABB-123'}).plate,'AABB-123'));
+test('missing facts are not guessed',()=>{const r=p({text:'Köszönjük! 12 300 Ft'});a.equal(r.amount,null);a.equal(r.merchant,null);a.equal(r.address,null);a.equal(r.status,'unknown');a.equal(r.requiresReview,true)});
+test('conflicting totals require manual review',()=>a.equal(p({text:'Végösszeg: 1 000 Ft\nFizetendő: 2 000 Ft'}).amount,null));
+test('identical totals remain one amount',()=>a.equal(p({text:'Végösszeg: 1 000 Ft\nFizetendő: 1 000 Ft'}).amount,1000));
+test('separate document source keys and repeated invoice fingerprint',()=>{const t='Számlaszám: M123\nVégösszeg: 1 000 Ft';const x=p({subject:'MVM',text:t,messageId:'m1',documentId:'a'}),y=p({subject:'MVM',text:t,messageId:'m2',documentId:'b'});a.notEqual(x.sourceKey,y.sourceKey);a.equal(x.invoiceKey,y.invoiceKey)});
+test('non-HUF amount and malformed totals are not silently converted',()=>{a.equal(amountHuf('19,99 EUR'),null);a.equal(amountHuf('1.000 Ft'),1000);a.equal(amountHuf('12 34 Ft'),null)});
+test('contradictory status and impossible date',()=>{const r=p({text:'Fizetés dátuma: 2026.02.30.\nFizetési státusz: Kifizetve\nÁllapot: Fizetendő'});a.equal(r.paidDate,null);a.equal(r.status,'unknown')});

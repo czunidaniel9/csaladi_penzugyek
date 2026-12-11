@@ -1,0 +1,2 @@
+PASS: three-page bounded scan, continuation, no date or promotion exclusion
+PASS: exact decimal amount preserved on upgraded server; old server refuses automatic rounding; full 75-item export before note shortening; no ledger writes

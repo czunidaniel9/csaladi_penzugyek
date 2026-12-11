@@ -1,0 +1,5 @@
+PASS: opt-in remembered session extended by server, no second-factor bypass
+PASS: same live session restores remembered credential after temporary storage is cleared
+PASS: own device list and remote revocation UI
+PASS: new session requires MFA; shared-device opt-out stores no durable credential
+PASS: failed remote logout clears credential and blocks automatic session restoration locally
